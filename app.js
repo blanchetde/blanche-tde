@@ -273,11 +273,20 @@ const fmt = (sec) => {
 const allure = (vitesse) => fmt(3600 / vitesse); // min/km
 const tempsSur = (m, vitesse) => fmt(m / (vitesse / 3.6));
 let vma = 14;
-function setVma(v) {
+// depuis10k = true quand la VMA vient du temps au 10 km tapé (on ne réécrit pas ce temps)
+function setVma(v, depuis10k = false) {
   vma = Math.max(9, Math.min(22, Math.round(v * 10) / 10));
   $("#vma-value").textContent = String(vma).replace(".", ",");
   $("#vma-range").value = vma;
   garder("vma", vma);
+  if (!depuis10k) {
+    // Temps au 10 km correspondant à cette VMA (10 km couru à environ pctVma % de la VMA)
+    const pct10 = DISTANCES.find((x) => Math.abs(x.d - 10) < 0.01).pctVma;
+    const t = Math.round(10 / ((vma * pct10) / 100) * 3600);
+    $("#vma10-h").value = Math.floor(t / 3600);
+    $("#vma10-m").value = Math.floor((t % 3600) / 60);
+    $("#vma10-s").value = t % 60;
+  }
   renderPaces();
 }
 function renderPaces() {
@@ -302,7 +311,6 @@ function renderPaces() {
 }
 $("#vma-range").addEventListener("input", (e) => setVma(Number(e.target.value)));
 document.querySelectorAll(".vma-step").forEach((b) => b.addEventListener("click", () => setVma(vma + Number(b.dataset.d))));
-setVma(Number(reglages.vma) || vma);
 
 let vmaTest = null;
 $("#cooper-dist").addEventListener("input", (e) => {
@@ -331,6 +339,7 @@ const DISTANCES = [
   { d: 21.0975, nom: "Semi", pctVma: 82.5 },
   { d: 42.195, nom: "Marathon", pctVma: 77.5 },
 ];
+setVma(Number(reglages.vma) || vma); // VMA de départ (après DISTANCES, utilisé pour le temps au 10 km)
 const chronoTxt = (sec) => {
   const s = Math.round(sec);
   const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
@@ -376,7 +385,7 @@ $("#pred-dist").addEventListener("click", (e) => {
   function depuis10k() {
     const t = (+$("#vma10-h").value || 0) * 3600 + (+$("#vma10-m").value || 0) * 60 + (+$("#vma10-s").value || 0);
     if (t < 25 * 60 || t > 120 * 60) return;
-    setVma((10 / (t / 3600)) / (pct10 / 100));
+    setVma((10 / (t / 3600)) / (pct10 / 100), true);
   }
   $("#vma-mode").addEventListener("click", (e) => {
     const b = e.target.closest("button");
