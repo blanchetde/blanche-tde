@@ -5,7 +5,7 @@
 const SITE = {
   prenom: "Blanche",
   insta: "blanche.tde",
-  accroche: "Coureuse, accro aux cours d'Hyrox et de cycling, vélo l'été. Et surtout : Master Ratz, je ne dépense jamais un euro pour rien.",
+  accroche: "Mes copines me demandent toujours mes bons plans running, Hyrox et cycling à Paris. Moi j'aime quand tout est clair et organisé, alors je les ai rangés ici.",
   photo: "photos/profil.jpg",
   sports: ["🏃‍♀️ Course", "🔥 Hyrox", "🚲 Vélo", "🏅 Duathlon"],
   palette: "bonbon", // autres choix : lavande, myrtille, pistache, abricot, rose, sunset, matcha, ocean, pop
@@ -103,9 +103,9 @@ const MATOS = [
 /* ---------- Ma nutrition préférée ----------
    pourquoi, photo et lien sont facultatifs (photo : "photos/xxx.jpg"). */
 const NUTRITION_FAV = [
-  { type: "Électrolytes", emoji: "💧", marque: "60 pourcent", nom: "Électrolytes citron", pourquoi: "", photo: "", lien: "#" },
-  { type: "Gel", emoji: "⚡", marque: "TA Energy", nom: "Gel Salted Raspberry", pourquoi: "", photo: "", lien: "#" },
-  { type: "Gommes", emoji: "🍬", marque: "TA Energy", nom: "Gommes Citron Margarita", pourquoi: "", photo: "", lien: "#" },
+  { type: "Électrolytes", emoji: "💧", marque: "60 pourcent", nom: "Électrolytes citron", pourquoi: "", photo: "photos/60pourcent.webp", lien: "#" },
+  { type: "Gel", emoji: "⚡", marque: "TA Energy", nom: "Gel Salted Raspberry", pourquoi: "", photo: "photos/geltasaltedrasberry.avif", lien: "#" },
+  { type: "Gommes", emoji: "🍬", marque: "TA Energy", nom: "Gommes Citron Margarita", pourquoi: "", photo: "photos/tagommes.avif", lien: "#" },
 ];
 
 /* ---------- Compètes & chronos ----------
