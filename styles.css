@@ -636,26 +636,6 @@ h2 {
 .footer p { font-family: var(--font-title); font-size: 26px; font-weight: 800; }
 .footer small { color: var(--muted); }
 
-/* ---------- Palette picker ---------- */
-.palette-picker { position: fixed; right: 14px; bottom: 16px; z-index: 15; display: grid; justify-items: end; gap: 8px; }
-.palette-toggle {
-  width: 54px; height: 54px; border-radius: 50%; border: var(--border); background: var(--yellow);
-  font-size: 26px; box-shadow: var(--shadow);
-}
-.palette-panel {
-  background: var(--paper); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
-  padding: 12px; display: grid; gap: 6px; width: 230px;
-}
-.palette-panel[hidden], .palette-picker[hidden] { display: none; }
-.palette-panel > b { font-family: var(--font-title); font-size: 16px; }
-.palette-panel button {
-  display: flex; align-items: center; gap: 10px; text-align: left;
-  background: transparent; border: 2px solid transparent; border-radius: 10px; padding: 6px 8px; font-weight: 700; font-size: 14px;
-}
-.palette-panel button.on { border-color: var(--ink); background: var(--cream); }
-.swatches { display: flex; }
-.swatches i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #1C1A2B; margin-left: -5px; }
-.swatches i:first-child { margin-left: 0; }
 
 /* ---------- Toast ---------- */
 .toast {
@@ -793,3 +773,36 @@ html:has(body.in-u) { scroll-padding-top: 124px; }
 .vma-mode button { flex: 1; }
 .vma-10k { margin-bottom: 12px; }
 .vma-10k .time-row { margin-top: 6px; }
+
+/* ---------- Liens rapides ---------- */
+.quick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 20px; }
+.quick[hidden] { display: none; }
+.quick-title { width: 100%; font-family: var(--font-title); font-weight: 800; font-size: 18px; }
+.quick a {
+  font-weight: 700; font-size: 14px; text-decoration: none;
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 999px; padding: 6px 12px;
+  box-shadow: 2px 2px 0 var(--ink); transition: transform .12s, box-shadow .12s;
+}
+.quick a:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--ink); }
+.quick a:active { transform: translate(2px,2px); box-shadow: none; }
+
+/* ---------- Bouton Partager ---------- */
+.share-btn {
+  display: inline-flex; align-items: center; gap: 4px; margin: 0 0 12px;
+  font-weight: 700; font-size: 13px;
+  background: var(--yellow); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 12px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.share-btn:active { transform: translate(2px,2px); box-shadow: none; }
+.section-head h2 + .share-btn { margin: 2px 0 10px; }
+
+/* ---------- Remonter en haut ---------- */
+.to-top {
+  position: fixed; right: 16px; bottom: 18px; z-index: 15;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-text);
+  border: var(--border); box-shadow: 3px 3px 0 var(--ink);
+  font-size: 22px; font-weight: 800; line-height: 1;
+}
+.to-top[hidden] { display: none; }
+.to-top:active { transform: translate(2px,2px); box-shadow: none; }

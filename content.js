@@ -7,9 +7,8 @@ const SITE = {
   insta: "blanche.tde",
   accroche: "Coureuse, accro aux cours d'Hyrox et de cycling, vélo l'été. Et surtout : Master Ratz, je ne dépense jamais un euro pour rien.",
   photo: "photos/profil.jpg",
-  sports: ["🏃‍♀️ Course", "🔥 Hyrox", "🚴‍♀️ Cycling", "🚲 Vélo", "🏊‍♀️ Triathlon", "🏅 Duathlon"],
-  palette: "bonbon",
-  montrerPalettes: false,
+  sports: ["🏃‍♀️ Course", "🔥 Hyrox", "🚲 Vélo", "🏅 Duathlon"],
+  palette: "bonbon", // autres choix : lavande, myrtille, pistache, abricot, rose, sunset, matcha, ocean, pop
 };
 
 /* ---------- Plans d'entraînement gratuits ---------- */
@@ -586,6 +585,18 @@ const UNIVERS = [
     rubriques: [["cours", "Cours de sport"], ["paris-pratique", "Eau & toilettes"]] },
   { id: "sante", emoji: "🩹", nom: "Santé & science", texte: "SOS blessure et la science de la perf", couleur: "t-mint",
     rubriques: [["sos", "SOS blessure"], ["science", "La science"]] },
+];
+
+/* ---------- Liens rapides (en haut de l'accueil) ----------
+   Pratique pour tes stories : « le calculateur est sur mon site ».
+   ancre : l'endroit où le lien emmène (ex. "glucides", "vma", "sac", "reducs", "gels", "plannings", "progression", "predict", "cooper", "sos", "matos").
+   Pour retirer un lien, supprime sa ligne. */
+const LIENS_RAPIDES = [
+  { emoji: "⚡", nom: "Mes allures VMA", ancre: "vma" },
+  { emoji: "🧮", nom: "Calcul des glucides", ancre: "glucides" },
+  { emoji: "🧪", nom: "Comparateur de gels", ancre: "gels" },
+  { emoji: "🎟️", nom: "Codes promo", ancre: "reducs" },
+  { emoji: "🎒", nom: "Mon sac de la veille", ancre: "sac" },
 ];
 
 /* ---------- Mes playlists Spotify ----------

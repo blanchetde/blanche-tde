@@ -5,15 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blanche · Master Ratz</title>
   <meta name="description" content="Bons plans running, Hyrox et cycling à Paris : plans gratuits, réductions, cours préférés, plannings et matos.">
+  <!-- Aperçu quand on partage le lien (WhatsApp, iMessage, Insta…). Si le site change d'adresse, change aussi les 2 liens "https://..." ci-dessous. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Blanche · Master Ratz">
+  <meta property="og:title" content="Blanche · Master Ratz 🐭">
+  <meta property="og:description" content="Mes bons plans running, Hyrox et cycling à Paris : plans gratuits, codes promo, calculateurs d'allures et de glucides, matos.">
+  <meta property="og:url" content="https://blanchetde.github.io/blanche-tde/">
+  <meta property="og:image" content="https://blanchetde.github.io/blanche-tde/photos/profil.jpg">
+  <meta property="og:image:width" content="600">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="Photo de Blanche">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#FFF6EC">
+  <!-- Icône de l'onglet -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%AD%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="photos/profil.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=54">
+  <link rel="stylesheet" href="styles.css?v=57">
 </head>
 <body>
 
 <header class="topbar">
-  <a href="#accueil" class="logo">blanche<span>.tde</span></a>
+  <a href="#top" class="logo">blanche<span>.tde</span></a>
   <a class="btn btn-small" id="insta-top" target="_blank" rel="noopener">📸 Insta</a>
 </header>
 
@@ -40,6 +56,9 @@
     <div class="tl-head"><h2 class="goals-title">🎯 Mes prochains objectifs</h2><span class="tl-hint">glisse 👉</span></div>
     <div class="tl" id="goals"></div>
   </section>
+
+  <!-- LIENS RAPIDES (générés depuis LIENS_RAPIDES dans content.js) -->
+  <nav class="quick" id="quick" aria-label="Liens rapides"></nav>
 
   <!-- LES UNIVERS (générés depuis UNIVERS dans content.js) -->
   <nav class="tiles hub" id="themes" aria-label="Thèmes"></nav>
@@ -447,15 +466,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- Sélecteur de palettes (temporaire, pour choisir) : mets SITE.montrerPalettes à false dans content.js pour le cacher -->
-<div class="palette-picker" id="palette-picker" hidden>
-  <div class="palette-panel" id="palette-panel" hidden>
-    <b>Choisis ta palette</b>
-  </div>
-  <button class="palette-toggle" id="palette-toggle" aria-label="Changer la palette de couleurs" aria-expanded="false">🎨</button>
-</div>
+<button class="to-top" id="to-top" aria-label="Remonter en haut de la page" hidden>↑</button>
 
-<script src="content.js?v=54"></script>
-<script src="app.js?v=54"></script>
+<script src="content.js?v=57"></script>
+<script src="app.js?v=57"></script>
 </body>
 </html>

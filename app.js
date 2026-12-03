@@ -12,42 +12,17 @@ function toast(msg) {
   toast._t = setTimeout(() => t.classList.remove("show"), 1800);
 }
 
-/* ---------- Palettes ---------- */
-// La 1re couleur de chaque liste est l'accent (couleur du ".tde" et des boutons)
-const PALETTES = [
-  { id: "lavande", nom: "Lavande ✨", c: ["#6C4DF2", "#C9B8FF", "#D6F5A8", "#FFF0A3"] },
-  { id: "myrtille", nom: "Myrtille ✨", c: ["#3446E8", "#9FD3FF", "#C7B6FF", "#D7F59B"] },
-  { id: "pistache", nom: "Pistache ✨", c: ["#3F8F33", "#C8E89A", "#FFC9A8", "#FBE7A1"] },
-  { id: "abricot", nom: "Abricot ✨", c: ["#E57A1E", "#FFBE8C", "#E4E59A", "#CFE3D7"] },
-  { id: "rose", nom: "Rose praline ✨", c: ["#C93A97", "#FFA8CC", "#D8C2FF", "#ABEBD5"] },
-  { id: "bonbon", nom: "Bonbon (initiale)", c: ["#7B5CFF", "#FF6B5B", "#CFF56A", "#FFD84D"] },
-  { id: "sunset", nom: "Sunset", c: ["#E8771F", "#FFC857", "#FF8F6B", "#F6A6B2"] },
-  { id: "matcha", nom: "Matcha", c: ["#3E7F55", "#B9DC94", "#86C5A4", "#F1D88A"] },
-  { id: "ocean", nom: "Océan", c: ["#1B78C2", "#9EE6D3", "#7CC5F2", "#ABC4F7"] },
-  { id: "pop", nom: "Pop flashy", c: ["#8A3BFF", "#B6FF3B", "#FF5CC8", "#FFE600"] },
-];
-function setPalette(id) {
-  if (id === "bonbon") document.documentElement.removeAttribute("data-palette");
-  else document.documentElement.dataset.palette = id;
-  document.querySelectorAll("#palette-panel button").forEach((b) => b.classList.toggle("on", b.dataset.p === id));
+/* ---------- Palette (choisie dans content.js → SITE.palette) ---------- */
+if (SITE.palette && SITE.palette !== "bonbon") document.documentElement.dataset.palette = SITE.palette;
+
+/* ---------- Réglages gardés d'une visite à l'autre (sur le téléphone de la personne) ---------- */
+let reglages = {};
+try { reglages = JSON.parse(localStorage.getItem("reglages") || "{}") || {}; } catch {}
+function garder(cle, valeur) {
+  reglages[cle] = valeur;
+  try { localStorage.setItem("reglages", JSON.stringify(reglages)); } catch {}
 }
-let paletteChoisie = SITE.palette || "bonbon";
-if (SITE.montrerPalettes) {
-  $("#palette-picker").hidden = false;
-  $("#palette-panel").insertAdjacentHTML("beforeend", PALETTES.map((p) =>
-    `<button data-p="${p.id}"><span class="swatches">${p.c.map((c) => `<i style="background:${c}"></i>`).join("")}</span>${p.nom}</button>`).join(""));
-  $("#palette-toggle").addEventListener("click", () => {
-    const panel = $("#palette-panel");
-    panel.hidden = !panel.hidden;
-    $("#palette-toggle").setAttribute("aria-expanded", String(!panel.hidden));
-  });
-  $("#palette-panel").addEventListener("click", (e) => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    setPalette(b.dataset.p);
-  });
-}
-setPalette(paletteChoisie);
+const marquer = (sel, attr, val) => document.querySelectorAll(`${sel} button`).forEach((b) => b.classList.toggle("on", b.dataset[attr] === String(val)));
 
 /* ---------- Hero ---------- */
 const instaUrl = `https://www.instagram.com/${SITE.insta}/`;
@@ -134,7 +109,9 @@ renderCours("Tout");
 const JOURS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
 // Jours d'entraînement selon le nombre de séances (0 = lundi, 6 = dimanche)
 const JOURS_ACTIFS = { 2: [2, 6], 3: [1, 3, 6], 4: [1, 2, 4, 6], 5: [1, 2, 3, 5, 6], 6: [0, 1, 2, 3, 5, 6] };
-const state = { spe: "course", niveau: "debutant", nb: 3 };
+const state = { spe: "course", niveau: "debutant", nb: 3, ...reglages.semaine };
+if (!PLANNINGS[state.spe] || !PLANNINGS[state.spe][state.niveau] || !JOURS_ACTIFS[state.nb]) Object.assign(state, { spe: "course", niveau: "debutant", nb: 3 });
+marquer("#ctrl-niveau", "v", state.niveau);
 
 $("#ctrl-spe").innerHTML = Object.entries(PLANNINGS)
   .map(([k, p]) => `<button data-v="${k}" class="${k === state.spe ? "on" : ""}">${p.emoji} ${esc(p.label)}</button>`).join("");
@@ -147,6 +124,7 @@ function bindSeg(sel, key, cast = (v) => v) {
     if (!b) return;
     $(sel).querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
     state[key] = cast(b.dataset.v);
+    garder("semaine", state);
     renderWeek();
   });
 }
@@ -299,6 +277,7 @@ function setVma(v) {
   vma = Math.max(9, Math.min(22, Math.round(v * 10) / 10));
   $("#vma-value").textContent = String(vma).replace(".", ",");
   $("#vma-range").value = vma;
+  garder("vma", vma);
   renderPaces();
 }
 function renderPaces() {
@@ -323,7 +302,7 @@ function renderPaces() {
 }
 $("#vma-range").addEventListener("input", (e) => setVma(Number(e.target.value)));
 document.querySelectorAll(".vma-step").forEach((b) => b.addEventListener("click", () => setVma(vma + Number(b.dataset.d))));
-setVma(vma);
+setVma(Number(reglages.vma) || vma);
 
 let vmaTest = null;
 $("#cooper-dist").addEventListener("input", (e) => {
@@ -441,8 +420,10 @@ renderPredict();
 (() => {
   const depart = $("#prog-depart"), but = $("#prog-but"), allege = $("#prog-allege");
   const kmTxt = (k) => String(Math.round(k * 10) / 10).replace(".", ",");
+  if (reglages.km) { depart.value = reglages.km.depart; but.value = reglages.km.but; allege.checked = reglages.km.allege !== false; }
   function render() {
     const d = Math.max(5, Number(depart.value) || 0), b = Math.max(5, Number(but.value) || 0);
+    garder("km", { depart: depart.value, but: but.value, allege: allege.checked });
     // Semaine 0 = cette semaine, puis +10 % par semaine (ou semaine allégée à -25 %)
     const semaines = [{ km: d, type: "now0" }];
     let pic = d;
@@ -699,7 +680,16 @@ $("#starter-paris").innerHTML = PARIS_PRATIQUE.map((p) => `
   const hm = (min) => (min < 60 ? `${min} min` : `${Math.floor(min / 60)}h${String(min % 60).padStart(2, "0")}`);
   const euro = (n) => n.toFixed(2).replace(".", ",") + " €";
 
+  const rg = reglages.glucides;
+  if (rg) {
+    entraine = !!rg.entraine; parGel = Number(rg.parGel) || 25;
+    $("#carb-h").value = rg.h; $("#carb-m").value = rg.m;
+    marquer("#carb-preset", "t", Number(rg.h) * 60 + Number(rg.m));
+    marquer("#carb-gut", "g", entraine ? 1 : 0);
+    marquer("#carb-gel", "q", parGel);
+  }
   function calc() {
+    garder("glucides", { h: $("#carb-h").value, m: $("#carb-m").value, entraine, parGel });
     const duree = (Number($("#carb-h").value) || 0) * 60 + (Number($("#carb-m").value) || 0);
     let parHeure;
     if (duree < 60) parHeure = 0;
@@ -849,4 +839,58 @@ $("#starter-paris").innerHTML = PARIS_PRATIQUE.map((p) => `
       ${link(p.lien, "Ouvrir dans Spotify")}` : ""}
     </article>`;
   }).join("");
+})();
+
+/* ---------- Liens rapides (LIENS_RAPIDES dans content.js) ---------- */
+if (typeof LIENS_RAPIDES !== "undefined" && LIENS_RAPIDES.length) {
+  $("#quick").innerHTML = `<span class="quick-title">⚡ Accès direct</span>` +
+    LIENS_RAPIDES.map((l) => `<a href="#${esc(l.ancre)}">${esc(l.emoji)} ${esc(l.nom)}</a>`).join("");
+} else $("#quick").hidden = true;
+
+/* ---------- Bouton « Partager » sur les calculateurs ---------- */
+(() => {
+  const OUTILS = [
+    ["plannings", "Ta semaine type"],
+    ["vma", "Tes allures selon ta VMA"],
+    ["predict", "Prédis ton chrono"],
+    ["progression", "Augmenter son kilométrage sans se blesser"],
+    ["glucides", "Calcule tes besoins en glucides"],
+    ["gels", "Le comparateur de gels"],
+  ];
+  OUTILS.forEach(([id, titre]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const titreEl = el.matches("h2, h3") ? el : el.querySelector(".section-head h2, h3.sub");
+    if (!titreEl) return;
+    const btn = document.createElement("button");
+    btn.className = "share-btn";
+    btn.type = "button";
+    btn.innerHTML = "🔗 Partager";
+    btn.setAttribute("aria-label", `Partager : ${titre}`);
+    btn.addEventListener("click", async () => {
+      const url = `${location.origin}${location.pathname}#${id}`;
+      const texte = `${titre}, chez ${SITE.prenom} 🐭`;
+      if (navigator.share) {
+        try { await navigator.share({ title: texte, url }); } catch {}
+        return;
+      }
+      try { await navigator.clipboard.writeText(url); }
+      catch {
+        const t = Object.assign(document.createElement("textarea"), { value: url });
+        document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
+      }
+      toast("Lien copié 🔗");
+    });
+    titreEl.after(btn);
+  });
+})();
+
+/* ---------- Bouton « remonter en haut » ---------- */
+(() => {
+  const btn = $("#to-top");
+  let tic;
+  const maj = () => { btn.hidden = window.scrollY < 900; };
+  window.addEventListener("scroll", () => { cancelAnimationFrame(tic); tic = requestAnimationFrame(maj); }, { passive: true });
+  btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  maj();
 })();
