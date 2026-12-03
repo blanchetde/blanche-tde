@@ -589,9 +589,13 @@ $("#blessures").innerHTML = BLESSURES.map((b) => `
         : `<p class="novideo">▶️ Vidéo renfo bientôt disponible</p>`}
     </div>
   </details>`).join("");
-$("#mon-kine").innerHTML = `
+if (typeof MON_KINE !== "undefined" && MON_KINE.nom && !MON_KINE.nom.includes("À REMPLIR")) {
+  $("#mon-kine").innerHTML = `
   <span class="em">🩺</span>
   <div><b>${esc(MON_KINE.nom)}</b><p>${esc(MON_KINE.texte)}</p>${link(MON_KINE.lien, "Prendre rendez-vous")}</div>`;
+} else {
+  $("#mon-kine").remove();
+}
 
 /* ---------- La science ---------- */
 const VERDICTS = { oui: "✅ Ça marche", bof: "🤷 Ça dépend", non: "❌ Inutile" };

@@ -1,26 +1,18 @@
 /* =========================================================
-   CONTENU DU SITE — c'est ici que tu modifies tout !
-   Pas besoin de toucher au reste. Garde bien les guillemets
-   et les virgules. Les éléments marqués "À REMPLIR" sont
-   des exemples à remplacer.
+   CONTENU DU SITE
    ========================================================= */
 
 const SITE = {
   prenom: "Blanche",
   insta: "blanche.tde",
   accroche: "Coureuse, accro aux cours d'Hyrox et de cycling, vélo l'été. Et surtout : Master Ratz, je ne dépense jamais un euro pour rien.",
-  // Photo ronde du haut de page (carrée, environ 600 × 600 px, dans le dossier photos/)
   photo: "photos/profil.jpg",
   sports: ["🏃‍♀️ Course", "🔥 Hyrox", "🚴‍♀️ Cycling", "🚲 Vélo", "🏊‍♀️ Triathlon", "🏅 Duathlon"],
-  // Palette de couleurs : "lavande", "myrtille", "pistache", "abricot", "rose",
-  // "bonbon", "sunset", "matcha", "ocean" ou "pop"
   palette: "bonbon",
-  // Bouton 🎨 pour tester les palettes : mets false une fois ton choix fait
   montrerPalettes: false,
 };
 
-/* ---------- Plans d'entraînement gratuits ----------
-   Sites et applis qui proposent des plans gratuits. avis : ton avis en une phrase (facultatif). */
+/* ---------- Plans d'entraînement gratuits ---------- */
 const PLANS_GRATUITS = [
   {
     nom: "Decathlon Coach", type: "Appli + site", sport: "Course / multi",
@@ -31,7 +23,7 @@ const PLANS_GRATUITS = [
   {
     nom: "Time To", type: "Site", sport: "Course",
     desc: "Des plans par objectif de chrono, notamment pour le marathon (de 3h00 à 4h30) et un plan « finisher » de 16 semaines pour un premier marathon.",
-    auteur: "Olivier Gaillard", auteurBio: "Entraîneur diplômé de la FFA (2e degré hors stade), à la tête d'Urban Running, et coureur à 1h09 au semi et 2h32 au marathon.",
+    auteur: "Olivier Gaillard", auteurBio: "Entraîneur diplômé de la FFA et coureur à 1h09 au semi et 2h32 au marathon.",
     lien: "https://www.timeto.com/fr/je-me-prepare", avis: "",
   },
 ];
@@ -48,23 +40,22 @@ const ASTUCES_REDUC = [
   { emoji: "👟", titre: "Prendre l'ancien modèle", texte: "Quand une nouvelle version sort, la précédente baisse souvent de 30 à 40 %. Et elle est quasi identique." },
   { emoji: "♻️", titre: "La seconde main", texte: "Vinted et les rayons « seconde vie » des magasins de sport, parfaits pour le textile et le vélo." },
   { emoji: "💳", titre: "Les cartes de fidélité", texte: "Gratuites dans la plupart des enseignes sport : points, offres d'anniversaire, ventes privées." },
-  { emoji: "🏬", titre: "Les outlets", texte: "À REMPLIR : tes outlets ou magasins d'usine préférés autour de Paris." },
-  { emoji: "🎟️", titre: "Les cours d'essai", texte: "Presque toutes les salles offrent un premier cours gratuit ou à prix réduit. Teste avant de t'abonner !" },
+  { emoji: "🎟️", titre: "Les cours d'essai", texte: "Presque toutes les salles offrent un premier cours gratuit ou à prix réduit." },
 ];
 
-/* ---------- Mes cours préférés à Paris ----------
-   note (de 1 à 5), prix, quartier et lien sont facultatifs : laisse "" ou 0 pour les cacher.
-   cours : la note de chaque type de cours, ex. { nom: "Cycling", note: 5, avis: "" } */
+/* ---------- Mes cours préférés à Paris ---------- */
 const COURS_PARIS = [
   {
-    salle: "Chez Simone", type: "Hyrox & Adrénaline", quartier: "", prix: "", note: 0,
-    cours: [],
+    salle: "Chez Simone", type: "Hyrox, Pilates & Yoga ", quartier: "", prix: "", note: 0,
+    cours: [{ nom: "Hyrox", note: 5, avis: "" },
+            { nom: "Adrenaline", note: 5, avis: "" }
+           ],
     coachs: ["Pierre", "Vincent"],
     monAvis: "Des cours intenses comme on aime ! Les profs te corrigent, accueillent super bien les nouveaux et sont hyper sympas.",
     lien: "https://chezsimone.fr/",
   },
   {
-    salle: "Episod", type: "Cycling, Bootcamp & Athletic", quartier: "", prix: "", note: 0,
+    salle: "Episod", type: "Cycling, Bootcamp & Reformer", quartier: "", prix: "", note: 0,
     cours: [
       { nom: "Cycling", note: 5, avis: "" },
       { nom: "Athletic Hyrox / Training", note: 5, avis: "" },
@@ -76,9 +67,7 @@ const COURS_PARIS = [
   },
 ];
 
-/* ---------- Mon matos ----------
-   pourquoi, prix, photo et lien sont facultatifs.
-   photo : mets l'image dans le dossier photos/ puis écris par ex. "photos/superblast.jpg" */
+/* ---------- Mon matos ----------*/
 const MATOS = [
   { cat: "Chaussures", nom: "ASICS Superblast 3", usage: "Sorties longues", pourquoi: "", prix: "", photo: "", lien: "#" },
   { cat: "Chaussures", nom: "Saucony Endorphin Azura", usage: "Fractionné et seuil", pourquoi: "", prix: "", photo: "", lien: "#" },
@@ -192,8 +181,6 @@ const BLESSURES = [
   },
 ];
 
-const MON_KINE = { nom: "À REMPLIR : ton kiné ou ton cabinet préféré", lien: "#", texte: "Celui ou celle qui m'a remise sur pied." };
-
 /* ---------- La science de la perf ----------
    verdict : "oui" (ça marche), "bof" (ça dépend), "non" (inutile)
    categorie : "Compléments" ou "Récup"
@@ -285,25 +272,22 @@ const NUTRITION_REGLES = [
 const NUTRITION_DISTANCES = [
   { dist: "10 km", texte: "Rien à manger pendant. Un petit-déjeuner léger 2 à 3 h avant, et c'est parti." },
   { dist: "Semi", texte: "Un gel ou une compote vers la mi-course si tu cours plus d'1 h 30, plus quelques gorgées aux ravitos." },
-  { dist: "Marathon", texte: "Une prise toutes les 30 à 40 min dès la 30e-45e minute, avec de l'eau à chaque ravito. Le plan se répète sur les sorties longues !" },
+  { dist: "Marathon", texte: "Une prise toutes les 30 à 40 min dès la 30e-45e minute, avec de l'eau à chaque ravito." },
 ];
 
 // Les alternatives pas chères aux gels. Valeurs approximatives.
 const NUTRITION_RATZ = [
-  { emoji: "🍎", nom: "Compote à boire", glucides: "environ 12 à 15 g la gourde", astuce: "Le classique Master Ratz : se trouve partout, se boit facilement, et coûte bien moins cher qu'un gel." },
-  { emoji: "🍯", nom: "Miel en dosette", glucides: "environ 15 g la cuillère", astuce: "Rapide à avaler. Achète un pot et remplis de petites flasques ou des pailles de miel." },
+  { emoji: "🍎", nom: "Pompote", glucides: "environ 12 à 15 g la gourde", astuce: "Le classique Master Ratz : se trouve partout, se boit facilement, et coûte bien moins cher qu'un gel." },
   { emoji: "🌴", nom: "Dattes", glucides: "environ 15 à 18 g la grosse datte", astuce: "Parfaites pour les sorties longues à allure tranquille, moins pratiques à fond." },
   { emoji: "🍬", nom: "Pâtes de fruits", glucides: "environ 10 à 15 g le morceau", astuce: "Faciles à mâcher et à doser, à garder dans une poche." },
-  { emoji: "🥤", nom: "Boisson maison", glucides: "environ 30 g pour 500 ml", astuce: "500 ml d'eau, 2 cuillères à soupe de sirop ou de sucre et une petite pincée de sel. Presque gratuit !" },
 ];
 
 /* ---------- Le sac de la veille de course ---------- */
 const SAC_COURSE = [
-  { groupe: "📋 Admin", items: ["Dossard", "Épingles à nourrice (ou porte-dossard)", "Puce de chronométrage", "Certificat médical ou licence si demandé", "Plan d'accès et horaires du départ"] },
-  { groupe: "👟 Tenue", items: ["Chaussures de course", "Chaussettes testées à l'entraînement", "Short ou cuissard", "Brassière et t-shirt", "Montre chargée", "Casquette ou lunettes selon la météo", "Vieux sweat ou poncho à jeter au départ"] },
-  { groupe: "🍌 Nutrition", items: ["Petit-déjeuner testé", "Gels ou compotes pour la course", "Gourde ou flasque", "Une banane pour l'attente"] },
-  { groupe: "🩹 Confort", items: ["Crème anti-frottements", "Pansements", "Mouchoirs", "Crème solaire"] },
-  { groupe: "🏁 Après la course", items: ["Vêtements secs et chauds", "Tongs ou chaussures confort", "Collation et boisson de récup", "Sac pour les affaires mouillées", "Carte de transport et téléphone chargé"] },
+  { groupe: "📋 Admin", items: ["Dossard", "Épingles à nourrice (ou porte-dossard)"] },
+  { groupe: "👟 Tenue", items: ["Chaussures de course", "Chaussettes", "Short", "Brassière et t-shirt", "Montre chargée", "Casquette ou lunettes selon la météo", "Sac poubelle à jeter avant le départ"] },
+  { groupe: "🍌 Nutrition", items: ["Petit-déjeuner testé", "Gels ou compotes pour la course", "flasque"] },
+  { groupe: "🩹 Confort", items: ["Crème anti-frottements", "Mouchoirs", "Crème solaire"] },
 ];
 
 /* ---------- Comparateur gels & électrolytes ----------
@@ -494,7 +478,7 @@ const PLANNINGS = {
   },
 };
 
-/* ---------- Starter pack coureur débutant ----------
+/* ---------- Les essentiels coureur débutant ----------
    Le kit : prixMin / prixMax en euros (ordres de grandeur). indispensable: false = bonus.
    Le total du budget est calculé tout seul avec les éléments indispensables. */
 const STARTER_KIT = [
@@ -561,8 +545,8 @@ const PARIS_PRATIQUE = [
    rubriques : [id de la rubrique ou du sous-titre, nom de l'onglet], dans l'ordre d'affichage.
    Les rubriques qui ne sont dans aucun univers restent sur l'accueil (objectifs, chronos, histoire). */
 const UNIVERS = [
-  { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Starter pack, plans gratuits et plannings", couleur: "t-yellow",
-    rubriques: [["starter", "Starter pack"], ["plans", "Plans gratuits"], ["plannings", "Plannings"]] },
+  { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Les essentiels, plans gratuits et plannings", couleur: "t-yellow",
+    rubriques: [["starter", "Les essentiels"], ["plans", "Plans gratuits"], ["plannings", "Plannings"]] },
   { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Allures VMA, prédicteur, prépa marathon et cours à Paris", couleur: "t-coral",
     rubriques: [["vma", "Allures VMA"], ["predict", "Prédicteur"], ["prepa", "Prépa marathon"], ["cours", "Cours à Paris"]] },
   { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Nutrition, calcul des glucides et sac de la veille", couleur: "t-lime",
