@@ -984,16 +984,20 @@ const PISTE_PARIS = "À Paris, certains stades municipaux ont des créneaux en a
 const UNIVERS = [
   { id: "bons-plans", emoji: "🐭", nom: "Matos & bons plans", texte: "Mes favoris, le comparateur de gels et électrolytes, et les réductions", couleur: "t-lilac",
     rubriques: [["matos", "Mes favoris"], ["gels", "Comparateur gels"], ["reducs", "Réductions"]] },
-  { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Les grands principes, construire sa prépa, les séances types, le cardio, ta montre, le mental, la récup et tous les calculateurs", couleur: "t-coral",
-    rubriques: [["principes", "Les principes"], ["prepa", "Construire sa prépa"], ["plans", "Plans & applis"], ["plannings", "Semaine type"], ["vma", "Allures VMA"], ["predict", "Prédicteur"], ["cardio", "Zones cardio"], ["montre", "Ta montre"], ["seances", "Séances types"], ["echauffement", "Échauffement"], ["technique", "Technique"], ["mental", "Mental & stratégie"], ["progression", "Règle des 10 %"], ["recup", "Récup & fatigue"], ["alternatives", "Sports complémentaires"], ["coach", "Prendre un coach"]] },
-  { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Nutrition, calcul des glucides, temps de passage et sac de la veille", couleur: "t-lime",
-    rubriques: [["nutrition", "Nutrition"], ["glucides", "Calcul glucides"], ["passage", "Temps de passage"], ["sac", "Sac de la veille"]] },
+  { id: "entrainement", emoji: "🧭", nom: "Je planifie", texte: "Les grands principes, construire sa prépa, les plans, ta semaine type et la règle des 10 %", couleur: "t-coral",
+    rubriques: [["principes", "Les principes"], ["prepa", "Construire sa prépa"], ["plans", "Plans & applis"], ["plannings", "Semaine type"], ["progression", "Règle des 10 %"], ["coach", "Prendre un coach"]] },
+  { id: "allures", emoji: "⚡", nom: "Mes allures", texte: "Tes allures selon ta VMA, le prédicteur de chrono, tes zones cardio et ce que dit ta montre", couleur: "t-orange",
+    rubriques: [["vma", "Allures VMA"], ["predict", "Prédicteur"], ["cardio", "Zones cardio"], ["montre", "Ta montre"]] },
+  { id: "mes-seances", emoji: "🏃", nom: "Mes séances", texte: "Les séances types, l'échauffement et la technique de course", couleur: "t-pink",
+    rubriques: [["seances", "Séances types"], ["echauffement", "Échauffement"], ["technique", "Technique"]] },
+  { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Le mental et la stratégie, la nutrition, le calcul des glucides, les temps de passage et le sac de la veille", couleur: "t-lime",
+    rubriques: [["mental", "Mental & stratégie"], ["nutrition", "Nutrition"], ["glucides", "Calcul glucides"], ["passage", "Temps de passage"], ["sac", "Sac de la veille"]] },
   { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Le kit, un programme de 0 à 30 minutes, les règles de la piste et le glossaire pour te lancer", couleur: "t-yellow",
     rubriques: [["starter", "Les essentiels"], ["piste", "La piste"], ["glossaire", "Le glossaire"]] },
   { id: "paris", emoji: "📍", nom: "Bouger à Paris", texte: "Mes cours de sport préférés, les fontaines et les toilettes", couleur: "t-sky",
     rubriques: [["cours", "Cours de sport"], ["paris-pratique", "Eau & toilettes"]] },
-  { id: "sante", emoji: "🔬", nom: "Santé & science", texte: "SOS blessure et la science de la perf", couleur: "t-mint",
-    rubriques: [["sos", "SOS blessure"], ["science", "La science"]] },
+  { id: "sante", emoji: "🔬", nom: "Santé & récup", texte: "SOS blessure, la récup, les sports pour continuer sans courir et la science de la perf", couleur: "t-mint",
+    rubriques: [["sos", "SOS blessure"], ["recup", "Récup & fatigue"], ["alternatives", "Sans courir"], ["science", "La science"]] },
 ];
 
 /* ---------- Liens rapides (en haut de l'accueil) ----------

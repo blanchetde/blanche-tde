@@ -1013,11 +1013,19 @@ $("#starter-paris").innerHTML = PARIS_PRATIQUE.map((p) => `
   Object.values(pages).forEach((p) => p.querySelectorAll(".u-body [id]").forEach((el) => { ouVa[el.id] ??= p.id.slice(2); }));
 
   let actuel = null;
+  function compterVisite(path, title) {
+    const go = () => window.goatcounter?.count?.({ path, title });
+    if (window.goatcounter?.count) go();
+    else window.addEventListener("load", go, { once: true });
+  }
   function afficher() {
     const cible = decodeURIComponent(location.hash.slice(1));
     const u = ouVa[cible] || null;
-    const changement = u !== actuel;
+    const changement = u !== actuel || !afficher.vu;
     actuel = u;
+    // Statistiques : chaque thème ouvert compte comme une page (« / » = l'accueil)
+    if (changement) compterVisite(u ? `/${u}` : "/", u ? UNIVERS.find((x) => x.id === u).nom : "Accueil");
+    afficher.vu = true;
     document.body.classList.toggle("in-u", !!u);
     Object.entries(pages).forEach(([id, p]) => p.classList.toggle("on", id === u));
     document.title = u ? `${UNIVERS.find((x) => x.id === u).nom} · ${titreBase}` : titreBase;
