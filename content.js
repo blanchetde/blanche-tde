@@ -94,7 +94,7 @@ const COURS_PARIS = [
 const MATOS = [
   { cat: "Chaussures", nom: "ASICS Superblast 3", usage: "Sorties longues", pourquoi: "", prix: "", photo: "photos/asicssuperblast3.webp", lien: "#" },
   { cat: "Chaussures", nom: "Saucony Endorphin Azura", usage: "Fractionné et seuil", pourquoi: "", prix: "", photo: "photos/sauconyazura.jpeg", lien: "#" },
-  { cat: "Chaussures", nom: "adidas Adizero Adios Pro 4", usage: "Les jours de course", pourquoi: "", prix: "", photo: "photos/adidasadiospro4", lien: "#" },
+  { cat: "Chaussures", nom: "adidas Adizero Adios Pro 4", usage: "Les jours de course", pourquoi: "", prix: "", photo: "photos/adidasadiospro4.jpg", lien: "#" },
   { cat: "Mon short préféré", nom: "On Performance Tights", usage: "", pourquoi: "", prix: "", photo: "photos/onshorts.avif", lien: "#" },
   { cat: "Ma brassière préférée", nom: "Brassière Hoka", usage: "", pourquoi: "", prix: "", photo: "photos/hokabrassiere.webp", lien: "#" },
 ];
