@@ -57,7 +57,6 @@ $("#coach-options").innerHTML = tipsCoach(COACH_OPTIONS);
 $("#codes-list").hidden = CODES_PROMO.length === 0;
 $("#codes-transparence").hidden = CODES_PROMO.length === 0;
 $("#codes-transparence").textContent = TRANSPARENCE;
-if (!CODES_PROMO.length) $("#reducs-intro").textContent = "Mes astuces pour ne jamais payer plein pot.";
 $("#codes-list").innerHTML = CODES_PROMO.map((c, i) => `
   <button class="code" data-i="${i}" aria-label="Copier le code ${esc(c.code)}">
     <span class="reduc">${esc(c.reduc)}</span>
@@ -91,8 +90,9 @@ $("#cours-bons-plans").innerHTML = COURS_BONS_PLANS.map((t) => `
   const rendre = () => {
     const q = norm($("#glossaire-search").value.trim());
     const liste = q ? mots.filter((m) => norm(m.mot + " " + m.def).includes(q)) : mots;
+    // Repliés par défaut ; ouverts quand on cherche un mot
     $("#glossaire-list").innerHTML = liste.map((m) => `
-      <div class="tip"><span class="em">📖</span><div><b>${esc(m.mot)}</b><p>${esc(m.def)}</p></div></div>`).join("");
+      <details class="glo"${q ? " open" : ""}><summary>${esc(m.mot)}</summary><p>${esc(m.def)}</p></details>`).join("");
     $("#glossaire-vide").hidden = liste.length > 0;
   };
   $("#glossaire-search").addEventListener("input", rendre);
@@ -755,7 +755,8 @@ function noteNutri(g) {
   };
   const euro = (n) => `${n.toFixed(2).replace(".", ",")} €`;
   const fmt = (n) => String(n).replace(".", ",");
-  let filtre = "gels", tri = "nutri";
+  let filtre = "gels", tri = "nutri", tous = false;
+  const APERCU = 3; // le podium, puis « Voir les autres »
 
   // encadrés « pourquoi ? » (gels, électrolytes) : repliés, on les lit avec le +
   const encadre = (sel, info) => {
@@ -785,7 +786,10 @@ function noteNutri(g) {
     $("#elec-info").hidden = filtre !== "electrolytes";
     $("#gel-unite").textContent = filtre === "gels" ? "Prix pour 10 g de glucides" : "Prix pour 500 mg de sodium";
 
-    $("#gel-list").innerHTML = liste.map((g, i) => {
+    const reduit = !tous && liste.length > APERCU + 1;
+    $("#gel-plus").hidden = !reduit;
+    $("#gel-plus").innerHTML = reduit ? `<button class="btn" type="button">Voir les ${liste.length - APERCU} autres 👇</button>` : "";
+    $("#gel-list").innerHTML = (reduit ? liste.slice(0, APERCU) : liste).map((g, i) => {
       const r = ratio(g), { note, raisons } = notes.get(g);
       const stat = (l, v, u) => `<div><small>${l}</small><b>${v != null ? `${fmt(v)}${u}` : "–"}</b></div>`;
       const badges = [note === topNutri ? `<span class="best b-nutri">💪 Top nutrition</span>` : "", g === topPrix ? `<span class="best">🐭 Meilleur prix</span>` : "", g.favori ? `<span class="best b-fav">💖 Mon choix</span>` : ""].join("");
@@ -817,14 +821,19 @@ function noteNutri(g) {
   $("#gel-filters").innerHTML = Object.entries(GROUPES).map(([k, t]) => `<button data-k="${k}" class="${k === filtre ? "on" : ""}">${t}</button>`).join("");
   $("#gel-filters").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
-    filtre = b.dataset.k;
+    filtre = b.dataset.k; tous = false;
     $("#gel-filters").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
     render();
   });
   $("#gel-sort").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
-    tri = b.dataset.t;
+    tri = b.dataset.t; tous = false;
     $("#gel-sort").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+    render();
+  });
+  $("#gel-plus").addEventListener("click", (e) => {
+    if (!e.target.closest("button")) return;
+    tous = true;
     render();
   });
   render();
@@ -861,13 +870,14 @@ const VERDICTS = { oui: "✅ Ça marche", bof: "🤷 Ça dépend", non: "❌ Inu
 const pubmed = (titre) => `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(titre)}`;
 function sciCard(s) {
   return `
-    <article class="card sci">
-      <span class="verdict v-${s.verdict}">${VERDICTS[s.verdict]}</span>
-      <h3><span>${s.emoji}</span>${esc(s.nom)}</h3>
-      <p>${esc(s.resume)}</p>
-      <p class="advice">${esc(s.conseil)}</p>
-      <div class="studies">📚 ${s.etudes.map((e) => `<a href="${pubmed(e.titre)}" target="_blank" rel="noopener">${esc(e.ref)}</a>`).join(" · ")}</div>
-    </article>`;
+    <details class="card sci">
+      <summary><span class="verdict v-${s.verdict}">${VERDICTS[s.verdict]}</span><h3><span>${s.emoji}</span>${esc(s.nom)}</h3></summary>
+      <div class="sci-body">
+        <p>${esc(s.resume)}</p>
+        <p class="advice">${esc(s.conseil)}</p>
+        <div class="studies">📚 ${s.etudes.map((e) => `<a href="${pubmed(e.titre)}" target="_blank" rel="noopener">${esc(e.ref)}</a>`).join(" · ")}</div>
+      </div>
+    </details>`;
 }
 // Les compléments (rubrique à part), puis la récup (dans « Récup & fatigue »)
 [["science-list", "Compléments"], ["recup-list", "Récup"]].forEach(([id, categorie]) => {
@@ -1016,12 +1026,45 @@ $("#starter-paris").innerHTML = PARIS_PRATIQUE.map((p) => `
         <div class="tiles u-more">${autres.map((x) => `<a href="#${x.id}" class="tile ${x.couleur}"><b>${x.emoji}</b><span>${esc(x.nom)}</span></a>`).join("")}</div>
       </div>`;
     const body = page.querySelector(".u-body");
+    // Une rubrique = un onglet. Si plusieurs rubriques sont dans la même section (ex. Jour J),
+    // on la découpe à leurs sous-titres : chaque morceau va dans son propre onglet.
+    const morceaux = {}, parSection = new Map();
     u.rubriques.forEach(([id]) => {
       const el = document.getElementById(id);
       if (!el) return;
       const section = el.closest("section.section") || el;
-      if (section.parentElement !== body) body.appendChild(section);
-      ouVa[id] = u.id; ouVa[section.id] = u.id;
+      if (!parSection.has(section)) parSection.set(section, []);
+      parSection.get(section).push(id);
+    });
+    parSection.forEach((ids, section) => {
+      const enfants = [...section.children];
+      const debut = (id) => {
+        let x = document.getElementById(id);
+        if (x === section) return 0;
+        while (x.parentElement !== section) x = x.parentElement;
+        return enfants.indexOf(x);
+      };
+      const reperes = ids.map((id) => [id, debut(id)]).sort((a, b) => a[1] - b[1]);
+      reperes[0][1] = 0;
+      reperes.forEach(([id, d], i) => {
+        if (i === 0) { morceaux[id] = section; return; }
+        const fin = i + 1 < reperes.length ? reperes[i + 1][1] : enfants.length;
+        const part = document.createElement("section");
+        part.className = section.className;
+        enfants.slice(d, fin).forEach((n) => part.appendChild(n));
+        morceaux[id] = part;
+      });
+    });
+    const presentes = u.rubriques.filter(([id]) => morceaux[id]);
+    presentes.forEach(([id], i) => {
+      const panel = document.createElement("div");
+      panel.className = "u-panel"; panel.dataset.id = id;
+      panel.appendChild(morceaux[id]);
+      const suite = presentes[i + 1];
+      if (suite) panel.insertAdjacentHTML("beforeend", `<a class="u-next" href="#${suite[0]}"><small>Rubrique suivante</small>${esc(suite[1])} →</a>`);
+      body.appendChild(panel);
+      ouVa[id] = u.id;
+      if (morceaux[id].id) ouVa[morceaux[id].id] = u.id;
     });
     ouVa[u.id] = u.id;
     (u.anciens || []).forEach((a) => { ouVa[a] ??= u.id; });
@@ -1051,30 +1094,32 @@ $("#starter-paris").innerHTML = PARIS_PRATIQUE.map((p) => `
     Object.entries(pages).forEach(([id, p]) => p.classList.toggle("on", id === u));
     document.title = u ? `${UNIVERS.find((x) => x.id === u).nom} · ${titreBase}` : titreBase;
 
+    const el = cible && document.getElementById(cible);
+    if (!u) {
+      if (el && el.offsetParent !== null) requestAnimationFrame(() => el.scrollIntoView({ behavior: changement ? "instant" : "smooth", block: "start" }));
+      else if (changement) window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    // Dans un thème : on n'affiche que l'onglet de la cible (le premier si on arrive par la tuile)
+    const page = pages[u];
+    const panneaux = [...page.querySelectorAll(".u-panel")];
+    const panneau = (cible !== u && el && el.closest(".u-panel")) || panneaux[0];
+    const autreOnglet = !panneau.classList.contains("on");
+    panneaux.forEach((p) => p.classList.toggle("on", p === panneau));
+    const tabs = [...page.querySelectorAll(".u-tabs a")];
+    tabs.forEach((t) => t.classList.toggle("on", t.dataset.id === panneau.dataset.id));
+    const actif = tabs.find((t) => t.classList.contains("on"));
     requestAnimationFrame(() => {
-      const el = cible && document.getElementById(cible);
-      if (u && (cible === u || !el)) window.scrollTo({ top: 0, behavior: "instant" });
-      else if (el && el.offsetParent !== null) el.scrollIntoView({ behavior: changement ? "instant" : "smooth", block: "start" });
-      else if (!u && changement) window.scrollTo({ top: 0, behavior: "instant" });
-      majOnglet();
+      if (actif) actif.parentElement.scrollTo({ left: actif.offsetLeft - 16, behavior: "smooth" });
+      if (cible === u || !el) { window.scrollTo({ top: 0, behavior: "instant" }); return; }
+      if (cible === panneau.dataset.id) {
+        // Début de l'onglet : on remonte juste sous la barre d'onglets (sans redescendre si on est déjà au-dessus)
+        const haut = page.querySelector(".u-body").getBoundingClientRect().top + window.scrollY - 124;
+        if (changement || window.scrollY > haut) window.scrollTo({ top: changement ? 0 : haut, behavior: "instant" });
+      } else el.scrollIntoView({ behavior: changement || autreOnglet ? "instant" : "smooth", block: "start" });
     });
   }
 
-  // Onglet actif selon le défilement
-  function majOnglet() {
-    if (!actuel) return;
-    const tabs = [...pages[actuel].querySelectorAll(".u-tabs a")];
-    let actif = tabs[0];
-    tabs.forEach((t) => { const el = document.getElementById(t.dataset.id); if (el && el.getBoundingClientRect().top < 160) actif = t; });
-    tabs.forEach((t) => t.classList.toggle("on", t === actif));
-    if (actif && actif.dataset.vu !== "1") {
-      tabs.forEach((t) => (t.dataset.vu = ""));
-      actif.dataset.vu = "1";
-      actif.parentElement.scrollTo({ left: actif.offsetLeft - 16, behavior: "smooth" });
-    }
-  }
-  let tic;
-  window.addEventListener("scroll", () => { cancelAnimationFrame(tic); tic = requestAnimationFrame(majOnglet); }, { passive: true });
   window.addEventListener("hashchange", afficher);
   afficher();
 })();

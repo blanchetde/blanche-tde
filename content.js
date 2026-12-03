@@ -69,17 +69,17 @@ const CODES_PROMO = [
 /* ---------- Transparence sur les partenariats ----------
    S'affiche sous tes codes promo. Si un jour tu ajoutes des liens affiliés (tu touches une commission sur l'achat),
    change la 2e phrase pour le dire. */
-const TRANSPARENCE = "🤝 Transparence : ces codes viennent de partenariats avec les marques (collaboration commerciale). Je peux recevoir une contrepartie quand tu les utilises, sans que ça te coûte plus cher. Je ne partage que des marques que j'utilise vraiment, et mes avis restent les miens. Les autres liens du site (matos, gels, salles…) ne sont pas sponsorisés : je ne touche rien dessus.";
+const TRANSPARENCE = "🤝 Transparence : ces codes viennent de partenariats. Je peux recevoir une contrepartie quand tu les utilises, sans que ça te coûte plus cher. Je ne partage que des marques que j'utilise vraiment. Les autres liens du site ne sont pas sponsorisés.";
 
 const ASTUCES_REDUC = [
   { emoji: "🔍", titre: "Un comparateur de matos running", texte: "Compare les chaussures et les équipements de running, avec les promos du moment, avant d'acheter.", liens: [["The Running Collective", "https://app.therunningcollective.fr/"]] },
   { emoji: "🏢", titre: "Ton CE (ou CSE)", texte: "Regarde la plateforme de ton comité d'entreprise : réductions sur les marques de sport, billets, abonnements de salle et parfois même les dossards." },
   { emoji: "🎓", titre: "Si t'es étudiant·e", texte: "Inscris-toi sur Student Beans et UNiDAYS : beaucoup de marques de running y ont des codes étudiants.", liens: [["Student Beans", "https://www.studentbeans.com/fr"], ["UNiDAYS", "https://www.myunidays.com/FR/fr-FR"]] },
+  { emoji: "🔎", titre: "Joko ou Coupert pour les codes promo", texte: "Des applis et extensions gratuites qui cherchent les codes promo pour toi au moment de payer, et te reversent un peu de cashback.", liens: [["Joko", "https://www.joko.com/"], ["Coupert", "https://www.coupert.com/"]] },
   { emoji: "🎟️", titre: "Les cours d'essai", texte: "Presque toutes les salles offrent un premier cours gratuit ou à prix réduit." },
   { emoji: "💳", titre: "Les cartes de fidélité et les newsletters", texte: "Gratuites dans la plupart des enseignes sport : points, offres d'anniversaire, ventes privées. Et en t'inscrivant à la newsletter, tu as souvent une réduction sur ta première commande." },
   { emoji: "👟", titre: "Prendre l'ancien modèle", texte: "Quand une nouvelle version sort, la précédente baisse souvent de 30 à 40 %. Et elle est quasi identique." },
   { emoji: "♻️", titre: "La seconde main", texte: "Vinted et les rayons « seconde vie » des magasins de sport, parfaits pour le textile et le vélo." },
-  { emoji: "🔎", titre: "Joko ou Coupert pour les codes promo", texte: "Des applis et extensions gratuites qui cherchent les codes promo pour toi au moment de payer, et te reversent un peu de cashback.", liens: [["Joko", "https://www.joko.com/"], ["Coupert", "https://www.coupert.com/"]] },
 ];
 
 /* ---------- Le glossaire du running ----------
@@ -1003,11 +1003,7 @@ const PISTE_INFOS = [
 const PISTE_REGLES = [
   { emoji: "🏎️", titre: "Les couloirs intérieurs, pour aller vite", texte: "Les couloirs 1 et 2 sont pour celles et ceux qui font leurs fractions. Tu t'échauffes ou tu récupères ? Va dans les couloirs extérieurs." },
   { emoji: "🛑", titre: "Ne t'arrête jamais dans le couloir 1", texte: "Fin de ta fraction ? Continue quelques mètres et décale-toi vers l'extérieur avant de ralentir, en regardant derrière toi. Quelqu'un arrive peut-être à fond." },
-  { emoji: "📣", titre: "« Piste ! »", texte: "Quand quelqu'un crie « piste » ou « couloir » derrière toi, c'est qu'il arrive vite : décale-toi à droite sans faire d'écart brusque. Et tu peux le crier aussi." },
   { emoji: "👀", titre: "Regarde avant de traverser", texte: "Comme une route : on regarde à gauche (d'où arrivent les coureurs) avant de traverser la piste. Et on ne stationne pas dessus pour discuter." },
-  { emoji: "🥏", titre: "Attention à la pelouse", texte: "Au milieu, il y a parfois des lanceurs de javelot, de disque ou de poids. Ne coupe jamais par la pelouse et ne t'y pose pas pour tes étirements si ça lance." },
-  { emoji: "👟", titre: "Pas besoin de pointes", texte: "Tes chaussures de route habituelles sont parfaites. Les pointes, c'est pour plus tard (et pas toutes les pistes les acceptent)." },
-  { emoji: "🎧", titre: "Une oreille libre", texte: "Musique pas trop fort, ou un seul écouteur : tu dois entendre quand on te demande le passage." },
   { emoji: "🤝", titre: "Les clubs sont prioritaires", texte: "Pendant leurs créneaux, les clubs ont souvent la priorité sur les couloirs intérieurs. Pour être tranquille, vise les heures creuses (midi, ou tôt le matin)." },
 ];
 const PISTE_PARIS = "À Paris, certains stades municipaux ont des créneaux en accès libre et gratuits pour les particuliers. Cherche le nom du stade le plus proche de chez toi sur paris.fr pour connaître ses horaires.";

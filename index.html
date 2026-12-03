@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=123">
+  <link rel="stylesheet" href="styles.css?v=128">
 </head>
 <body>
 
@@ -81,15 +81,22 @@
     <h3 class="sub">✨ Les règles d'or</h3>
     <div class="tips" id="starter-regles"></div>
 
-    <h3 class="sub">🙈 Les erreurs de débutant</h3>
-    <div class="tips" id="starter-erreurs"></div>
+    <!-- Repliés pour raccourcir la page : on les ouvre en touchant le titre -->
+    <details class="fold">
+      <summary><h3 class="sub">🙈 Les erreurs de débutant</h3></summary>
+      <div class="tips" id="starter-erreurs"></div>
+    </details>
 
-    <h3 class="sub">😰 Je fais ma première course, je stresse !</h3>
-    <p class="starter-intro">Respire, tu vas y arriver. Voici mes conseils pour arriver sereine au départ et profiter de ta première course.</p>
-    <div class="tips" id="starter-stress"></div>
+    <details class="fold">
+      <summary><h3 class="sub">😰 Je fais ma première course, je stresse !</h3></summary>
+      <p class="starter-intro">Respire, tu vas y arriver. Voici mes conseils pour arriver sereine au départ et profiter de ta première course.</p>
+      <div class="tips" id="starter-stress"></div>
+    </details>
 
-    <h3 class="sub">📱 Les applis gratuites</h3>
-    <div class="tips" id="starter-applis"></div>
+    <details class="fold">
+      <summary><h3 class="sub">📱 Les applis gratuites</h3></summary>
+      <div class="tips" id="starter-applis"></div>
+    </details>
     <p class="disclaimer">💡 Une fois les 30 minutes atteintes, pioche un plan dans les <a href="#plans">plans et applis</a> ou construis <a href="#plannings">ta semaine type</a>. Pour boire ou faire pipi en route : <a href="#paris-pratique">les cartes des fontaines et des toilettes</a>. Les prix du kit sont des ordres de grandeur.</p>
   </section>
 
@@ -227,7 +234,6 @@
     <div class="section-head">
       <span class="tag t-coral">💸 Réductions</span>
       <h2>Payer moins, courir plus</h2>
-      <p id="reducs-intro">Mes codes partenaires (clique pour copier) et mes astuces pour ne jamais payer plein pot.</p>
     </div>
     <div class="codes" id="codes-list"></div>
     <p class="disclaimer transparence" id="codes-transparence"></p>
@@ -315,7 +321,7 @@
     <div class="paces" id="paces"></div>
     <p class="disclaimer">💡 Les pourcentages sont des moyennes : selon ton profil (plutôt rapide ou plutôt endurante), tes vraies allures peuvent varier un peu. Ajuste avec tes sensations.</p>
 
-    <div class="vma-test">
+    <div class="vma-test" id="cooper">
       <h3 class="sub">C'est quoi, la VMA ?</h3>
       <p>La <b>Vitesse Maximale Aérobie</b>, c'est la vitesse à partir de laquelle ton corps consomme le maximum d'oxygène possible (ta VO2max). On peut la tenir environ 4 à 7 minutes. C'est ta référence pour calculer toutes tes allures d'entraînement.</p>
 
@@ -602,6 +608,7 @@
     <details class="elec-info gel-info" id="gel-info" hidden></details>
     <details class="elec-info" id="elec-info" hidden></details>
     <div class="cards" id="gel-list"></div>
+    <div class="seances-plus" id="gel-plus" hidden></div>
     <details class="gel-how">
       <summary>💪 Comment je calcule l'intérêt nutritionnel ?</summary>
       <p><b>Gels et alternatives (sur 5)</b></p>
@@ -724,7 +731,7 @@
 <!-- Statistiques de visite sans cookies : tableau de bord sur https://masteratz.goatcounter.com -->
 <script>window.goatcounter = { no_onload: true };</script>
 <script data-goatcounter="https://masteratz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="content.js?v=123"></script>
-<script src="app.js?v=123"></script>
+<script src="content.js?v=128"></script>
+<script src="app.js?v=128"></script>
 </body>
 </html>
