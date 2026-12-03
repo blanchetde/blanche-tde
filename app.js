@@ -203,13 +203,14 @@ renderControls();
 renderWeek();
 
 /* ---------- Matos ---------- */
-const matosEmoji = (cat) => { const c = cat.toLowerCase(); return c.includes("short") ? "🩳" : c.includes("brassi") ? "🎽" : "👟"; };
+const budgetTag = (x) => x.budget ? `<span class="budget" title="${esc(x.budgetNote || "")}">${esc(x.budget)}</span>` : "";
+const matosEmoji = (cat) => { const c = cat.toLowerCase(); return c.includes("short") ? "🩳" : c.includes("brassi") ? "🎽" : c.includes("lunette") ? "🕶️" : "👟"; };
 $("#matos-list").innerHTML = MATOS.map((m) => {
   const fav = /short|préféré/i.test(m.cat);
   return `
   <article class="card ${fav ? "fav" : ""}">
     <div class="matos-photo">${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.nom)}" loading="lazy">` : matosEmoji(m.cat)}</div>
-    <div class="meta"><span class="${fav ? "t-pink" : "t-sky"}">${fav ? "💖 " : ""}${esc(m.cat)}</span></div>
+    <div class="meta"><span class="${fav ? "t-pink" : "t-sky"}">${fav ? "💖 " : ""}${esc(m.cat)}</span>${budgetTag(m)}</div>
     <h3>${esc(m.nom)}</h3>
     ${m.usage ? `<p><b>Pour :</b> ${esc(m.usage)}</p>` : ""}
     ${m.pourquoi ? `<p class="quote">${esc(m.pourquoi)}</p>` : ""}
@@ -222,7 +223,7 @@ $("#matos-list").innerHTML = MATOS.map((m) => {
 $("#nutri-fav").innerHTML = NUTRITION_FAV.map((n) => `
   <article class="card fav">
     <div class="matos-photo">${n.photo ? `<img src="${esc(n.photo)}" alt="${esc(n.nom)}" loading="lazy">` : n.emoji}</div>
-    <div class="meta"><span class="t-pink">💖 ${esc(n.type)}</span></div>
+    <div class="meta"><span class="t-pink">💖 ${esc(n.type)}</span>${budgetTag(n)}</div>
     <h3>${esc(n.nom)}</h3>
     <p><b>${esc(n.marque)}</b></p>
     ${n.pourquoi ? `<p class="quote">${esc(n.pourquoi)}</p>` : ""}
@@ -836,27 +837,21 @@ if (typeof MON_KINE !== "undefined" && MON_KINE.nom && !MON_KINE.nom.includes("�
 /* ---------- La science ---------- */
 const VERDICTS = { oui: "✅ Ça marche", bof: "🤷 Ça dépend", non: "❌ Inutile" };
 const pubmed = (titre) => `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(titre)}`;
-function renderScience(filtre) {
-  const items = filtre === "Tout" ? SCIENCE : SCIENCE.filter((s) => s.categorie === filtre);
-  $("#science-list").innerHTML = items.map((s) => `
+function sciCard(s) {
+  return `
     <article class="card sci">
       <span class="verdict v-${s.verdict}">${VERDICTS[s.verdict]}</span>
       <h3><span>${s.emoji}</span>${esc(s.nom)}</h3>
       <p>${esc(s.resume)}</p>
       <p class="advice">${esc(s.conseil)}</p>
       <div class="studies">📚 ${s.etudes.map((e) => `<a href="${pubmed(e.titre)}" target="_blank" rel="noopener">${esc(e.ref)}</a>`).join(" · ")}</div>
-    </article>`).join("");
+    </article>`;
 }
-$("#science-list").classList.add("sci-list");
-const cats = ["Tout", ...new Set(SCIENCE.map((s) => s.categorie))];
-$("#science-filters").innerHTML = cats.map((c, i) => `<button class="${i ? "" : "on"}">${esc(c)}</button>`).join("");
-$("#science-filters").addEventListener("click", (e) => {
-  const b = e.target.closest("button");
-  if (!b) return;
-  $("#science-filters").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
-  renderScience(b.textContent);
+// Deux sections l'une après l'autre : les compléments, puis la récup
+[["science-list", "Compléments"], ["recup-list", "Récup"]].forEach(([id, categorie]) => {
+  $("#" + id).classList.add("sci-list");
+  $("#" + id).innerHTML = SCIENCE.filter((s) => s.categorie === categorie).map(sciCard).join("");
 });
-renderScience("Tout");
 
 /* ---------- À propos ---------- */
 $("#about-text").innerHTML = A_PROPOS.map((p) => `<p>${esc(p)}</p>`).join("");
@@ -1075,7 +1070,7 @@ $("#starter-paris").innerHTML = PARIS_PRATIQUE.map((p) => `
 /* ---------- Principes, échauffement, technique ---------- */
 (() => {
   const tips = (arr) => arr.map((t) => `
-  <div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p>${t.lien ? `<a class="card-link" href="#${t.lien[0]}">${esc(t.lien[1])}</a>` : ""}</div></div>`).join("");
+  <div class="tip"><span class="em">${t.emoji}</span><div>${t.tag ? `<span class="mini-tag tip-tag">${esc(t.tag)}</span>` : ""}<b>${esc(t.titre)}</b><p>${esc(t.texte)}</p>${t.lien ? `<a class="card-link" href="#${t.lien[0]}">${esc(t.lien[1])}</a>` : ""}</div></div>`).join("");
   const remplir = (id, arr) => { const el = document.getElementById(id); if (el && typeof arr !== "undefined") el.innerHTML = tips(arr); };
   if (typeof PRINCIPES !== "undefined") remplir("principes-list", PRINCIPES);
   if (typeof ZONES !== "undefined") $("#zones").innerHTML = ZONES.map((z) => `

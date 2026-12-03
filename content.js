@@ -188,21 +188,24 @@ const COURS_BONS_PLANS = [
   { emoji: "🏢", titre: "Wellpass avec le taf", texte: "C'est beaucoup moins cher que les abonnements pris directement avec les salles. Si ton entreprise ne le propose pas, demande à des potes de te parrainer !", liens: [["Wellpass", "https://wellpass.fr/"]] },
 ];
 
-/* ---------- Mon matos ----------*/
+/* ---------- Mon matos ----------
+   budget : le symbole prix de l'article. "€" moins de 30 €, "€€" de 30 à 100 €, "€€€" plus de 100 €.
+   budgetNote : le prix approximatif, affiché au survol (facultatif). */
 const MATOS = [
-  { cat: "Chaussures", nom: "ASICS Superblast 3", usage: "Sorties longues", pourquoi: "", prix: "", photo: "photos/asicssuperblast3.webp", lien: "#" },
-  { cat: "Chaussures", nom: "Saucony Endorphin Azura", usage: "Fractionné et seuil", pourquoi: "", prix: "", photo: "photos/sauconyazura.jpeg", lien: "#" },
-  { cat: "Chaussures", nom: "adidas Adizero Adios Pro 4", usage: "Les jours de course", pourquoi: "", prix: "", photo: "photos/adidasadiospro4.jpg", lien: "#" },
-  { cat: "Mon short préféré", nom: "On Performance Tights Shorts", usage: "", pourquoi: "", prix: "", photo: "photos/onshorts.avif", lien: "#" },
-  { cat: "Ma brassière préférée", nom: "Brassière Hoka Race Day", usage: "", pourquoi: "", prix: "", photo: "photos/hokabrassiere.jpg", lien: "#" },
+  { cat: "Chaussures", nom: "ASICS Superblast 3", usage: "Sorties longues", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Plus de 100 €", photo: "photos/asicssuperblast3.webp", lien: "#" },
+  { cat: "Chaussures", nom: "Saucony Endorphin Azura", usage: "Fractionné et seuil", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Environ 160 €", photo: "photos/sauconyazura.jpeg", lien: "#" },
+  { cat: "Chaussures", nom: "adidas Adizero Adios Pro 4", usage: "Les jours de course", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Environ 250 € (souvent moins cher en promo)", photo: "photos/adidasadiospro4.jpg", lien: "#" },
+  { cat: "Mon short préféré", nom: "On Performance Tights Shorts", usage: "", pourquoi: "", prix: "", budget: "€€", budgetNote: "Environ 70 €", photo: "photos/onshorts.avif", lien: "#" },
+  { cat: "Ma brassière préférée", nom: "Brassière Hoka Race Day", usage: "", pourquoi: "", prix: "", budget: "€€", budgetNote: "Entre 30 et 100 €", photo: "photos/hokabrassiere.jpg", lien: "#" },
+  { cat: "Mes lunettes préférées", nom: "Blazt Vision™ lunettes de vitesse", usage: "", pourquoi: "", prix: "", budget: "€€", budgetNote: "59,99 €", photo: "", lien: "https://www.blazt.fr/products/vision%E2%84%A2-lunettes-de-vitesse?variant=54651426832725" },
 ];
 
 /* ---------- Ma nutrition préférée ----------
    pourquoi, photo et lien sont facultatifs (photo : "photos/xxx.jpg"). */
 const NUTRITION_FAV = [
-  { type: "Électrolytes", emoji: "💧", marque: "60 pourcent", nom: "Électrolytes citron", pourquoi: "", photo: "photos/60pourcent.jpg", lien: "#" },
-  { type: "Gel", emoji: "⚡", marque: "TA Energy", nom: "Gel Salted Raspberry", pourquoi: "", photo: "photos/geltasaltedrasberry.avif", lien: "#" },
-  { type: "Gommes", emoji: "🍬", marque: "TA Energy", nom: "Gommes Citron Margarita", pourquoi: "", photo: "photos/tagommes.jpg", lien: "#" },
+  { type: "Électrolytes", emoji: "💧", marque: "60 pourcent", nom: "Électrolytes citron", pourquoi: "", budget: "€", budgetNote: "Environ 1,43 € le stick", photo: "photos/60pourcent.jpg", lien: "#" },
+  { type: "Gel", emoji: "⚡", marque: "TA Energy", nom: "Gel Salted Raspberry", pourquoi: "", budget: "€€", budgetNote: "Environ 2,50 € le gel", photo: "photos/geltasaltedrasberry.avif", lien: "#" },
+  { type: "Gommes", emoji: "🍬", marque: "TA Energy", nom: "Gommes Citron Margarita", pourquoi: "", budget: "€€", budgetNote: "Environ 2,50 € le paquet", photo: "photos/tagommes.jpg", lien: "#" },
 ];
 
 /* ---------- Compètes & chronos ----------
@@ -346,14 +349,10 @@ const MENTAL_DISTANCES = [
   { emoji: "🏃‍♀️", nom: "Marathon", couleur: "mint", plan: "La course commence au 30e", texte: "Jusqu'au 30e km, tu dois avoir l'impression que c'est trop facile. Vise un 2e semi aussi rapide (ou un peu plus) que le 1er. Mange tôt et régulièrement, avant d'avoir faim." },
 ];
 const MENTAL_OUTILS = [
-  { emoji: "🗣️", titre: "Le dialogue interne", texte: "Parle-toi de façon encourageante, en te disant « tu » : « Allez, tu gères, tu l'as fait à l'entraînement. » Des études montrent que le dialogue positif aide à tenir plus longtemps un effort." },
-  { emoji: "🔂", titre: "Le mantra", texte: "Une phrase courte, à répéter au rythme de tes pas quand ça devient dur : « Légère et rapide », « Je suis forte », « Encore un ». Trouve-la à l'entraînement, pas le jour J." },
+  { emoji: "🗣️", titre: "Le dialogue interne", tag: "💖 Mon astuce préférée", texte: "Parle-toi de façon encourageante, en te disant « tu » : « Allez, tu gères, tu l'as fait à l'entraînement. » Des études montrent que le dialogue positif aide à tenir plus longtemps un effort." },
   { emoji: "🍕", titre: "Découper la course", texte: "Ne pense jamais aux 15 km qui restent. Pense au prochain ravito, au prochain km, au prochain lampadaire. Un petit objectif à la fois." },
   { emoji: "😊", titre: "Sourire", texte: "Ça a l'air bête, mais une étude a montré que sourire en courant rend l'effort un peu plus facile à ressentir. Et ça relâche le visage et les épaules au passage." },
   { emoji: "🎯", titre: "Le focus", texte: "Quand tu cours vite, concentre-toi sur toi (posture, bras, respiration). Quand c'est long et facile, laisse ton esprit partir : paysage, public, musique." },
-  { emoji: "🧩", titre: "Les plans « si… alors »", texte: "Prépare tes réponses à l'avance : « Si j'ai un point de côté, alors je souffle fort et je ralentis 1 min. » « Si je suis en retard sur mon temps, alors je ne force pas avant le 15e. » Le jour J, tu n'as plus à réfléchir." },
-  { emoji: "🅰️", titre: "Les objectifs A, B et C", texte: "A : le rêve si tout va bien. B : réaliste. C : finir avec le sourire. Comme ça, même un jour sans, tu as un objectif à atteindre et tu ne lâches pas." },
-  { emoji: "🎬", titre: "La visualisation", texte: "La veille, imagine ta course du départ à l'arrivée : ton échauffement, ton allure, et surtout le moment dur et comment tu le surmontes. Ton cerveau sera prêt quand il arrivera." },
 ];
 const MENTAL_DUR = [
   { emoji: "🔥", titre: "Ça brûle, c'est normal", texte: "Jambes lourdes, souffle court, envie d'arrêter : c'est l'effort, pas une blessure. Par contre, une douleur vive à un endroit précis qui te fait boiter, c'est stop." },
@@ -587,6 +586,18 @@ const SCIENCE = [
     etudes: [{ titre: "IOC consensus statement: dietary supplements and the high-performance athlete", ref: "Maughan et al., 2018, BJSM" }],
   },
   {
+    nom: "Vitamine B12", emoji: "🥬", categorie: "Compléments", verdict: "bof",
+    resume: "Elle se trouve uniquement dans les produits animaux (viande, poisson, œufs, laitages). Si tu manges végétarien ou vegan, c'est un complément vraiment utile, voire indispensable. Si tes taux sont bons, elle n'améliore pas la performance.",
+    conseil: "Si tu ne manges pas ou peu de produits animaux, parles-en à ton médecin pour une supplémentation. Sinon, une prise de sang (dosage de la B12) avant d'acheter quoi que ce soit.",
+    etudes: [{ titre: "Vegan diets: practical advice for athletes and exercisers", ref: "Rogerson, 2017, JISSN" }],
+  },
+  {
+    nom: "Oméga-3", emoji: "🐟", categorie: "Compléments", verdict: "bof",
+    resume: "Les oméga-3 (EPA et DHA, présents dans les poissons gras) sont bons pour la santé en général, mais leur effet sur la performance est limité et les études donnent des résultats mélangés. Ils pourraient aider un peu contre les courbatures après des efforts qui abîment les muscles.",
+    conseil: "Mange du poisson gras (saumon, maquereau, sardines) 1 à 2 fois par semaine : c'est la meilleure source. Une capsule n'a de sens que si tu n'en manges jamais, et demande l'avis de ton médecin avant, surtout si tu as un traitement.",
+    etudes: [{ titre: "Applications of omega-3 polyunsaturated fatty acid supplementation for sport performance", ref: "Philpott et al., 2019, Research in Sports Medicine"}],
+  },
+  {
     nom: "Bêta-alanine", emoji: "🧪", categorie: "Compléments", verdict: "bof",
     resume: "Un petit effet sur les efforts très intenses de 1 à 4 minutes. Elle donne des picotements sur la peau, sans danger.",
     conseil: "Intéressante pour l'Hyrox ou les courses courtes, peu d'intérêt pour un semi ou un marathon.",
@@ -597,6 +608,18 @@ const SCIENCE = [
     resume: "Les nitrates améliorent un peu l'endurance, surtout chez les sportifs pas encore très entraînés.",
     conseil: "Le plus simple : des légumes riches en nitrates (betterave, épinards, roquette) dans ton alimentation.",
     etudes: [{ titre: "IOC consensus statement: dietary supplements and the high-performance athlete", ref: "Maughan et al., 2018, BJSM" }],
+  },
+  {
+    nom: "Magnésium", emoji: "🔋", categorie: "Compléments", verdict: "bof",
+    resume: "Souvent pris contre les crampes, mais les preuves manquent : la revue Cochrane n'a trouvé aucune étude solide sur les crampes liées au sport, et le magnésium semble peu efficace chez les personnes âgées. Il ne sert surtout que si ton alimentation en manque.",
+    conseil: "Privilégie les aliments riches en magnésium (oléagineux, légumes verts, légumineuses, chocolat noir). Une cure ne fait pas disparaître des crampes d'effort, et elle peut donner la diarrhée.",
+    etudes: [{ titre: "Magnesium for skeletal muscle cramps", ref: "Garrison et al., 2020, Cochrane" }],
+  },
+  {
+    nom: "Vitamines C et E (antioxydants)", emoji: "🍊", categorie: "Compléments", verdict: "non",
+    resume: "À forte dose, ces antioxydants pourraient freiner certains bénéfices de l'entraînement : dans une étude, ils ont supprimé l'amélioration de la sensibilité à l'insuline obtenue grâce au sport. Ton corps a besoin d'un peu de « stress » d'effort pour s'adapter.",
+    conseil: "Mange des fruits et des légumes, c'est largement suffisant. Inutile d'acheter des compléments de vitamines C ou E à forte dose pour mieux récupérer.",
+    etudes: [{ titre: "Antioxidants prevent health-promoting effects of physical exercise in humans", ref: "Ristow et al., 2009, PNAS" }],
   },
   {
     nom: "BCAA", emoji: "💊", categorie: "Compléments", verdict: "non",
@@ -990,14 +1013,16 @@ const UNIVERS = [
     rubriques: [["vma", "Allures VMA"], ["predict", "Prédicteur"], ["cardio", "Zones cardio"], ["montre", "Ta montre"]] },
   { id: "mes-seances", emoji: "🏃", nom: "Mes séances", texte: "Les séances types, l'échauffement et la technique de course", couleur: "t-pink",
     rubriques: [["seances", "Séances types"], ["echauffement", "Échauffement"], ["technique", "Technique"]] },
-  { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Le mental et la stratégie, la nutrition, le calcul des glucides, les temps de passage et le sac de la veille", couleur: "t-lime",
-    rubriques: [["mental", "Mental & stratégie"], ["nutrition", "Nutrition"], ["glucides", "Calcul glucides"], ["passage", "Temps de passage"], ["sac", "Sac de la veille"]] },
+  { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Les temps de passage, la nutrition, le calcul des glucides, le mental et la stratégie, et le sac de la veille", couleur: "t-lime",
+    rubriques: [["passage", "Temps de passage"], ["nutrition", "Nutrition"], ["glucides", "Calcul glucides"], ["mental", "Mental & stratégie"], ["sac", "Sac de la veille"]] },
   { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Le kit, un programme de 0 à 30 minutes, les règles de la piste et le glossaire pour te lancer", couleur: "t-yellow",
     rubriques: [["starter", "Les essentiels"], ["piste", "La piste"], ["glossaire", "Le glossaire"]] },
   { id: "paris", emoji: "📍", nom: "Bouger à Paris", texte: "Mes cours de sport préférés, les fontaines et les toilettes", couleur: "t-sky",
     rubriques: [["cours", "Cours de sport"], ["paris-pratique", "Eau & toilettes"]] },
-  { id: "sante", emoji: "🔬", nom: "Santé & récup", texte: "SOS blessure, la récup, les sports pour continuer sans courir et la science de la perf", couleur: "t-mint",
-    rubriques: [["sos", "SOS blessure"], ["recup", "Récup & fatigue"], ["alternatives", "Sans courir"], ["science", "La science"]] },
+  { id: "sante", emoji: "🩹", nom: "Santé & récup", texte: "SOS blessure, la récup et les sports pour continuer sans courir", couleur: "t-mint",
+    rubriques: [["sos", "SOS blessure"], ["recup", "Récup & fatigue"], ["alternatives", "Sans courir"]] },
+  { id: "science", emoji: "🔬", nom: "La science", texte: "Ce que disent vraiment les études sur la perf, les compléments et la récup", couleur: "t-lilac",
+    rubriques: [["science", "Compléments"], ["science-recup", "Récup"]] },
 ];
 
 /* ---------- Liens rapides (en haut de l'accueil) ----------

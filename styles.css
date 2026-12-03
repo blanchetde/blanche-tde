@@ -902,3 +902,6 @@ html:has(body.in-u) { scroll-padding-top: 124px; }
 .fiab-legende .fiab { margin-left: 0; }
 .zone .plan-tag { font-size: 13px; font-weight: 700; margin: 2px 0 4px; }
 @media (min-width: 720px) { #mental-distances { grid-template-columns: repeat(2, 1fr); } }
+.tip .tip-tag { margin: 0 0 4px; background: var(--pink); }
+.card .meta .budget { margin-left: auto; background: var(--yellow); letter-spacing: 1px; cursor: help; }
+.budget-legend { font-size: 13px; font-weight: 700; color: var(--muted); margin: 10px 0 0; }

@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=102">
+  <link rel="stylesheet" href="styles.css?v=110">
 </head>
 <body>
 
@@ -493,9 +493,35 @@
   <section id="jourj" class="section">
     <div class="section-head">
       <span class="tag t-lilac">🎒 Jour J</span>
-      <h2>Nutrition, glucides, temps de passage & sac de course</h2>
-      <p>Mange bien pendant la course sans te ruiner, calcule ce qu'il te faut, prépare tes temps de passage et n'oublie rien la veille.</p>
+      <h2>Temps de passage, nutrition & glucides</h2>
+      <p>Prépare tes temps de passage, mange bien pendant la course sans te ruiner et calcule ce qu'il te faut.</p>
     </div>
+    <h3 class="sub" id="passage">⏱️ Tes temps de passage</h3>
+    <p class="predict-intro">Choisis ta course et ton objectif : je te donne l'heure de passage à chaque repère, pour savoir en direct si tu es dans les temps.</p>
+    <div class="predict-form">
+      <span class="ctrl-label">Ma course</span>
+      <div class="seg" id="pas-dist">
+        <button data-d="5">5 km</button>
+        <button data-d="10" class="on">10 km</button>
+        <button data-d="21.0975">Semi</button>
+        <button data-d="42.195">Marathon</button>
+      </div>
+      <span class="ctrl-label">Mon objectif</span>
+      <div class="time-row">
+        <label><input type="number" id="pas-h" inputmode="numeric" min="0" max="9" value="0" aria-label="Heures"><span>h</span></label>
+        <label><input type="number" id="pas-m" inputmode="numeric" min="0" max="59" value="45" aria-label="Minutes"><span>min</span></label>
+        <label><input type="number" id="pas-s" inputmode="numeric" min="0" max="59" value="0" aria-label="Secondes"><span>s</span></label>
+      </div>
+      <span class="ctrl-label">Ma stratégie</span>
+      <div class="seg" id="pas-strat">
+        <button data-s="0" class="on">Allure régulière</button>
+        <button data-s="1">Départ prudent</button>
+      </div>
+    </div>
+    <div class="pas-summary" id="pas-summary"></div>
+    <div class="pas-table-wrap"><table class="pas-table" id="pas-table"></table></div>
+    <p class="disclaimer" id="pas-note">💡 Les temps sont des repères : adapte-les au dénivelé et aux sensations du jour.</p>
+
     <h3 class="sub" id="nutrition">🍌 Combien manger pendant la course ?</h3>
     <div class="tips" id="nutri-regles"></div>
     <div class="dist-tabs" id="nutri-dist"></div>
@@ -533,32 +559,10 @@
     <div id="carb-result"></div>
     <p class="disclaimer">💡 Repères des recommandations sportives : rien sous 1 h, 30 à 60 g par heure jusqu'à 2 h 30, et jusqu'à 90 g par heure au-delà pour un estomac entraîné (avec un mélange glucose-fructose). Teste toujours ton plan à l'entraînement, jamais pour la première fois le jour J !</p>
 
-    <h3 class="sub" id="passage">⏱️ Tes temps de passage</h3>
-    <p class="predict-intro">Choisis ta course et ton objectif : je te donne l'heure de passage à chaque repère, pour savoir en direct si tu es dans les temps.</p>
-    <div class="predict-form">
-      <span class="ctrl-label">Ma course</span>
-      <div class="seg" id="pas-dist">
-        <button data-d="5">5 km</button>
-        <button data-d="10" class="on">10 km</button>
-        <button data-d="21.0975">Semi</button>
-        <button data-d="42.195">Marathon</button>
-      </div>
-      <span class="ctrl-label">Mon objectif</span>
-      <div class="time-row">
-        <label><input type="number" id="pas-h" inputmode="numeric" min="0" max="9" value="0" aria-label="Heures"><span>h</span></label>
-        <label><input type="number" id="pas-m" inputmode="numeric" min="0" max="59" value="45" aria-label="Minutes"><span>min</span></label>
-        <label><input type="number" id="pas-s" inputmode="numeric" min="0" max="59" value="0" aria-label="Secondes"><span>s</span></label>
-      </div>
-      <span class="ctrl-label">Ma stratégie</span>
-      <div class="seg" id="pas-strat">
-        <button data-s="0" class="on">Allure régulière</button>
-        <button data-s="1">Départ prudent</button>
-      </div>
-    </div>
-    <div class="pas-summary" id="pas-summary"></div>
-    <div class="pas-table-wrap"><table class="pas-table" id="pas-table"></table></div>
-    <p class="disclaimer" id="pas-note">💡 Les temps sont des repères : adapte-les au dénivelé et aux sensations du jour.</p>
+  </section>
 
+  <!-- SAC DE LA VEILLE -->
+  <section id="sacsec" class="section">
     <h3 class="sub" id="sac">🎒 Mon sac de la veille</h3>
     <div class="bag">
       <div class="bag-head">
@@ -618,8 +622,10 @@
       <h2>Mes favoris</h2>
     </div>
     <div class="cards" id="matos-list"></div>
+    <p class="budget-legend">Prix de l'article : <b>€</b> moins de 30 € · <b>€€</b> de 30 à 100 € · <b>€€€</b> plus de 100 €</p>
     <h3 class="sub">🍋 Ma nutrition préférée</h3>
     <div class="cards" id="nutri-fav"></div>
+    <p class="budget-legend">Prix par portion : <b>€</b> moins de 1,50 € · <b>€€</b> de 1,50 à 3 € · <b>€€€</b> plus de 3 €</p>
   </section>
 
   <!-- PLAYLISTS -->
@@ -664,21 +670,35 @@
     <div class="kine" id="mon-kine"></div>
   </section>
 
-  <!-- SCIENCE -->
+  <!-- SCIENCE : compléments -->
   <section id="science" class="section">
     <div class="section-head">
       <span class="tag t-orange">🔬 La science</span>
-      <h2>Ce qui marche vraiment (ou pas)</h2>
-      <p>Compléments, gadgets de récup : avant de dépenser, on regarde ce que disent les études. Master Ratz, toujours.</p>
+      <h2>Compléments : ce qui marche vraiment (ou pas)</h2>
+      <p>Avant de dépenser, on regarde ce que disent les études. Master Ratz, toujours.</p>
     </div>
     <div class="legend">
       <span><i class="v v-oui">✅</i> Ça marche</span>
       <span><i class="v v-bof">🤷</i> Ça dépend</span>
       <span><i class="v v-non">❌</i> Inutile</span>
     </div>
-    <div class="filters" id="science-filters"></div>
     <div class="cards" id="science-list"></div>
     <p class="disclaimer">💡 Avant de prendre un complément, parles-en à ton médecin. Pour la compète, choisis des produits certifiés antidopage (label AFNOR NF V94-001).</p>
+  </section>
+
+  <!-- SCIENCE : récup -->
+  <section id="science-recup" class="section">
+    <div class="section-head">
+      <span class="tag t-orange">🔬 La science</span>
+      <h2>Récup : ce qui marche vraiment (ou pas)</h2>
+      <p>Gadgets, bains froids, sommeil : ce qui aide vraiment à récupérer, et ce qui ne vaut pas son prix.</p>
+    </div>
+    <div class="legend">
+      <span><i class="v v-oui">✅</i> Ça marche</span>
+      <span><i class="v v-bof">🤷</i> Ça dépend</span>
+      <span><i class="v v-non">❌</i> Inutile</span>
+    </div>
+    <div class="cards" id="recup-list"></div>
   </section>
 
   <!-- ABOUT -->
@@ -703,7 +723,7 @@
 <!-- Statistiques de visite sans cookies : tableau de bord sur https://masteratz.goatcounter.com -->
 <script>window.goatcounter = { no_onload: true };</script>
 <script data-goatcounter="https://masteratz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="content.js?v=102"></script>
-<script src="app.js?v=102"></script>
+<script src="content.js?v=110"></script>
+<script src="app.js?v=110"></script>
 </body>
 </html>
