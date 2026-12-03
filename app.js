@@ -395,7 +395,7 @@ $("#pred-dist").addEventListener("click", (e) => {
     "10k": `Estimation : on considère qu'un 10 km se court à environ ${pct10} % de la VMA. Ajuste avec + et − si besoin.`,
   };
   function depuis10k() {
-    const t = (+$("#vma10-m").value || 0) * 60 + (+$("#vma10-s").value || 0);
+    const t = (+$("#vma10-h").value || 0) * 3600 + (+$("#vma10-m").value || 0) * 60 + (+$("#vma10-s").value || 0);
     if (t < 25 * 60 || t > 120 * 60) return;
     setVma((10 / (t / 3600)) / (pct10 / 100));
   }
@@ -409,7 +409,7 @@ $("#pred-dist").addEventListener("click", (e) => {
     $("#vma-hint").textContent = HINTS[m];
     if (m === "10k") depuis10k();
   });
-  ["#vma10-m", "#vma10-s"].forEach((id) => $(id).addEventListener("input", depuis10k));
+  ["#vma10-h", "#vma10-m", "#vma10-s"].forEach((id) => $(id).addEventListener("input", depuis10k));
 })();
 $("#pred-vma").addEventListener("click", (e) => {
   if (!e.target.closest("#pred-use") || !vmaEstimee) return;
