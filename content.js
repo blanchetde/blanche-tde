@@ -5,7 +5,7 @@
 const SITE = {
   prenom: "Blanche",
   insta: "blanche.tde",
-  accroche: "Je fais du sport depuis un bon moment, alors j'ai amassé pas mal d'astuces et de bonnes références : je te mets tout ici. Et comme mes potes m'appellent Master Ratz parce que je ne laisse jamais passer une occasion d'économiser, je te partage aussi mes bons plans.",
+  accroche: "Toutes mes astuces de sport, et mes bons plans de gros rat : je ne laisse jamais passer une occasion d'économiser.",
   photo: "photos/profil.jpg",
   sports: ["🏃‍♀️ Course", "🔥 Hyrox", "🚲 Vélo", "🏅 Duathlon"],
   palette: "bonbon", // autres choix : lavande, myrtille, pistache, abricot, rose, sunset, matcha, ocean, pop
@@ -581,9 +581,9 @@ const UNIVERS = [
     rubriques: [["glucides", "Calcul glucides"], ["nutrition", "Nutrition"], ["sac", "Sac de la veille"]] },
   { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Le kit, un programme de 0 à 30 minutes et les règles d'or pour te lancer", couleur: "t-yellow",
     rubriques: [["starter", "Les essentiels"]] },
-  { id: "paris", emoji: "🗼", nom: "Bouger à Paris", texte: "Mes cours de sport préférés, les fontaines et les toilettes", couleur: "t-sky",
+  { id: "paris", emoji: "📍", nom: "Bouger à Paris", texte: "Mes cours de sport préférés, les fontaines et les toilettes", couleur: "t-sky",
     rubriques: [["cours", "Cours de sport"], ["paris-pratique", "Eau & toilettes"]] },
-  { id: "sante", emoji: "🩹", nom: "Santé & science", texte: "SOS blessure et la science de la perf", couleur: "t-mint",
+  { id: "sante", emoji: "🔬", nom: "Santé & science", texte: "SOS blessure et la science de la perf", couleur: "t-mint",
     rubriques: [["sos", "SOS blessure"], ["science", "La science"]] },
 ];
 
