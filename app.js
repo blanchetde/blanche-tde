@@ -1218,7 +1218,7 @@ $("#starter-paris").innerHTML = PARIS_PRATIQUE.map((p) => `
 
 /* ---------- Liens rapides (LIENS_RAPIDES dans content.js) ---------- */
 if (typeof LIENS_RAPIDES !== "undefined" && LIENS_RAPIDES.length) {
-  $("#quick").innerHTML = `<span class="quick-title">⚡ Accès direct</span>` +
+  $("#quick").innerHTML = `<span class="quick-title">⚡ Mes incontournables</span>` +
     LIENS_RAPIDES.map((l) => `<a href="#${esc(l.ancre)}">${esc(l.emoji)} ${esc(l.nom)}</a>`).join("");
 } else $("#quick").hidden = true;
 

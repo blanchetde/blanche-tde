@@ -17,13 +17,13 @@ const PLANS_GRATUITS = [
     nom: "Decathlon Coach", type: "Appli + site", sport: "Course / multi",
     desc: "100 % gratuit : des plans du 5 km au marathon, du débutant à l'expert, et aussi VMA, reprise, tapis ou trail.",
     auteur: "Philippe Propage", auteurBio: "10 ans en équipe de France de trail, de 2009 à 2019.",
-    lien: "https://www.decathloncoach.com/fr/home/coaching/programs/sport", avis: "",
+    lien: "https://www.decathloncoach.com/fr/home/coaching/programs/sport", avis: "Je ne l'ai pas testé moi-même, mais plusieurs amis me l'ont recommandé.",
   },
   {
     nom: "Time To", type: "Site", sport: "Course",
     desc: "Des plans par objectif de chrono, notamment pour le marathon (de 3h00 à 4h30) et un plan « finisher » de 16 semaines pour un premier marathon.",
     auteur: "Olivier Gaillard", auteurBio: "Entraîneur diplômé de la FFA et coureur à 1h09 au semi et 2h32 au marathon.",
-    lien: "https://www.timeto.com/fr/je-me-prepare", avis: "",
+    lien: "https://www.timeto.com/fr/je-me-prepare", avis: "Je n'ai pas suivi un plan en entier, mais j'y ai pioché des séances de fractionné.",
   },
   {
     nom: "Les plans de ta montre", type: "Appli de ta montre", sport: "Course",
@@ -41,8 +41,8 @@ const PLANS_GRATUITS = [
 /* ---------- Les applis de plans d'entraînement ----------
    prix : ce qu'on affiche dans l'étiquette (ex. "Gratuit", "Payant"). avis : ton avis (facultatif). */
 const APPLIS_PLANS = [
-  { nom: "Kotcha", prix: "7-12 €/mois · 1er mois gratuit avec mon code BLANCHOU", texte: "Appli française de coaching, cofondée par Kilian Jornet et Eliud Kipchoge : un plan du 10 km au marathon et au trail, qui se réajuste si tu rates une séance.", url: "https://www.kotcha.com/fr", avis: "" },
-  { nom: "Campus Coach", prix: "10-15 €/mois", texte: "Appli française : un plan personnalisé qui s'adapte à tes résultats, avec des séances guidées.", url: "https://www.campus.coach/", avis: "" },
+  { nom: "Kotcha", prix: "7-12 €/mois · 1er mois gratuit avec mon code BLANCHOU", texte: "Appli française de coaching, cofondée par Kilian Jornet et Eliud Kipchoge : un plan du 10 km au marathon et au trail, qui se réajuste si tu rates une séance.", url: "https://www.kotcha.com/fr", avis: "Super appli : le plan s'adapte bien à mon rythme. Et gros bonus pour le côté ludique, avec la carte où tu gagnes des points dès que tu cours dans de nouveaux endroits." },
+  { nom: "Campus Coach", prix: "10-15 €/mois", texte: "Appli française : un plan personnalisé qui s'adapte à tes résultats, avec des séances guidées.", url: "https://www.campus.coach/", avis: "Très bonne appli aussi, avec un plan qui s'adapte à toi." },
 ];
 
 /* ---------- Next step : prendre un coach ---------- */
@@ -63,9 +63,11 @@ const COACH_OPTIONS = [
    { marque: "Nom de la marque", code: "BLANCHE10", reduc: "-10 %", desc: "Sur toute la boutique", lien: "https://..." },
    Tant que la liste est vide, seules les astuces s'affichent. */
 const CODES_PROMO = [
+  { marque: "Kotcha", code: "BLANCHOU", reduc: "1 mois", desc: "Ton premier mois offert sur l'appli de coaching running", lien: "https://www.kotcha.com/fr" },
 ];
 
 const ASTUCES_REDUC = [
+  { emoji: "🔍", titre: "Un comparateur de matos running", texte: "Compare les chaussures et les équipements de running, avec les promos du moment, avant d'acheter.", liens: [["The Running Collective", "https://app.therunningcollective.fr/"]] },
   { emoji: "🏢", titre: "Ton CE (ou CSE)", texte: "Regarde la plateforme de ton comité d'entreprise : réductions sur les marques de sport, billets, abonnements de salle et parfois même les dossards." },
   { emoji: "🎓", titre: "Si t'es étudiant·e", texte: "Inscris-toi sur Student Beans et UNiDAYS : beaucoup de marques de running y ont des codes étudiants.", liens: [["Student Beans", "https://www.studentbeans.com/fr"], ["UNiDAYS", "https://www.myunidays.com/FR/fr-FR"]] },
   { emoji: "🎟️", titre: "Les cours d'essai", texte: "Presque toutes les salles offrent un premier cours gratuit ou à prix réduit." },
@@ -163,7 +165,7 @@ const COURS_PARIS = [
   {
     salle: "Chez Simone", type: "Hyrox, Pilates & Yoga ", quartier: "", prix: "", note: 0,
     cours: [{ nom: "Hyrox", note: 5, avis: "Parfait pour travailler son cardio autrement et ajouter un peu de renfo full body" },
-            { nom: "Adrenaline", note: 5, avis: "" }
+            { nom: "Adrenaline", note: 5, avis: "Intense et complet, avec des profs trop cools." }
            ],
     coachs: ["Pierre", "Vincent"],
     monAvis: "Des cours intenses comme on aime ! Les profs te corrigent, accueillent super bien les nouveaux et sont hyper sympas.",
@@ -173,11 +175,11 @@ const COURS_PARIS = [
     salle: "Episod", type: "Cycling, Bootcamp & Reformer", quartier: "", prix: "", note: 0,
     cours: [
       { nom: "Cycling", note: 5, avis: "Super complément pour la course" },
-      { nom: "Athletic Hyrox / Training", note: 5, avis: "" },
+      { nom: "Athletic Hyrox / Training", note: 5, avis: "Super complet, parfait pour préparer un Hyrox." },
       { nom: "Bootcamp", note: 3, avis: "Trop court à mon goût" },
     ],
     coachs: [],
-    monAvis: "",
+    monAvis: "Super salle ! Le cycling est top pour compléter la course.",
     lien: "https://www.episod.com/",
   },
 ];
@@ -193,23 +195,23 @@ const COURS_BONS_PLANS = [
    budgetNote : le prix approximatif, affiché au survol (facultatif).
    groupe : l'onglet où l'article s'affiche ("Chaussures", "Vêtements" ou "Accessoires"). Un nouveau nom crée un nouvel onglet. */
 const MATOS = [
-  { cat: "Chaussures", groupe: "Chaussures", nom: "ASICS Superblast 3", usage: "Sorties longues", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Plus de 100 €", photo: "photos/asicssuperblast3.webp", lien: "#" },
-  { cat: "Chaussures", groupe: "Chaussures", nom: "Saucony Endorphin Azura", usage: "Fractionné et seuil", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Environ 160 €", photo: "photos/sauconyazura.jpeg", lien: "#" },
-  { cat: "Chaussures", groupe: "Chaussures", nom: "adidas Adizero Adios Pro 4", usage: "Les jours de course", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Environ 250 € (souvent moins cher en promo)", photo: "photos/adidasadiospro4.jpg", lien: "#" },
-  { cat: "Mon short préféré", groupe: "Vêtements", nom: "On Performance Tights Shorts", usage: "", pourquoi: "", prix: "", budget: "€€", budgetNote: "Environ 70 €", photo: "photos/onshorts.avif", lien: "#" },
-  { cat: "Ma brassière préférée", groupe: "Vêtements", nom: "Brassière Hoka Race Day", usage: "", pourquoi: "", prix: "", budget: "€€", budgetNote: "Entre 30 et 100 €", photo: "photos/hokabrassiere.jpg", lien: "#" },
-  { cat: "Mes lunettes préférées", groupe: "Accessoires", nom: "Blazt Vision™ lunettes de vitesse", usage: "", pourquoi: "", prix: "", budget: "€€", budgetNote: "59,99 €", photo: "photos/blaztvision.jpg", lien: "https://www.blazt.fr/products/vision%E2%84%A2-lunettes-de-vitesse?variant=54651426832725" },
-  { cat: "Mes lunettes préférées", groupe: "Accessoires", nom: "Oakley EVZero™ Blades", usage: "", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Environ 197 €", photo: "photos/oakleyevzeroblades.png", lien: "https://www.oakley.com/fr-fr/product/W0OO9454?variant=888392454805" },
-  { cat: "Mes écouteurs préférés", groupe: "Accessoires", nom: "Shokz OpenDots 2", usage: "", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Environ 159 €", photo: "photos/shokzopendots2.png", lien: "https://fr.shokz.com/products/opendots-2" },
+  { cat: "Chaussures", groupe: "Chaussures", nom: "ASICS Superblast 3", usage: "Sorties longues", pourquoi: "Super confortable et elle dure très longtemps. Mon petit coup de cœur : la languette à l'arrière du talon. Seul bémol : le prix.", prix: "", budget: "€€€", budgetNote: "Plus de 100 €", photo: "photos/asicssuperblast3.webp", lien: "https://www.asics.com/fr/fr-fr/superblast--3/p/1013A177-750.html" },
+  { cat: "Chaussures", groupe: "Chaussures", nom: "Saucony Endorphin Azura", usage: "Fractionné et seuil", pourquoi: "Mon gros coup de cœur : légère, dynamique et hyper confortable.", prix: "", budget: "€€€", budgetNote: "Environ 160 €", photo: "photos/sauconyazura.jpeg", lien: "https://www.saucony.com/FR/fr_FR/endorphin-azura/60808W.html" },
+  { cat: "Chaussures", groupe: "Chaussures", nom: "adidas Adizero Adios Pro 4", usage: "Les jours de course", pourquoi: "Juste incroyable : je me sens tellement bien dedans.", prix: "", budget: "€€€", budgetNote: "Environ 250 € (souvent moins cher en promo)", photo: "photos/adidasadiospro4.jpg", lien: "" },
+  { cat: "Mon short préféré", groupe: "Vêtements", nom: "On Performance Tights Shorts", usage: "", pourquoi: "Il ne bouge pas d'un millimètre, il a une poche pour le téléphone et des poches à l'arrière que j'adore. Je le prends en taille M.", prix: "", budget: "€€", budgetNote: "Environ 70 €", photo: "photos/onshorts.avif", lien: "https://www.on.com/fr-fr/products/performance-tights-short-w-1wf3021/womens/black-apparel-1WF30210553" },
+  { cat: "Ma brassière préférée", groupe: "Vêtements", nom: "Brassière Hoka Race Day", usage: "", pourquoi: "Elle slay, et elle a des poches pour glisser tes gels.", prix: "", budget: "€€", budgetNote: "Entre 30 et 100 €", photo: "photos/hokabrassiere.jpg", lien: "https://www.hoka.com/fr/fr/women-tops/brassi%C3%A8re-race%C2%A0day/1166630.html" },
+  { cat: "Mes lunettes préférées", groupe: "Accessoires", nom: "Blazt Vision™ lunettes de vitesse", usage: "", pourquoi: "Légères, et bien moins chères que la plupart des lunettes de sport du marché.", prix: "", budget: "€€", budgetNote: "59,99 €", photo: "photos/blaztvision.jpg", lien: "https://www.blazt.fr/products/vision%E2%84%A2-lunettes-de-vitesse?variant=54651426832725" },
+  { cat: "Mes lunettes préférées", groupe: "Accessoires", nom: "Oakley EVZero™ Blades", usage: "", pourquoi: "Le prix fait mal, mais je les ai eues en méga promo au Black Friday 🐭", prix: "", budget: "€€€", budgetNote: "Environ 197 €", photo: "photos/oakleyevzeroblades.png", lien: "https://www.oakley.com/fr-fr/product/W0OO9454?variant=888392454805" },
+  { cat: "Mes écouteurs préférés", groupe: "Accessoires", nom: "Shokz OpenDots 2", usage: "", pourquoi: "Trop beaux en accessoire, avec un son dingue. Parfaits en ville : tu continues d'entendre ce qui se passe autour de toi.", prix: "", budget: "€€€", budgetNote: "Environ 159 €", photo: "photos/shokzopendots2.png", lien: "https://fr.shokz.com/products/opendots-2" },
   { cat: "Mes écouteurs préférés", groupe: "Accessoires", nom: "Naenka Runner Pro 2", usage: "", pourquoi: "Ils vont dans l'eau et ne sont pas très chers par rapport aux Shokz.", prix: "", budget: "€€", budgetNote: "Environ 70 €", photo: "photos/naenkarunnerpro2.jpg", lien: "https://naenka.com/fr/products/runner-pro2-running-headphones" },
 ];
 
 /* ---------- Ma nutrition préférée ----------
    pourquoi, photo et lien sont facultatifs (photo : "photos/xxx.jpg"). */
 const NUTRITION_FAV = [
-  { type: "Électrolytes", emoji: "💧", marque: "60 pourcent", nom: "Électrolytes citron", pourquoi: "", budget: "€", budgetNote: "Environ 1,43 € le stick", photo: "photos/60pourcent.jpg", lien: "#" },
-  { type: "Gel", emoji: "⚡", marque: "TA Energy", nom: "Gel Salted Raspberry", pourquoi: "", budget: "€€", budgetNote: "Environ 2,50 € le gel", photo: "photos/geltasaltedrasberry.avif", lien: "#" },
-  { type: "Gommes", emoji: "🍬", marque: "TA Energy", nom: "Gommes Citron Margarita", pourquoi: "", budget: "€€", budgetNote: "Environ 2,50 € le paquet", photo: "photos/tagommes.jpg", lien: "#" },
+  { type: "Électrolytes", emoji: "💧", marque: "60 pourcent", nom: "Électrolytes citron", pourquoi: "Efficaces, avec une vraie bonne dose d'électrolytes. Et c'est une marque française qui sort du lot.", budget: "€", budgetNote: "Environ 1,43 € le stick", photo: "photos/60pourcent.jpg", lien: "https://60pourcent.com/products/electrolytes-hydratation" },
+  { type: "Gel", emoji: "⚡", marque: "TA Energy", nom: "Gel Salted Raspberry", pourquoi: "J'adore son goût : framboise avec une pointe de sel.", budget: "€€", budgetNote: "Environ 2,50 € le gel", photo: "photos/geltasaltedrasberry.avif", lien: "https://www.ta-energy.com/products/energie-gels-salted-raspberry" },
+  { type: "Gommes", emoji: "🍬", marque: "TA Energy", nom: "Gommes Citron Margarita", pourquoi: "Mon péché mignon : il m'arrive d'en manger en pleine journée, juste parce que j'ai un petit creux 🙈", budget: "€€", budgetNote: "Environ 2,50 € le paquet", photo: "photos/tagommes.jpg", lien: "https://www.ta-energy.com/products/energie-gommes-margarita-citron-vert" },
 ];
 
 /* ---------- Compètes & chronos ----------
@@ -219,10 +221,10 @@ const NUTRITION_FAV = [
 const COMPETES = [
   { iso: "2026-11-29", date: "29 nov. 2026", nom: "10 km", km: 10, sport: "Course", chrono: "39'38\"", souvenir: "Record sur 10 km !" },
   { iso: "2026-10-18", date: "18 oct. 2026", nom: "Semi de Vincennes", km: 21.0975, sport: "Course", chrono: "1h29'49\"", souvenir: "Record sur semi !" },
-  { iso: "2026-09-20", date: "20 sept. 2026", nom: "10 km Mémo Run", km: 10, sport: "Course", chrono: "40'55\"", souvenir: "" },
-  { iso: "2026-07-05", date: "5 juillet 2026", nom: "10 km France des Îles", km: 10, sport: "Course", chrono: "41'28\"", souvenir: "" },
-  { iso: "2026-02-08", date: "8 février 2026", nom: "10 km de Vincennes", km: 10, sport: "Course", chrono: "44'38\"", souvenir: "" },
-  { iso: "2025-06-22", date: "22 juin 2025", nom: "Triathlon M", km: 0, sport: "Triathlon", chrono: "3h00'03\"", souvenir: "" },
+  { iso: "2026-09-20", date: "20 sept. 2026", nom: "10 km Mémo Run", km: 10, sport: "Course", chrono: "40'55\"", souvenir: "Sensations atroces, j'ai subi toute la course. Heureusement que mes potes étaient là pour m'encourager !" },
+  { iso: "2026-07-05", date: "5 juillet 2026", nom: "10 km France des Îles", km: 10, sport: "Course", chrono: "41'28\"", souvenir: "Super 10 km : malgré la chaleur, j'étais plutôt en forme." },
+  { iso: "2026-02-08", date: "8 février 2026", nom: "10 km de Vincennes", km: 10, sport: "Course", chrono: "44'38\"", souvenir: "Mon premier 10 km depuis des années, avec beaucoup d'appréhension. Une crampe au dernier kilomètre, mais une plutôt bonne course quand même : très fière de moi !" },
+  { iso: "2025-06-22", date: "22 juin 2025", nom: "Triathlon M", km: 0, sport: "Triathlon", chrono: "3h00'03\"", souvenir: "À Deauville : super ambiance, l'endroit parfait pour un premier triathlon. Par contre, j'ai détesté la nage, c'était affreux 😅" },
 ];
 
 // Du plus ancien au plus récent : ils s'affichent sur une ligne du temps.
@@ -241,9 +243,9 @@ const RECORDS = [
 const OBJECTIFS = [
   { nom: "Hyrox Double Women", date: "2026-12-13", sport: "Hyrox", avec: "", objectif: "" },
   { nom: "10 km de Montmartre", date: "2027-01-24", sport: "Course", avec: "Kotcha", objectif: "", debutPrepa: "2026-12-07" },
-  { nom: "10 km du Bois de Vincennes", date: "2027-01-31", sport: "Course", avec: "", objectif: "", debutPrepa: "2026-12-07" },
-  { nom: "Semi de la RATP", date: "2027-03-14", sport: "Course", avec: "", objectif: "", debutPrepa: "2026-12-07" },
-  { nom: "Marathon de Paris", date: "2027-04-04", sport: "Course", avec: "", objectif: "", debutPrepa: "2026-12-07", aConfirmer: true },
+  { nom: "10 km du Bois de Vincennes", date: "2027-01-31", sport: "Course", avec: "", objectif: "39'20\"", debutPrepa: "2026-12-07" },
+  { nom: "Semi de la RATP", date: "2027-03-14", sport: "Course", avec: "", objectif: "1h28", debutPrepa: "2026-12-07" },
+  { nom: "Marathon de Paris", date: "2027-04-04", sport: "Course", avec: "", objectif: "3h15-3h20", debutPrepa: "2026-12-07", aConfirmer: true },
 ];
 
 /* ---------- Allures selon la VMA ----------
@@ -765,8 +767,8 @@ const GELS = [
     url: "https://21run.com/fr/nuun-sport-citrus-fruit-1160408",
     note: "Léger et peu sucré. Une gamme avec caféine existe à part." },
   { marque: "Decathlon", pays: "🇫🇷", paysNom: "France", nom: "Électrolytes sans sucre citron", sucres: 0, potassium: 100, magnesium: 56, type: "electrolyte", format: "pastille effervescente", glucides: 1.4, sodium: 250, cafeine: 0, kcal: 7, prix: 0.35,
-    prixNote: "tube de 20 à 6,99 € chez Decathlon Pro, déc. 2026",
-    url: "https://www.decathlonpro.fr/boisson-electrolytes-sans-sucre-tablettes-effervescentes-citron-20x4gr-id-965988.html",
+    prixNote: "tube de 20 à 6,99 € chez Decathlon, déc. 2026",
+    url: "https://www.decathlon.fr/p/boisson-electrolytes-sans-sucre-en-tablettes-effervescentes-citron-x20/326861/g29m965988",
     note: "Sodium et magnésium, sucré à la stévia. L'option la moins chère." },
   { marque: "Baouw", pays: "🇫🇷", paysNom: "France", nom: "Électrolytes citron vert-menthe", cache: true, type: "electrolyte", format: "pastille effervescente", glucides: 1.4, sodium: 300, cafeine: 0, kcal: 10, prix: 1.00,
     prixNote: "tube de 10 à 9,95 € chez i-run, déc. 2026",
@@ -798,7 +800,9 @@ const GELS = [
    ce que le sport t'apporte, ton prochain objectif, et pourquoi « Master Ratz ».
    Un paragraphe par ligne entre guillemets. */
 const A_PROPOS = [
-  "TODO",
+  "La course, j'ai commencé au lycée, genre deux fois par semaine. Après, grosse pause : un peu de sport à la maison, une reprise… puis re-stop à cause de mes genoux. Mais bon, j'ai toujours eu besoin de bouger !",
+  "Comme je ne pouvais pas trop courir, je me suis mise au Hyrox et au vélo. Le Hyrox, j'adore : c'est intense et il y a plein d'exos différents. Et la course a fini par revenir ! En février je faisais 44'38\" au 10 km, en novembre 39'38\".",
+  "Pourquoi ce site ? Parce que j'adore organiser et tout répertorier, alors autant que ça serve à quelqu'un 😄 Et surtout, je veux te montrer que tout le monde peut progresser, il suffit d'avoir les bonnes infos 🐭",
 ];
 
 /* ---------- Ta semaine type ----------
@@ -1037,6 +1041,7 @@ const LIENS_RAPIDES = [
   { emoji: "👟", nom: "Mes favoris", ancre: "matos" },
   { emoji: "🧮", nom: "Calcul des glucides", ancre: "glucides" },
   { emoji: "🗓️", nom: "Plans d'entraînement", ancre: "plans" },
+  { emoji: "💸", nom: "Réductions", ancre: "reducs" },
 ];
 
 /* ---------- Mes playlists Spotify ----------
