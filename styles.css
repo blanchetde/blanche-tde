@@ -624,6 +624,10 @@ h2 {
 .footer { text-align: center; padding: 56px 16px 40px; display: grid; gap: 14px; justify-items: center; }
 .footer p { font-family: var(--font-title); font-size: 26px; font-weight: 800; }
 .footer small { color: var(--muted); }
+.legal { margin-top: 18px; max-width: 560px; text-align: left; font-size: 13px; color: var(--muted); }
+.legal summary { cursor: pointer; text-align: center; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.legal p { font-family: inherit; font-size: 13px; font-weight: 400; margin-top: 8px; }
+.transparence { padding: 10px 12px; border: 2px dashed currentColor; border-radius: 12px; }
 
 
 /* ---------- Toast ---------- */

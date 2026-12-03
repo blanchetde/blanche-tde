@@ -41,7 +41,7 @@ const PLANS_GRATUITS = [
 /* ---------- Les applis de plans d'entraînement ----------
    prix : ce qu'on affiche dans l'étiquette (ex. "Gratuit", "Payant"). avis : ton avis (facultatif). */
 const APPLIS_PLANS = [
-  { nom: "Kotcha", prix: "7-12 €/mois · 1er mois gratuit avec mon code BLANCHOU", texte: "Appli française de coaching, cofondée par Kilian Jornet et Eliud Kipchoge : un plan du 10 km au marathon et au trail, qui se réajuste si tu rates une séance.", url: "https://www.kotcha.com/fr", avis: "Super appli : le plan s'adapte bien à mon rythme. Et gros bonus pour le côté ludique, avec la carte où tu gagnes des points dès que tu cours dans de nouveaux endroits." },
+  { nom: "Kotcha", prix: "7-12 €/mois · 1er mois gratuit avec mon code partenaire BLANCHOU", texte: "Appli française de coaching, cofondée par Kilian Jornet et Eliud Kipchoge : un plan du 10 km au marathon et au trail, qui se réajuste si tu rates une séance.", url: "https://www.kotcha.com/fr", avis: "Super appli : le plan s'adapte bien à mon rythme. Et gros bonus pour le côté ludique, avec la carte où tu gagnes des points dès que tu cours dans de nouveaux endroits." },
   { nom: "Campus Coach", prix: "10-15 €/mois", texte: "Appli française : un plan personnalisé qui s'adapte à tes résultats, avec des séances guidées.", url: "https://www.campus.coach/", avis: "Très bonne appli aussi, avec un plan qui s'adapte à toi." },
 ];
 
@@ -65,6 +65,11 @@ const COACH_OPTIONS = [
 const CODES_PROMO = [
   { marque: "Kotcha", code: "BLANCHOU", reduc: "1 mois", desc: "Ton premier mois offert sur l'appli de coaching running", lien: "https://www.kotcha.com/fr" },
 ];
+
+/* ---------- Transparence sur les partenariats ----------
+   S'affiche sous tes codes promo. Si un jour tu ajoutes des liens affiliés (tu touches une commission sur l'achat),
+   change la 2e phrase pour le dire. */
+const TRANSPARENCE = "🤝 Transparence : ces codes viennent de partenariats avec les marques (collaboration commerciale). Je peux recevoir une contrepartie quand tu les utilises, sans que ça te coûte plus cher. Je ne partage que des marques que j'utilise vraiment, et mes avis restent les miens. Les autres liens du site (matos, gels, salles…) ne sont pas sponsorisés : je ne touche rien dessus.";
 
 const ASTUCES_REDUC = [
   { emoji: "🔍", titre: "Un comparateur de matos running", texte: "Compare les chaussures et les équipements de running, avec les promos du moment, avant d'acheter.", liens: [["The Running Collective", "https://app.therunningcollective.fr/"]] },
@@ -903,7 +908,6 @@ const STARTER_ERREURS = [
 ];
 
 const STARTER_APPLIS = [
-  { nom: "Decathlon Coach", texte: "Des plans gratuits pour débuter, avec un coach audio.", url: "https://www.decathloncoach.com/fr/home/coaching/programs/sport" },
   { nom: "Nike Run Club", texte: "Des courses guidées en audio, parfaites pour les premières sorties.", url: "https://www.nike.com/fr/nrc-app" },
   { nom: "Strava", texte: "Pour garder une trace de tes sorties et suivre les potes.", url: "https://www.strava.com/" },
 ];
@@ -1023,10 +1027,10 @@ const UNIVERS = [
     rubriques: [["vma", "Allures VMA"], ["predict", "Prédicteur"], ["seances", "Séances types"], ["echauffement", "Échauffement"], ["technique", "Technique"], ["cardio", "Zones cardio"], ["montre", "Ta montre"]] },
   { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Les temps de passage, la nutrition, le calcul des glucides, le mental et la stratégie, et le sac de la veille", couleur: "t-lime",
     rubriques: [["passage", "Temps de passage"], ["nutrition", "Nutrition"], ["glucides", "Calcul glucides"], ["mental", "Mental & stratégie"], ["sac", "Sac de la veille"]] },
-  { id: "sante", emoji: "🩹", nom: "Santé & récup", texte: "SOS blessure, la récup et ce qui marche vraiment, et les sports pour continuer sans courir", couleur: "t-mint",
-    rubriques: [["sos", "SOS blessure"], ["recup", "Récup & fatigue"], ["science-recup", "Ce qui marche"], ["alternatives", "Sans courir"]] },
-  { id: "bons-plans", emoji: "🐭", nom: "Matos & bons plans", texte: "Mes favoris, le comparateur de gels et électrolytes, les compléments utiles (ou pas) et les réductions", couleur: "t-lilac",
-    rubriques: [["matos", "Mes favoris"], ["gels", "Comparateur gels"], ["science", "Compléments"], ["reducs", "Réductions"]] },
+  { id: "sante", emoji: "🩹", nom: "Santé & récup", texte: "SOS blessure, la récup et ce qui marche vraiment, les compléments utiles (ou pas) et les sports pour continuer sans courir", couleur: "t-mint",
+    rubriques: [["sos", "SOS blessure"], ["recup", "Récup & fatigue"], ["science-recup", "Ce qui marche"], ["science", "Compléments"], ["alternatives", "Sans courir"]] },
+  { id: "bons-plans", emoji: "🐭", nom: "Matos & bons plans", texte: "Mes favoris, le comparateur de gels et électrolytes, mes codes et mes astuces pour payer moins", couleur: "t-lilac",
+    rubriques: [["matos", "Mes favoris"], ["gels", "Comparateur gels"], ["reducs", "Réductions"]] },
   { id: "paris", emoji: "📍", nom: "Bouger à Paris", texte: "Mes cours de sport préférés, les fontaines et les toilettes", couleur: "t-sky",
     rubriques: [["cours", "Cours de sport"], ["paris-pratique", "Eau & toilettes"]] },
 ];
@@ -1052,4 +1056,14 @@ const PLAYLISTS = [
   { emoji: "🔥", nom: "Fractionné", pour: "Pour les séances de VMA et de seuil", lien: "https://open.spotify.com/playlist/7kI6KbnVOe90BRENhZCuQI" },
   { emoji: "💪", nom: "Se motiver", pour: "Quand il faut se bouger pour aller courir", lien: "https://open.spotify.com/playlist/2Qn7058ygXSUc2Cnv0pupC" },
   { emoji: "🏆", nom: "Spécial PR", pour: "Pour aller chercher un record", lien: "https://open.spotify.com/playlist/4r73iu7RXTJjQ8d99oQyUG" },
+];
+
+/* ---------- Mentions légales (bas de page) ----------
+   Un paragraphe par ligne. Si tu changes d'hébergeur (nom de domaine, autre service), mets à jour la ligne « Hébergement ». */
+const MENTIONS_LEGALES = [
+  "<b>Éditrice</b> : Blanche (@blanche.tde), site personnel et non professionnel. Pour me contacter : un message sur Instagram.",
+  "<b>Hébergement</b> : GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.",
+  "<b>Partenariats</b> : les codes promo de la rubrique Réductions viennent de collaborations commerciales avec les marques. Les autres liens ne sont pas sponsorisés.",
+  "<b>Statistiques</b> : je compte les visites avec GoatCounter, sans cookies et sans collecter de données personnelles.",
+  "<b>Santé</b> : les conseils du site sont des repères tirés de mon expérience et de mes lectures, pas un avis médical. En cas de douleur ou de doute, consulte un·e professionnel·le de santé.",
 ];

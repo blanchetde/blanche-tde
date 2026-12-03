@@ -55,6 +55,8 @@ $("#coach-options").innerHTML = tipsCoach(COACH_OPTIONS);
 
 /* ---------- Codes promo ---------- */
 $("#codes-list").hidden = CODES_PROMO.length === 0;
+$("#codes-transparence").hidden = CODES_PROMO.length === 0;
+$("#codes-transparence").textContent = TRANSPARENCE;
 if (!CODES_PROMO.length) $("#reducs-intro").textContent = "Mes astuces pour ne jamais payer plein pot.";
 $("#codes-list").innerHTML = CODES_PROMO.map((c, i) => `
   <button class="code" data-i="${i}" aria-label="Copier le code ${esc(c.code)}">
@@ -680,7 +682,6 @@ $("#nutri-dist").innerHTML = NUTRITION_DISTANCES.map((d) => `<div class="dist-ta
 const ratzHtml = NUTRITION_RATZ.map((f) => `
   <div class="food"><span class="em">${f.emoji}</span><div><b>${esc(f.nom)}</b><span class="carb">${esc(f.glucides)}</span><p>${esc(f.astuce)}</p></div></div>`).join("");
 $("#nutri-ratz").innerHTML = ratzHtml;
-$("#nutri-ratz-bis").innerHTML = ratzHtml; // même liste, aussi sous le comparateur
 
 /* ---------- Jour J : sac (les cases cochées restent en mémoire dans le navigateur) ---------- */
 (() => {
@@ -868,11 +869,14 @@ function sciCard(s) {
       <div class="studies">📚 ${s.etudes.map((e) => `<a href="${pubmed(e.titre)}" target="_blank" rel="noopener">${esc(e.ref)}</a>`).join(" · ")}</div>
     </article>`;
 }
-// Deux sections l'une après l'autre : les compléments, puis la récup
+// Les compléments (rubrique à part), puis la récup (dans « Récup & fatigue »)
 [["science-list", "Compléments"], ["recup-list", "Récup"]].forEach(([id, categorie]) => {
   $("#" + id).classList.add("sci-list");
   $("#" + id).innerHTML = SCIENCE.filter((s) => s.categorie === categorie).map(sciCard).join("");
 });
+
+/* ---------- Mentions légales ---------- */
+$("#mentions-texte").innerHTML = MENTIONS_LEGALES.map((p) => `<p>${p}</p>`).join("");
 
 /* ---------- À propos ---------- */
 $("#about-text").innerHTML = A_PROPOS.map((p) => `<p>${esc(p)}</p>`).join("");

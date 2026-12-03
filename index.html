@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=122">
+  <link rel="stylesheet" href="styles.css?v=123">
 </head>
 <body>
 
@@ -174,7 +174,14 @@
     <h3 class="sub">🧭 Et alors, je fais quoi ?</h3>
     <div class="tips" id="fatigue-quoi"></div>
     <div class="tip red-s"><span class="em">🩸</span><div><b>Et tes règles ?</b><p id="red-s"></p></div></div>
-    <p class="disclaimer">💡 Pour savoir ce que valent vraiment les bains froids, les massages ou la compression, file voir <a href="#science-recup">ce qui marche vraiment</a>.</p>
+    <h3 class="sub" id="science-recup">🔬 Gadgets & méthodes : ce qui marche vraiment (ou pas)</h3>
+    <p class="starter-intro">Bains froids, massages, compression : ce qui aide vraiment à récupérer, d'après les études, et ce qui ne vaut pas son prix.</p>
+    <div class="legend">
+      <span><i class="v v-oui">✅</i> Ça marche</span>
+      <span><i class="v v-bof">🤷</i> Ça dépend</span>
+      <span><i class="v v-non">❌</i> Inutile</span>
+    </div>
+    <div class="cards" id="recup-list"></div>
   </section>
 
   <!-- SPORTS COMPLÉMENTAIRES -->
@@ -223,6 +230,7 @@
       <p id="reducs-intro">Mes codes partenaires (clique pour copier) et mes astuces pour ne jamais payer plein pot.</p>
     </div>
     <div class="codes" id="codes-list"></div>
+    <p class="disclaimer transparence" id="codes-transparence"></p>
     <h3 class="sub">Mes astuces 🐭</h3>
     <div class="tips" id="tips-list"></div>
   </section>
@@ -232,7 +240,6 @@
     <div class="section-head">
       <span class="tag t-lilac">📍 Paris</span>
       <h2>Mes cours préférés</h2>
-      <p>Les salles que je teste et que j'adore, avec les prix et mes coachs chouchous.</p>
     </div>
     <div class="filters" id="cours-filters"></div>
     <div class="cards" id="cours-list"></div>
@@ -613,9 +620,7 @@
     </details>
     <p class="disclaimer" id="gel-note">💡 Prix indicatifs relevés en ligne : ils changent selon les sites et les promos.</p>
 
-    <h3 class="sub">🐭 Les alternatives aux gels</h3>
-    <div class="ratz-food" id="nutri-ratz-bis"></div>
-    <p class="disclaimer">💡 Les quantités de glucides sont des ordres de grandeur. Pour savoir combien en prendre pendant ta course, va au <a href="#glucides">calcul des glucides</a> !</p>
+    <p class="disclaimer">🐭 Pas fan des gels ? Va voir <a href="#nutrition">les alternatives (Pompote, dattes, Haribo…)</a>. Et pour savoir combien en prendre pendant ta course, file au <a href="#glucides">calcul des glucides</a> !</p>
   </section>
 
   <!-- MATOS -->
@@ -693,21 +698,6 @@
     <p class="disclaimer">💡 Avant de prendre un complément, parles-en à ton médecin. Pour la compète, choisis des produits certifiés antidopage (label AFNOR NF V94-001).</p>
   </section>
 
-  <!-- SCIENCE : récup -->
-  <section id="science-recup" class="section">
-    <div class="section-head">
-      <span class="tag t-orange">🔬 La science</span>
-      <h2>Récup : ce qui marche vraiment (ou pas)</h2>
-      <p>Gadgets, bains froids, sommeil : ce qui aide vraiment à récupérer, et ce qui ne vaut pas son prix.</p>
-    </div>
-    <div class="legend">
-      <span><i class="v v-oui">✅</i> Ça marche</span>
-      <span><i class="v v-bof">🤷</i> Ça dépend</span>
-      <span><i class="v v-non">❌</i> Inutile</span>
-    </div>
-    <div class="cards" id="recup-list"></div>
-  </section>
-
   <!-- ABOUT -->
   <section id="about" class="section about">
     <div class="section-head">
@@ -721,6 +711,10 @@
 <footer class="footer">
   <p>On se retrouve sur Insta ?</p>
   <a class="btn" id="insta-bottom" target="_blank" rel="noopener">📸 @blanche.tde</a>
+  <details class="legal" id="mentions">
+    <summary>Mentions légales & transparence</summary>
+    <div id="mentions-texte"></div>
+  </details>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -730,7 +724,7 @@
 <!-- Statistiques de visite sans cookies : tableau de bord sur https://masteratz.goatcounter.com -->
 <script>window.goatcounter = { no_onload: true };</script>
 <script data-goatcounter="https://masteratz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="content.js?v=122"></script>
-<script src="app.js?v=122"></script>
+<script src="content.js?v=123"></script>
+<script src="app.js?v=123"></script>
 </body>
 </html>
