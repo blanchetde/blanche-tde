@@ -801,7 +801,7 @@ const GELS = [
    Un paragraphe par ligne entre guillemets. */
 const A_PROPOS = [
   "La course, j'ai commencé au lycée, genre deux fois par semaine. Après, grosse pause : un peu de sport à la maison, une reprise… puis re-stop à cause de mes genoux. Mais bon, j'ai toujours eu besoin de bouger !",
-  "Comme je ne pouvais pas trop courir, je me suis mise au Hyrox et au vélo. Le Hyrox, j'adore : c'est intense et il y a plein d'exos différents. Et la course a fini par revenir ! En février je faisais 44'38\" au 10 km, en novembre 39'38\".",
+  "Comme je ne pouvais pas trop courir, je me suis mise à l'Hyrox et au vélo. L'Hyrox, j'adore : c'est intense et il y a plein d'exos différents. Et la course a fini par revenir ! En février je faisais 44'38\" au 10 km, en novembre 39'38\".",
   "Pourquoi ce site ? Parce que j'adore organiser et tout répertorier, alors autant que ça serve à quelqu'un 😄 Et surtout, je veux te montrer que tout le monde peut progresser, il suffit d'avoir les bonnes infos 🐭",
 ];
 
