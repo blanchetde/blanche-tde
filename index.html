@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blanche · Master Ratz</title>
-  <meta name="description" content="Mes copines me demandent toujours mes bons plans running, Hyrox et cycling à Paris. Moi j'aime quand tout est clair et organisé, alors je les ai rangés ici.">
+  <meta name="description" content="Tous les essentiels de running, mes astuces de sport et mes bons plans de gros rat.">
   <!-- Aperçu quand on partage le lien (WhatsApp, iMessage, Insta…). Si le site change d'adresse, change aussi les 2 liens "https://..." ci-dessous. -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Blanche · Master Ratz">
   <meta property="og:title" content="Blanche · Master Ratz 🐭">
-  <meta property="og:description" content="Mes copines me demandent toujours mes bons plans running, Hyrox et cycling à Paris. Moi j'aime quand tout est clair et organisé, alors je les ai rangés ici.">
+  <meta property="og:description" content="Tous les essentiels de running, mes astuces de sport et mes bons plans de gros rat.">
   <meta property="og:url" content="https://blanchetde.github.io/blanche-tde/">
   <meta property="og:image" content="https://blanchetde.github.io/blanche-tde/photos/profil.jpg">
   <meta property="og:image:width" content="600">
@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=62">
+  <link rel="stylesheet" href="styles.css?v=71">
 </head>
 <body>
 
@@ -84,9 +84,25 @@
     <h3 class="sub">🙈 Les erreurs de débutant</h3>
     <div class="tips" id="starter-erreurs"></div>
 
+    <h3 class="sub">😰 Je fais ma première course, je stresse !</h3>
+    <p class="starter-intro">Respire, tu vas y arriver. Voici mes conseils pour arriver sereine au départ et profiter de ta première course.</p>
+    <div class="tips" id="starter-stress"></div>
+
     <h3 class="sub">📱 Les applis gratuites</h3>
     <div class="tips" id="starter-applis"></div>
     <p class="disclaimer">💡 Une fois les 30 minutes atteintes, pioche un plan dans les <a href="#plans">plans et applis</a> ou construis <a href="#plannings">ta semaine type</a>. Pour boire ou faire pipi en route : <a href="#paris-pratique">les cartes des fontaines et des toilettes</a>. Les prix du kit sont des ordres de grandeur.</p>
+  </section>
+
+  <!-- GLOSSAIRE -->
+  <section id="glossaire" class="section">
+    <div class="section-head">
+      <span class="tag t-lilac">📖 Glossaire</span>
+      <h2>Le running, en VF</h2>
+      <p>VMA, fractionné, PR, négatif split... Les mots qu'on entend tout le temps entre coureurs, expliqués simplement.</p>
+    </div>
+    <input type="search" id="glossaire-search" class="glossaire-search" placeholder="🔎 Chercher un mot" aria-label="Chercher un mot du glossaire" autocomplete="off">
+    <div class="tips" id="glossaire-list"></div>
+    <p class="disclaimer" id="glossaire-vide" hidden>Aucun mot trouvé 🐭 Essaie avec un autre.</p>
   </section>
 
   <!-- PLANS GRATUITS -->
@@ -100,7 +116,6 @@
     <div class="cards" id="plans-list"></div>
     <h3 class="sub">📱 Les applis de plans</h3>
     <div class="tips" id="applis-plans"></div>
-    <p class="disclaimer">🐭 Tu as une montre ? Regarde d'abord les plans de sa marque : ils sont souvent gratuits et s'envoient direct sur ton poignet.</p>
   </section>
 
   <!-- COACH -->
@@ -137,6 +152,8 @@
     </div>
     <div class="filters" id="cours-filters"></div>
     <div class="cards" id="cours-list"></div>
+    <h3 class="sub">🐭 Mes bons plans pour payer moins cher</h3>
+    <div class="tips" id="cours-bons-plans"></div>
   </section>
 
   <!-- EAU & TOILETTES -->
@@ -154,26 +171,21 @@
     <div class="section-head">
       <span class="tag t-yellow">🗓️ Plannings</span>
       <h2>Ta semaine type</h2>
-      <p>Choisis ta spé, ton niveau et ton nombre de séances : je te propose une semaine d'exemple.</p>
+      <p>Choisis combien de fois tu cours et combien de fois tu fais du renfo : je te propose une semaine d'exemple.</p>
     </div>
     <div class="planner">
       <div class="ctrl">
-        <span class="ctrl-label">Ta spé</span>
-        <div class="seg seg-spe" id="ctrl-spe"></div>
+        <span class="ctrl-label">🏃‍♀️ Course : <b id="nb-course-label">3</b> fois par semaine</span>
+        <div class="seg seg-nb" id="ctrl-course"></div>
       </div>
       <div class="ctrl">
-        <span class="ctrl-label">Ton niveau</span>
-        <div class="seg" id="ctrl-niveau">
-          <button data-v="debutant" class="on">🌱 Débutant·e</button>
-          <button data-v="confirme">🚀 Confirmé·e</button>
-        </div>
-      </div>
-      <div class="ctrl">
-        <span class="ctrl-label">Séances par semaine : <b id="nb-label">3</b></span>
-        <div class="seg seg-nb" id="ctrl-nb"></div>
+        <span class="ctrl-label">💪 Renfo : <b id="nb-renfo-label">1</b> fois par semaine</span>
+        <div class="seg seg-nb" id="ctrl-renfo"></div>
       </div>
     </div>
+    <div class="renfo-tip" id="renfo-tip"></div>
     <ol class="week" id="week"></ol>
+    <p class="disclaimer" id="week-note"></p>
     <p class="disclaimer">💡 Ce sont des exemples pour t'inspirer, pas un plan médical. Écoute ton corps, et garde au moins un jour de repos !</p>
   </section>
 
@@ -259,6 +271,38 @@
       <div class="pred-vma" id="pred-vma"></div>
       <p class="disclaimer">💡 Calcul avec la formule de Riegel, la plus utilisée pour ce genre d'estimation. C'est une projection « si tu es aussi bien préparée sur la nouvelle distance » : pour le marathon, elle est souvent optimiste si tu manques de sorties longues.</p>
     </div>
+  </section>
+
+  <!-- TEMPS DE PASSAGE -->
+  <section id="passage" class="section">
+    <div class="section-head">
+      <span class="tag t-yellow">⏱️ Jour J</span>
+      <h2>Tes temps de passage</h2>
+      <p>Choisis ta course et ton objectif : je te donne l'heure de passage à chaque repère, pour savoir en direct si tu es dans les temps.</p>
+    </div>
+    <div class="predict-form">
+      <span class="ctrl-label">Ma course</span>
+      <div class="seg" id="pas-dist">
+        <button data-d="5">5 km</button>
+        <button data-d="10" class="on">10 km</button>
+        <button data-d="21.0975">Semi</button>
+        <button data-d="42.195">Marathon</button>
+      </div>
+      <span class="ctrl-label">Mon objectif</span>
+      <div class="time-row">
+        <label><input type="number" id="pas-h" inputmode="numeric" min="0" max="9" value="0" aria-label="Heures"><span>h</span></label>
+        <label><input type="number" id="pas-m" inputmode="numeric" min="0" max="59" value="45" aria-label="Minutes"><span>min</span></label>
+        <label><input type="number" id="pas-s" inputmode="numeric" min="0" max="59" value="0" aria-label="Secondes"><span>s</span></label>
+      </div>
+      <span class="ctrl-label">Ma stratégie</span>
+      <div class="seg" id="pas-strat">
+        <button data-s="0" class="on">Allure régulière</button>
+        <button data-s="1">Départ prudent</button>
+      </div>
+    </div>
+    <div class="pas-summary" id="pas-summary"></div>
+    <div class="pas-table-wrap"><table class="pas-table" id="pas-table"></table></div>
+    <p class="disclaimer" id="pas-note">💡 Les temps sont des repères : adapte-les au dénivelé et aux sensations du jour.</p>
   </section>
 
   <!-- RÈGLE DES 10 % -->
@@ -467,7 +511,7 @@
 
 <button class="to-top" id="to-top" aria-label="Remonter en haut de la page" hidden>↑</button>
 
-<script src="content.js?v=62"></script>
-<script src="app.js?v=62"></script>
+<script src="content.js?v=71"></script>
+<script src="app.js?v=71"></script>
 </body>
 </html>

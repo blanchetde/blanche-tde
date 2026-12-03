@@ -5,7 +5,7 @@
 const SITE = {
   prenom: "Blanche",
   insta: "blanche.tde",
-  accroche: "Toutes mes astuces de sport et mes bons plans de gros rat : je ne laisse jamais passer une occasion d'économiser.",
+  accroche: "Tous les essentiels de running, mes astuces de sport et mes bons plans de gros rat.",
   photo: "photos/profil.jpg",
   sports: ["🏃‍♀️ Course", "🔥 Hyrox", "🚲 Vélo", "🏅 Duathlon"],
   palette: "bonbon", // autres choix : lavande, myrtille, pistache, abricot, rose, sunset, matcha, ocean, pop
@@ -25,16 +25,24 @@ const PLANS_GRATUITS = [
     auteur: "Olivier Gaillard", auteurBio: "Entraîneur diplômé de la FFA et coureur à 1h09 au semi et 2h32 au marathon.",
     lien: "https://www.timeto.com/fr/je-me-prepare", avis: "",
   },
+  {
+    nom: "Les plans de ta montre", type: "Appli de ta montre", sport: "Course",
+    desc: "🐭 Tu as une montre ? Regarde d'abord les plans de sa marque : ils sont gratuits et s'envoient direct sur ton poignet.",
+    // montres : une ligne par marque (nom, texte, lien)
+    montres: [
+      { nom: "Garmin Coach", texte: "Des plans du 5 km au semi qui s'ajustent à tes séances, dans Garmin Connect et sur ta montre.", url: "https://www.garmin.com/fr-FR/garmin-coach/" },
+      { nom: "COROS", texte: "Des plans tout faits à charger dans l'appli COROS, qui envoie chaque séance sur ta montre.", url: "https://www.coros.com/" },
+      { nom: "Polar", texte: "Le programme de course de Polar Flow construit un plan selon ton objectif et ta date de course.", url: "https://www.polar.com/fr/" },
+    ],
+    lien: "", avis: "",
+  },
 ];
 
 /* ---------- Les applis de plans d'entraînement ----------
    prix : ce qu'on affiche dans l'étiquette (ex. "Gratuit", "Payant"). avis : ton avis (facultatif). */
 const APPLIS_PLANS = [
-  { nom: "Kotcha", prix: "1 mois gratuit avec mon code BLANCHOU", texte: "Appli française de coaching, cofondée par Kilian Jornet et Eliud Kipchoge : un plan du 10 km au marathon et au trail, qui se réajuste si tu rates une séance.", url: "https://www.kotcha.com/fr", avis: "" },
-  { nom: "Garmin Coach", prix: "Gratuit avec une Garmin", texte: "Des plans du 5 km au semi qui s'ajustent à tes séances, directement dans Garmin Connect et sur ta montre.", url: "https://www.garmin.com/fr-FR/garmin-coach/", avis: "" },
-  { nom: "COROS", prix: "Gratuit avec une COROS", texte: "Des plans tout faits à charger dans l'appli COROS, qui envoie chaque séance sur ta montre.", url: "https://www.coros.com/", avis: "" },
-  { nom: "Polar", prix: "Gratuit avec une Polar", texte: "Le programme de course de Polar Flow construit un plan selon ton objectif et ta date de course.", url: "https://www.polar.com/fr/", avis: "" },
-  { nom: "Campus Coach", prix: "Payant", texte: "Appli française : un plan personnalisé qui s'adapte à tes résultats, avec des séances guidées.", url: "https://www.campus.coach/", avis: "" },
+  { nom: "Kotcha", prix: "7-12 €/mois · 1er mois gratuit avec mon code BLANCHOU", texte: "Appli française de coaching, cofondée par Kilian Jornet et Eliud Kipchoge : un plan du 10 km au marathon et au trail, qui se réajuste si tu rates une séance.", url: "https://www.kotcha.com/fr", avis: "" },
+  { nom: "Campus Coach", prix: "10-15 €/mois", texte: "Appli française : un plan personnalisé qui s'adapte à tes résultats, avec des séances guidées.", url: "https://www.campus.coach/", avis: "" },
 ];
 
 /* ---------- Next step : prendre un coach ---------- */
@@ -67,6 +75,44 @@ const ASTUCES_REDUC = [
   { emoji: "🔎", titre: "Joko ou Coupert pour les codes promo", texte: "Des applis et extensions gratuites qui cherchent les codes promo pour toi au moment de payer, et te reversent un peu de cashback.", liens: [["Joko", "https://www.joko.com/"], ["Coupert", "https://www.coupert.com/"]] },
 ];
 
+/* ---------- Le glossaire du running ----------
+   mot : le terme · def : sa définition en une ou deux phrases. L'ordre alphabétique est automatique. */
+const GLOSSAIRE = [
+  { mot: "Allure", def: "Le temps que tu mets pour faire 1 km, en min/km (ex. 5'30 /km). C'est l'inverse de la vitesse en km/h." },
+  { mot: "Amorti", def: "Ce que fait la semelle d'une chaussure pour absorber les chocs. Plus c'est amorti, plus c'est confortable sur longue distance." },
+  { mot: "Cadence", def: "Le nombre de foulées par minute. Autour de 170 à 180 pour beaucoup de coureurs, mais pas besoin de la forcer." },
+  { mot: "Côtes", def: "Des répétitions en montée courtes et intenses pour se muscler les jambes et travailler la puissance, avec moins d'impact qu'en plat." },
+  { mot: "D+", def: "Le dénivelé positif : le total de mètres que tu grimpes pendant une course. Un 10 km avec 200 m de D+ est plus dur qu'un 10 km plat." },
+  { mot: "DNF", def: "« Did Not Finish » : abandon sur une course. Ça arrive à tout le monde, ce n'est pas une honte." },
+  { mot: "Dossard", def: "Le numéro que tu épingles sur ton maillot le jour de la course. Il se retire la veille ou le matin même, avec ta puce de chronométrage." },
+  { mot: "Échauffement", def: "10 à 20 min de footing facile, parfois avec quelques accélérations, pour préparer le corps avant une séance dure ou une course." },
+  { mot: "EF (endurance fondamentale)", def: "L'allure facile où tu peux encore parler : la base de l'entraînement, à environ 65-75 % de ta FC max." },
+  { mot: "Éducatifs (ou gammes)", def: "Petits exercices techniques (talons-fesses, montées de genoux...) pour améliorer ta foulée et ta coordination." },
+  { mot: "Fartlek", def: "« Jeu de vitesse » en suédois : tu alternes des moments rapides et lents au feeling, sans durée fixe. Parfait pour aimer le fractionné." },
+  { mot: "FC max", def: "Ta fréquence cardiaque maximale, le plus haut nombre de battements par minute que ton cœur peut atteindre. Elle sert à définir des zones d'intensité." },
+  { mot: "Footing", def: "Une sortie à allure facile, sans objectif de vitesse. Le « petit jogging » du quotidien." },
+  { mot: "Fractionné", def: "Une séance qui alterne des efforts rapides et des récupérations, par exemple 8 × 400 m avec 1 min de récup. C'est ce qui fait progresser en vitesse." },
+  { mot: "Gel", def: "Un petit sachet d'énergie à base de glucides, qu'on avale pendant une course ou une sortie longue pour ne pas manquer de carburant." },
+  { mot: "Lignes droites", def: "Des accélérations de 15 à 20 secondes à allure rapide mais relâchée, souvent faites à la fin d'un footing pour dégourdir les jambes." },
+  { mot: "Mur (le « mur du marathon »)", def: "Le moment, souvent vers le 30e km, où les réserves de glucides sont vides et où tu ralentis fort. On l'évite en partant prudemment et en s'alimentant." },
+  { mot: "Négatif split", def: "Courir la deuxième moitié plus vite que la première. Une stratégie très efficace pour finir fort." },
+  { mot: "Pace", def: "Le mot anglais pour « allure », très utilisé sur les montres et les applis." },
+  { mot: "PB / PR / RP", def: "Ton record personnel (Personal Best, Personal Record). « J'ai fait un PR au semi », c'est avoir battu son meilleur chrono." },
+  { mot: "Pronation / supination", def: "La façon dont ton pied roule à l'impact. Pronateur : le pied s'écrase vers l'intérieur. Supinateur : il reste vers l'extérieur. Ça aide à choisir ses chaussures." },
+  { mot: "Ravito", def: "Le ravitaillement sur une course : eau, fruits, sucre... Souvent tous les 5 km sur un semi ou un marathon." },
+  { mot: "Récup (ou récupération)", def: "Le temps de pause entre deux efforts d'un fractionné, ou les jours de repos pour laisser le corps se reconstruire." },
+  { mot: "Relance", def: "Une accélération après un moment plus lent, par exemple pour repartir après un ravito ou dans une côte." },
+  { mot: "Run / walk", def: "Alterner course et marche (ex. 1 min de course, 1 min de marche). Très utile pour débuter ou pour tenir sur longue distance." },
+  { mot: "Sas de départ", def: "La zone de départ regroupée par objectif de chrono. Mieux vaut se placer dans le sas de son vrai niveau." },
+  { mot: "Seuil", def: "L'allure « confortablement dure » qu'on pourrait tenir environ 1 heure. On l'entraîne avec des blocs de 8 à 20 min." },
+  { mot: "Sortie longue", def: "La plus longue course de la semaine, à allure facile. Elle construit l'endurance et prépare au semi et au marathon." },
+  { mot: "Taper (ou affûtage)", def: "La baisse du volume d'entraînement dans les 1 à 2 semaines avant la course, pour arriver bien reposée." },
+  { mot: "Tempo", def: "Une allure soutenue mais maîtrisée, proche du seuil, qu'on tient sur 20 à 40 min." },
+  { mot: "VMA", def: "La Vitesse Maximale Aérobie : la vitesse la plus rapide que tu peux tenir environ 4 à 7 minutes. Elle sert de base pour calculer tes allures." },
+  { mot: "VO2max", def: "La quantité maximale d'oxygène que ton corps peut utiliser en un effort, un indicateur de ta capacité aérobie. Elle correspond à ta VMA." },
+  { mot: "Zones", def: "Les niveaux d'intensité (de 1 très facile à 5 très dur), basés sur ta FC max ou ta VMA, pour savoir à quelle allure courir chaque séance." },
+];
+
 /* ---------- Mes cours préférés à Paris ---------- */
 const COURS_PARIS = [
   {
@@ -89,6 +135,12 @@ const COURS_PARIS = [
     monAvis: "",
     lien: "https://www.episod.com/",
   },
+];
+
+/* ---------- Bons plans pour payer moins cher ses cours ---------- */
+const COURS_BONS_PLANS = [
+  { emoji: "🎟️", titre: "ClassPass : essaie-le gratuitement", texte: "2 semaines ou 1 mois d'essai gratuit, pour tester plein de salles et de cours différents avant de te décider.", liens: [["ClassPass", "https://classpass.com/fr"]] },
+  { emoji: "🏢", titre: "Wellpass avec le taf", texte: "C'est beaucoup moins cher que les abonnements pris directement avec les salles. Si ton entreprise ne le propose pas, demande à des potes de te parrainer !", liens: [["Wellpass", "https://wellpass.fr/"]] },
 ];
 
 /* ---------- Mon matos ----------*/
@@ -148,7 +200,7 @@ const ALLURES_VMA = [
   { nom: "5 km", emoji: "🔥", min: 92, max: 95, couleur: "orange", usage: "Fractionné long : 800 m, 1 000 m" },
   { nom: "10 km", emoji: "⚡", min: 88, max: 92, couleur: "yellow", usage: "1 000 à 2 000 m, allure course 10 km" },
   { nom: "SV2 · seuil", emoji: "🎯", min: 85, max: 90, couleur: "pink", usage: "Blocs de 5 à 15 min « difficile mais tenable »" },
-  { nom: "Semi", emoji: "🏅", min: 80, max: 85, couleur: "lilac", usage: "Blocs de 15 à 30 min, allure course semi" },
+  { nom: "Semi", emoji: "🏅", min: 83, max: 88, couleur: "lilac", usage: "Blocs de 15 à 30 min, allure course semi" },
   { nom: "Marathon", emoji: "🏃‍♀️", min: 75, max: 80, couleur: "sky", usage: "Blocs longs dans les sorties longues" },
   { nom: "SV1 · endurance", emoji: "🌿", min: 65, max: 75, couleur: "mint", usage: "Footings et sorties longues, tu peux parler" },
 ];
@@ -423,89 +475,40 @@ const A_PROPOS = [
   "TODO",
 ];
 
-/* ---------- Plannings d'entraînement ----------
-   Pour chaque spé et chaque niveau : séances classées de la PLUS à la MOINS importante.
-   Avec 3 séances par semaine, ce sont les 3 premières qui sont utilisées.
-   ordre : place dans la semaine (petit = début de semaine, grand = week-end).
-   genre : facile | intense | long | renfo | cross | repos */
-const PLANNINGS = {
-  course: {
-    label: "Course", emoji: "🏃‍♀️",
-    debutant: [
-      { titre: "Footing facile", detail: "30 min en aisance respiratoire, tu dois pouvoir parler.", genre: "facile", ordre: 2 },
-      { titre: "Sortie longue", detail: "45 à 60 min tout doux. Marcher un peu, c'est autorisé !", genre: "long", ordre: 9 },
-      { titre: "Fractionné court", detail: "15 min d'échauffement, 8 × (1 min vite / 1 min trot), 10 min retour au calme.", genre: "intense", ordre: 4 },
-      { titre: "Renfo", detail: "30 min de gainage, squats, fentes et mollets.", genre: "renfo", ordre: 5 },
-      { titre: "Cours de cycling", detail: "45 min pour le cardio sans les chocs.", genre: "cross", ordre: 7 },
-      { titre: "Footing + lignes droites", detail: "30 min facile puis 5 accélérations de 80 m.", genre: "facile", ordre: 1 },
-    ],
-    confirme: [
-      { titre: "Seuil", detail: "20 min d'échauffement, 3 × 10 min au seuil (récup 2 min), 10 min retour au calme.", genre: "intense", ordre: 2 },
-      { titre: "Sortie longue", detail: "1h20 à 1h40 en endurance, avec les 20 dernières minutes à allure course.", genre: "long", ordre: 9 },
-      { titre: "VMA", detail: "20 min d'échauffement, 10 × 400 m (récup 1 min 15), retour au calme.", genre: "intense", ordre: 4 },
-      { titre: "Footing endurance", detail: "45 à 50 min facile.", genre: "facile", ordre: 3 },
-      { titre: "Renfo / PPG", detail: "40 min : pliométrie, gainage, chaîne postérieure.", genre: "renfo", ordre: 5 },
-      { titre: "Footing récup", detail: "35 min très lent, tu dois pouvoir parler.", genre: "facile", ordre: 7 },
-    ],
-  },
-  hyrox: {
-    label: "Hyrox", emoji: "🔥",
-    debutant: [
-      { titre: "Cours d'Hyrox", detail: "Découvrir les stations : SkiErg, sled, burpees, rameur, wall balls...", genre: "intense", ordre: 2 },
-      { titre: "Footing facile", detail: "30 à 40 min pour construire la base cardio.", genre: "facile", ordre: 4 },
-      { titre: "Muscu full body", detail: "Squats, soulevé de terre, fentes, développé épaules, tirages.", genre: "renfo", ordre: 5 },
-      { titre: "Run + stations", detail: "4 tours : 500 m de course, puis 15 wall balls et 20 fentes.", genre: "intense", ordre: 8 },
-      { titre: "Cycling / rameur", detail: "40 min d'endurance sans chocs.", genre: "cross", ordre: 9 },
-      { titre: "Mobilité", detail: "30 min d'étirements et de mobilité hanches et épaules.", genre: "repos", ordre: 6 },
-    ],
-    confirme: [
-      { titre: "Compromised running", detail: "8 × (1 km de course + 1 station à allure course).", genre: "intense", ordre: 2 },
-      { titre: "Cours d'Hyrox", detail: "Séance de groupe à fond !", genre: "intense", ordre: 4 },
-      { titre: "Sortie longue", detail: "1h à 1h15 en endurance.", genre: "long", ordre: 9 },
-      { titre: "Force", detail: "Squat, soulevé de terre, sled push/pull lourd : 5 × 5.", genre: "renfo", ordre: 1 },
-      { titre: "Fractionné", detail: "6 × 1 km allure 10 km, récup 1 min 30.", genre: "intense", ordre: 6 },
-      { titre: "Cycling récup", detail: "45 min tranquille.", genre: "cross", ordre: 7 },
-    ],
-  },
-  muscu: {
-    label: "Muscu", emoji: "💪",
-    debutant: [
-      { titre: "Full body A", detail: "Squat, développé couché, rowing, gainage : 3 × 10.", genre: "renfo", ordre: 1 },
-      { titre: "Full body B", detail: "Soulevé de terre roumain, développé épaules, tirage vertical, fentes : 3 × 10.", genre: "renfo", ordre: 4 },
-      { titre: "Full body C", detail: "Hip thrust, pompes, tirage horizontal, gainage latéral.", genre: "renfo", ordre: 7 },
-      { titre: "Cardio léger", detail: "30 min de vélo, marche inclinée ou footing.", genre: "cross", ordre: 9 },
-      { titre: "Mobilité", detail: "20 à 30 min d'étirements.", genre: "repos", ordre: 6 },
-      { titre: "Cours collectif", detail: "Body pump, circuit training...", genre: "intense", ordre: 2 },
-    ],
-    confirme: [
-      { titre: "Bas du corps (force)", detail: "Squat 5 × 5, soulevé de terre roumain, fentes bulgares.", genre: "renfo", ordre: 1 },
-      { titre: "Haut du corps (force)", detail: "Développé couché 5 × 5, tractions, rowing.", genre: "renfo", ordre: 2 },
-      { titre: "Bas du corps (volume)", detail: "Hip thrust, presse, leg curl : 4 × 10-12.", genre: "renfo", ordre: 4 },
-      { titre: "Haut du corps (volume)", detail: "Développé incliné, élévations latérales, biceps, triceps.", genre: "renfo", ordre: 5 },
-      { titre: "Conditioning", detail: "EMOM de 20 min : rameur, kettlebell swings, burpees.", genre: "intense", ordre: 7 },
-      { titre: "Cardio zone 2", detail: "40 min facile.", genre: "cross", ordre: 9 },
-    ],
-  },
-  triathlon: {
-    label: "Triathlon", emoji: "🏊‍♀️",
-    debutant: [
-      { titre: "Natation technique", detail: "40 min : éducatifs, puis 8 × 50 m souples.", genre: "facile", ordre: 1 },
-      { titre: "Vélo endurance", detail: "1h à 1h30 à allure conversation.", genre: "long", ordre: 8 },
-      { titre: "Footing", detail: "30 à 40 min facile.", genre: "facile", ordre: 3 },
-      { titre: "Enchaînement vélo + course", detail: "45 min de vélo puis 15 min de course juste après.", genre: "intense", ordre: 9 },
-      { titre: "Natation endurance", detail: "1 000 à 1 500 m en continu ou fractionné.", genre: "facile", ordre: 5 },
-      { titre: "Renfo", detail: "30 min : gainage et épaules.", genre: "renfo", ordre: 6 },
-    ],
-    confirme: [
-      { titre: "Natation seuil", detail: "10 × 100 m allure course, récup 15 s.", genre: "intense", ordre: 1 },
-      { titre: "Vélo sortie longue", detail: "2h30 à 3h avec 3 × 15 min allure course.", genre: "long", ordre: 8 },
-      { titre: "Course fractionnée", detail: "5 × 1 km allure 10 km.", genre: "intense", ordre: 3 },
-      { titre: "Enchaînement vélo + course", detail: "1h30 de vélo puis 30 min de course.", genre: "intense", ordre: 9 },
-      { titre: "Vélo intervalles", detail: "Home trainer : 4 × 8 min au seuil.", genre: "intense", ordre: 5 },
-      { titre: "Natation + footing", detail: "2 km de nage le matin, 40 min de course facile le soir.", genre: "facile", ordre: 6 },
-    ],
-  },
+/* ---------- Ta semaine type ----------
+   Deux réglages : combien de fois tu cours, combien de fois tu fais du renfo (6 séances max, pour garder un jour de repos).
+   COURSES_SEMAINE : pour chaque nombre de sorties, les séances dans l'ordre de la semaine (fractionné le mardi, sortie longue le dimanche).
+   genre : facile | intense | long | renfo */
+const COURSES_SEMAINE = {
+  2: [
+    { titre: "Footing facile", detail: "30 min en aisance respiratoire : tu dois pouvoir parler.", genre: "facile" },
+    { titre: "Sortie longue", detail: "45 à 60 min tout doux. Marcher un peu, c'est autorisé !", genre: "long" },
+  ],
+  3: [
+    { titre: "Fractionné court", detail: "15 min d'échauffement, 8 × (1 min vite / 1 min trot), 10 min de retour au calme.", genre: "intense" },
+    { titre: "Footing facile", detail: "30 min en aisance respiratoire : tu dois pouvoir parler.", genre: "facile" },
+    { titre: "Sortie longue", detail: "45 à 60 min tout doux, la plus longue de ta semaine.", genre: "long" },
+  ],
+  4: [
+    { titre: "Fractionné", detail: "15 min d'échauffement, 6 × 3 min soutenu (récup 1 min 30), retour au calme.", genre: "intense" },
+    { titre: "Footing facile", detail: "30 min en aisance respiratoire.", genre: "facile" },
+    { titre: "Footing endurance", detail: "40 à 45 min facile.", genre: "facile" },
+    { titre: "Sortie longue", detail: "1 h à 1 h 15 en endurance.", genre: "long" },
+  ],
+  5: [
+    { titre: "Footing récup", detail: "30 min très lent, tu dois pouvoir parler.", genre: "facile" },
+    { titre: "Fractionné", detail: "15 min d'échauffement, 6 × 3 min soutenu (récup 1 min 30), retour au calme.", genre: "intense" },
+    { titre: "Footing endurance", detail: "40 à 50 min facile.", genre: "facile" },
+    { titre: "Footing + lignes droites", detail: "30 min facile puis 5 accélérations de 80 m.", genre: "facile" },
+    { titre: "Sortie longue", detail: "1 h à 1 h 30 en endurance.", genre: "long" },
+  ],
 };
+const RENFO_SEMAINE = [
+  { titre: "Renfo bas du corps + gainage", detail: "30 min : squats, fentes, pont fessier, mollets, gainage.", genre: "renfo" },
+  { titre: "Renfo haut du corps + gainage", detail: "30 min : pompes, tirages, planche, gainage latéral.", genre: "renfo" },
+  { titre: "Renfo full body", detail: "30 min : squats, fentes, pompes, planche et mobilité de hanches.", genre: "renfo" },
+];
+const RENFO_POURQUOI = "Le renfo muscle les jambes, les hanches et le tronc : ton corps encaisse mieux les chocs de la course. C'est l'un des meilleurs moyens d'éviter les blessures, et ta foulée devient plus efficace. 1 à 2 séances de 20 à 30 min par semaine suffisent déjà !";
 
 /* ---------- Les essentiels coureur débutant ----------
    Le kit : prixMin / prixMax en euros (ordres de grandeur). indispensable: false = bonus.
@@ -549,6 +552,20 @@ const STARTER_REGLES = [
   { emoji: "💪", titre: "Un peu de renfo", texte: "10 à 15 min de gainage, squats et mollets une ou deux fois par semaine, ça protège des blessures." },
 ];
 
+const STARTER_STRESS = [
+  { emoji: "🫶", titre: "Un peu de stress, c'est normal", texte: "Tout le monde stresse avant une première course, même les habitués. C'est ton corps qui se prépare : ça veut dire que ça compte pour toi." },
+  { emoji: "🎯", titre: "Ton objectif : la finir, pas la gagner", texte: "Pour une première, finir en t'amusant, c'est déjà une énorme victoire. Pas de chrono à tenir, tu pourras t'en occuper à la deuxième." },
+  { emoji: "🐢", titre: "Pars doucement", texte: "L'erreur numéro 1, c'est de se laisser embarquer par la foule au départ. Garde ton allure de footing : tu auras de quoi accélérer à la fin." },
+  { emoji: "🚶‍♀️", titre: "Marcher n'est pas interdit", texte: "Marcher un peu à un ravito ou dans une côte, ce n'est pas un échec. Beaucoup de gens font des pauses marche et finissent plus frais." },
+  { emoji: "🧳", titre: "Prépare tout la veille", texte: "Dossard, tenue, chaussures déjà portées, montre chargée, gel et eau : pose tout sur une chaise. Moins de choses à gérer le matin, moins de stress.", lien: ["sac", "Voir le sac de la veille"] },
+  { emoji: "🍝", titre: "Rien de nouveau le jour J", texte: "Pas de nouvelles chaussures, pas de nouveau gel, pas de nouveau petit-déj. Teste tout à l'entraînement avant." },
+  { emoji: "😴", titre: "Dors bien… surtout deux nuits avant", texte: "On dort souvent mal la veille d'une course : c'est normal et sans conséquence. Ce qui compte, c'est d'avoir bien dormi les jours d'avant." },
+  { emoji: "⏰", titre: "Arrive en avance", texte: "Prévois 1 h à 1 h 30 avant le départ : retrait du dossard, consigne, toilettes (il y a souvent la queue), échauffement tranquille." },
+  { emoji: "🌬️", titre: "Respire et fais redescendre la pression", texte: "Quelques grandes respirations lentes avant le départ, des épaules relâchées, un petit sourire : ça marche vraiment pour calmer le stress." },
+  { emoji: "👯‍♀️", titre: "Cours avec une copine", texte: "S'inscrire à deux, c'est motivant, rassurant, et ça rend la ligne d'arrivée encore plus belle. Si tu es seule, tu verras : l'ambiance fait tout." },
+  { emoji: "🎉", titre: "Profite du moment", texte: "Souris aux supporters, tape dans les mains des enfants, regarde autour de toi. Tu ne feras ta première course qu'une fois !" },
+];
+
 const STARTER_ERREURS = [
   { emoji: "🚀", titre: "Partir trop vite", texte: "L'erreur numéro 1. Tu dois finir la séance en te disant que tu aurais pu en faire un peu plus." },
   { emoji: "🐭", titre: "Acheter des chaussures carbone à 250 €", texte: "Elles sont faites pour les courses rapides, pas pour débuter. Garde tes sous !" },
@@ -576,12 +593,12 @@ const PARIS_PRATIQUE = [
 const UNIVERS = [
   { id: "bons-plans", emoji: "🐭", nom: "Matos & bons plans", texte: "Mes favoris, le comparateur de gels et électrolytes, et les réductions", couleur: "t-lilac",
     rubriques: [["matos", "Mes favoris"], ["gels", "Comparateur gels"], ["reducs", "Réductions"]] },
-  { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Plans et applis, semaine type, allures VMA, prédicteur, règle des 10 % et coach", couleur: "t-coral",
-    rubriques: [["plans", "Plans & applis"], ["plannings", "Semaine type"], ["vma", "Allures VMA"], ["predict", "Prédicteur"], ["progression", "Règle des 10 %"], ["coach", "Prendre un coach"]] },
+  { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Plans et applis, semaine type, allures VMA, prédicteur, temps de passage, règle des 10 % et coach", couleur: "t-coral",
+    rubriques: [["plans", "Plans & applis"], ["plannings", "Semaine type"], ["vma", "Allures VMA"], ["predict", "Prédicteur"], ["passage", "Temps de passage"], ["progression", "Règle des 10 %"], ["coach", "Prendre un coach"]] },
   { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Calcul des glucides, nutrition et sac de la veille", couleur: "t-lime",
     rubriques: [["glucides", "Calcul glucides"], ["nutrition", "Nutrition"], ["sac", "Sac de la veille"]] },
   { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Le kit, un programme de 0 à 30 minutes et les règles d'or pour te lancer", couleur: "t-yellow",
-    rubriques: [["starter", "Les essentiels"]] },
+    rubriques: [["starter", "Les essentiels"], ["glossaire", "Le glossaire"]] },
   { id: "paris", emoji: "📍", nom: "Bouger à Paris", texte: "Mes cours de sport préférés, les fontaines et les toilettes", couleur: "t-sky",
     rubriques: [["cours", "Cours de sport"], ["paris-pratique", "Eau & toilettes"]] },
   { id: "sante", emoji: "🔬", nom: "Santé & science", texte: "SOS blessure et la science de la perf", couleur: "t-mint",

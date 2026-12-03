@@ -40,6 +40,7 @@ $("#plans-list").innerHTML = PLANS_GRATUITS.map((p) => `
     <div class="meta"><span class="t-lime">${esc(p.type)}</span><span>${esc(p.sport)}</span><span class="t-yellow">Gratuit</span></div>
     <h3>${esc(p.nom)}</h3>
     <p>${esc(p.desc)}</p>
+    ${p.montres ? `<ul class="class-list">${p.montres.map((m) => `<li><span>${esc(m.nom)}</span>${link(m.url, "Voir")}<small>${esc(m.texte)}</small></li>`).join("")}</ul>` : ""}
     ${p.auteur ? `<p class="author">👤 Plans conçus par <b>${esc(p.auteur)}</b>${p.auteurBio ? ` : ${esc(p.auteurBio)}` : ""}</p>` : ""}
     ${p.avis ? `<p class="quote">${esc(p.avis)}</p>` : ""}
     ${link(p.lien, "Voir le site")}
@@ -78,6 +79,24 @@ $("#codes-list").addEventListener("click", async (e) => {
 $("#tips-list").innerHTML = ASTUCES_REDUC.map((t) => `
   <div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p>${(t.liens || []).map(([nom, url]) => link(url, nom)).join(" ")}</div></div>`).join("");
 
+$("#cours-bons-plans").innerHTML = COURS_BONS_PLANS.map((t) => `
+  <div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p>${(t.liens || []).map(([nom, url]) => link(url, nom)).join(" ")}</div></div>`).join("");
+
+/* ---------- Glossaire ---------- */
+(() => {
+  const norm = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const mots = [...GLOSSAIRE].sort((a, b) => a.mot.localeCompare(b.mot, "fr"));
+  const rendre = () => {
+    const q = norm($("#glossaire-search").value.trim());
+    const liste = q ? mots.filter((m) => norm(m.mot + " " + m.def).includes(q)) : mots;
+    $("#glossaire-list").innerHTML = liste.map((m) => `
+      <div class="tip"><span class="em">📖</span><div><b>${esc(m.mot)}</b><p>${esc(m.def)}</p></div></div>`).join("");
+    $("#glossaire-vide").hidden = liste.length > 0;
+  };
+  $("#glossaire-search").addEventListener("input", rendre);
+  rendre();
+})();
+
 /* ---------- Cours ---------- */
 const stars = (n) => [1, 2, 3, 4, 5].map((i) => `<span class="${i <= n ? "" : "off"}">⭐</span>`).join("");
 function renderCours(filtre) {
@@ -107,43 +126,80 @@ renderCours("Tout");
 
 /* ---------- Plannings ---------- */
 const JOURS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
-// Jours d'entraînement selon le nombre de séances (0 = lundi, 6 = dimanche)
-const JOURS_ACTIFS = { 2: [2, 6], 3: [1, 3, 6], 4: [1, 2, 4, 6], 5: [1, 2, 3, 5, 6], 6: [0, 1, 2, 3, 5, 6] };
-const state = { spe: "course", niveau: "debutant", nb: 3, ...reglages.semaine };
-if (!PLANNINGS[state.spe] || !PLANNINGS[state.spe][state.niveau] || !JOURS_ACTIFS[state.nb]) Object.assign(state, { spe: "course", niveau: "debutant", nb: 3 });
-marquer("#ctrl-niveau", "v", state.niveau);
+// Jours de course selon le nombre de sorties (0 = lundi, 6 = dimanche) : la sortie longue est le dimanche
+const JOURS_COURSE = { 2: [1, 6], 3: [1, 3, 6], 4: [1, 2, 4, 6], 5: [0, 1, 3, 4, 6] }; // fractionné le mardi dès 3 sorties
+const state = { course: 3, renfo: 1 };
+if (reglages.semaine && JOURS_COURSE[reglages.semaine.course] && reglages.semaine.renfo >= 0 && reglages.semaine.renfo <= 3) {
+  state.course = reglages.semaine.course; state.renfo = reglages.semaine.renfo;
+}
 
-$("#ctrl-spe").innerHTML = Object.entries(PLANNINGS)
-  .map(([k, p]) => `<button data-v="${k}" class="${k === state.spe ? "on" : ""}">${p.emoji} ${esc(p.label)}</button>`).join("");
-$("#ctrl-nb").innerHTML = [2, 3, 4, 5, 6]
-  .map((n) => `<button data-v="${n}" class="${n === state.nb ? "on" : ""}">${n}</button>`).join("");
+/* Place les renfos : jamais la veille d'un fractionné, de préférence un jour sans course, sinon le même jour qu'un footing (2 séances).
+   On garde toujours au moins un jour sans rien. */
+function placerRenfo(course, nb) {
+  const runs = {};
+  JOURS_COURSE[course].forEach((j, i) => { runs[j] = COURSES_SEMAINE[course][i]; });
+  const interdit = (j) => runs[j + 1] && runs[j + 1].genre === "intense"; // veille d'un fractionné
+  const cout = (j) => {
+    let c = !runs[j] ? 0 : runs[j].genre === "facile" ? 2 : runs[j].genre === "intense" ? 3 : 6;
+    if (!runs[j + 1] && j === 5) c += 3; // la veille de la sortie longue (samedi), à éviter
+    return c + j * 0.01;
+  };
+  const jours = [0, 1, 2, 3, 4, 5, 6].filter((j) => !interdit(j));
+  let meilleur = null;
+  const essayer = (debut, choisis) => {
+    if (choisis.length === nb) {
+      const libres = [0, 1, 2, 3, 4, 5, 6].filter((j) => !runs[j] && !choisis.includes(j)).length;
+      if (!libres) return;
+      let c = choisis.reduce((t, j) => t + cout(j), 0);
+      choisis.forEach((j, i) => { if (i && choisis[i - 1] === j - 1) c += 2; }); // évite deux renfos collés
+      if (!meilleur || c < meilleur.c) meilleur = { c, choisis: [...choisis] };
+      return;
+    }
+    for (let i = debut; i < jours.length; i++) essayer(i + 1, [...choisis, jours[i]]);
+  };
+  essayer(0, []);
+  return { runs, renfos: meilleur ? meilleur.choisis : [] };
+}
 
-function bindSeg(sel, key, cast = (v) => v) {
+function renderControls() {
+  $("#ctrl-course").innerHTML = [2, 3, 4, 5].map((n) => `<button data-v="${n}" class="${n === state.course ? "on" : ""}">${n}</button>`).join("");
+  $("#ctrl-renfo").innerHTML = [0, 1, 2, 3].map((n) => `<button data-v="${n}" class="${n === state.renfo ? "on" : ""}">${n}</button>`).join("");
+}
+function bindSeg(sel, key) {
   $(sel).addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
-    $(sel).querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
-    state[key] = cast(b.dataset.v);
+    state[key] = Number(b.dataset.v);
     garder("semaine", state);
+    renderControls();
     renderWeek();
   });
 }
-bindSeg("#ctrl-spe", "spe");
-bindSeg("#ctrl-niveau", "niveau");
-bindSeg("#ctrl-nb", "nb", Number);
+bindSeg("#ctrl-course", "course");
+bindSeg("#ctrl-renfo", "renfo");
 
 function renderWeek() {
-  $("#nb-label").textContent = state.nb;
-  const seances = PLANNINGS[state.spe][state.niveau].slice(0, state.nb).sort((a, b) => a.ordre - b.ordre);
-  const actifs = JOURS_ACTIFS[state.nb];
+  $("#nb-course-label").textContent = state.course;
+  $("#nb-renfo-label").textContent = state.renfo;
+  $("#renfo-tip").innerHTML = (state.renfo === 0
+    ? `<b>🛡️ Et le renfo ?</b> ${esc(RENFO_POURQUOI)} Essaie d'en ajouter au moins une par semaine.`
+    : `<b>🛡️ Pourquoi le renfo ?</b> ${esc(RENFO_POURQUOI)}`);
+  const { runs, renfos } = placerRenfo(state.course, state.renfo);
+  const doubles = renfos.filter((j) => runs[j]).length;
+  const bloc = (s) => `<div class="session g-${s.genre}"><b>${esc(s.titre)}</b><p>${esc(s.detail)}</p></div>`;
   $("#week").innerHTML = JOURS.map((j, i) => {
-    const idx = actifs.indexOf(i);
-    const s = idx >= 0 ? seances[idx] : null;
+    const seances = [];
+    if (runs[i]) seances.push(runs[i]);
+    const k = renfos.indexOf(i);
+    if (k >= 0) seances.push(RENFO_SEMAINE[k]);
     const delay = `style="animation-delay:${i * 40}ms"`;
-    if (!s) return `<li class="day rest" ${delay}><span class="dname">${j}</span><div class="session"><b>Repos 😴</b><p>Ou marche, étirements, vélo balade...</p></div></li>`;
-    return `<li class="day" ${delay}><span class="dname">${j}</span><div class="session g-${s.genre}"><b>${esc(s.titre)}</b><p>${esc(s.detail)}</p></div></li>`;
+    if (!seances.length) return `<li class="day rest" ${delay}><span class="dname">${j}</span><div class="session"><b>Repos 😴</b><p>Ou marche, étirements, vélo balade...</p></div></li>`;
+    return `<li class="day ${seances.length > 1 ? "double" : ""}" ${delay}><span class="dname">${j}</span><div class="sessions">${seances.length > 1 ? `<small class="x2">2 séances ce jour-là</small>` : ""}${seances.map(bloc).join("")}</div></li>`;
   }).join("");
+  $("#week-note").innerHTML = `🔁 ${doubles ? "Les jours à 2 séances : la course d'abord, le renfo ensuite (ou plus tard dans la journée). " : ""}${state.renfo ? "Le renfo n'est jamais placé la veille d'un fractionné, pour que tu arrives avec des jambes fraîches." : ""}`;
+  $("#week-note").hidden = !(doubles || state.renfo);
 }
+renderControls();
 renderWeek();
 
 /* ---------- Matos ---------- */
@@ -336,7 +392,7 @@ $("#cooper-use").addEventListener("click", () => {
 const DISTANCES = [
   { d: 5, nom: "5 km", pctVma: 93.5 },
   { d: 10, nom: "10 km", pctVma: 90 },
-  { d: 21.0975, nom: "Semi", pctVma: 82.5 },
+  { d: 21.0975, nom: "Semi", pctVma: 86 },
   { d: 42.195, nom: "Marathon", pctVma: 77.5 },
 ];
 setVma(Number(reglages.vma) || vma); // VMA de départ (après DISTANCES, utilisé pour le temps au 10 km)
@@ -371,7 +427,14 @@ $("#pred-dist").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
   $("#pred-dist").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
-  predDist = Number(b.dataset.d);
+  const nouvelle = Number(b.dataset.d);
+  // Le chrono est converti pour la nouvelle distance (formule de Riegel)
+  const total = (+$("#pred-h").value || 0) * 3600 + (+$("#pred-m").value || 0) * 60 + (+$("#pred-s").value || 0);
+  if (total >= 600 && nouvelle !== predDist) {
+    const t = Math.round(total * Math.pow(nouvelle / predDist, 1.06));
+    $("#pred-h").value = Math.floor(t / 3600); $("#pred-m").value = Math.floor((t % 3600) / 60); $("#pred-s").value = t % 60;
+  }
+  predDist = nouvelle;
   renderPredict();
 });
 ["#pred-h", "#pred-m", "#pred-s"].forEach((id) => $(id).addEventListener("input", renderPredict));
@@ -424,6 +487,56 @@ if (recRaccourcis.length) {
   });
 }
 renderPredict();
+
+/* ---------- Temps de passage ---------- */
+(() => {
+  const FIN = (d) => (Math.abs(d - 21.0975) < 0.01 ? "Arrivée (21,1 km)" : Math.abs(d - 42.195) < 0.01 ? "Arrivée (42,2 km)" : `Arrivée (${d} km)`);
+  let dist = 10, strat = 0;
+  const km = (x) => String(Math.round(x * 10) / 10).replace(".", ",");
+  function render() {
+    const total = (+$("#pas-h").value || 0) * 3600 + (+$("#pas-m").value || 0) * 60 + (+$("#pas-s").value || 0);
+    if (total < 600) { $("#pas-summary").innerHTML = ""; $("#pas-table").innerHTML = ""; return; }
+    const moy = total / dist;
+    const e = strat ? 0.02 : 0; // départ prudent : 1re moitié 2 % plus lente, 2e moitié 2 % plus rapide
+    const paceAt = (x) => moy * (x < dist / 2 ? 1 + e : 1 - e);
+    const temps = (x) => { // temps cumulé à la distance x
+      const demi = dist / 2;
+      return x <= demi ? x * moy * (1 + e) : demi * moy * (1 + e) + (x - demi) * moy * (1 - e);
+    };
+    const pas = dist <= 10 ? 1 : 5;
+    const reperes = [];
+    for (let x = pas; x < dist - 0.01; x += pas) reperes.push({ x, nom: `${x} km` });
+    if (dist > 10) reperes.push({ x: dist / 2, nom: "Mi-course", demi: true });
+    reperes.sort((a, b) => a.x - b.x);
+    reperes.push({ x: dist, nom: FIN(dist), fin: true });
+    $("#pas-summary").innerHTML = `<div class="pred src"><small>Allure moyenne</small><b>${fmt(moy)} /km</b><span>${(3600 / moy).toFixed(1).replace(".", ",")} km/h</span></div>` +
+      (strat ? `<div class="pred"><small>1re moitié · 2e moitié</small><b>${fmt(paceAt(0))} · ${fmt(paceAt(dist))}</b><span>/km</span></div>` : `<div class="pred"><small>Objectif</small><b>${chronoTxt(total)}</b><span>${km(dist)} km</span></div>`);
+    $("#pas-table").innerHTML = `<thead><tr><th>Repère</th><th>Passage</th><th>Allure</th></tr></thead><tbody>${reperes.map((r) => `
+      <tr class="${r.fin ? "fin" : r.demi ? "demi" : ""}"><td>${esc(r.nom)}</td><td><b>${chronoTxt(temps(r.x))}</b></td><td>${fmt(paceAt(r.x - 0.001))} /km</td></tr>`).join("")}</tbody>`;
+    $("#pas-note").innerHTML = strat
+      ? "💡 Départ prudent : tu pars 2 % plus lentement et tu accélères en 2e moitié. Souvent le meilleur moyen de finir fort sans exploser."
+      : "💡 Allure régulière : la même allure du début à la fin. Les temps sont des repères, adapte-les au dénivelé et aux sensations du jour.";
+  }
+  $("#pas-dist").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button"); if (!b) return;
+    $("#pas-dist").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+    const nouvelle = Number(b.dataset.d);
+    // L'objectif est converti pour la nouvelle distance (formule de Riegel)
+    const total = (+$("#pas-h").value || 0) * 3600 + (+$("#pas-m").value || 0) * 60 + (+$("#pas-s").value || 0);
+    if (total >= 600 && nouvelle !== dist) {
+      const t = Math.round(total * Math.pow(nouvelle / dist, 1.06));
+      $("#pas-h").value = Math.floor(t / 3600); $("#pas-m").value = Math.floor((t % 3600) / 60); $("#pas-s").value = t % 60;
+    }
+    dist = nouvelle; render();
+  });
+  $("#pas-strat").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button"); if (!b) return;
+    $("#pas-strat").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+    strat = Number(b.dataset.s); render();
+  });
+  ["#pas-h", "#pas-m", "#pas-s"].forEach((id) => $(id).addEventListener("input", render));
+  render();
+})();
 
 /* ---------- Règle des 10 % ---------- */
 (() => {
@@ -674,6 +787,7 @@ document.querySelectorAll("a[href^='http']").forEach((a) => { a.target = "_blank
   const tips = (l) => l.map((t) => `<div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p></div></div>`).join("");
   $("#starter-regles").innerHTML = tips(STARTER_REGLES);
   $("#starter-erreurs").innerHTML = tips(STARTER_ERREURS).replace("la rubrique SOS", `la rubrique <a href="#sos">SOS</a>`);
+  $("#starter-stress").innerHTML = STARTER_STRESS.map((t) => `<div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p>${t.lien ? `<a class="card-link" href="#${t.lien[0]}">${esc(t.lien[1])}</a>` : ""}</div></div>`).join("");
   $("#starter-applis").innerHTML = STARTER_APPLIS.map((a) => `
     <div class="tip"><span class="em">📲</span><div><b>${esc(a.nom)}</b><p>${esc(a.texte)}</p>${link(a.url, "Découvrir")}</div></div>`).join("");
 })();
