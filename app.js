@@ -1,0 +1,815 @@
+// Affiche le contenu de content.js dans la page. Normalement, pas besoin de modifier ce fichier.
+
+const $ = (s) => document.querySelector(s);
+const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const link = (url, label) => url && url !== "#" ? `<a class="card-link" href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : "";
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+/* ---------- Palettes ---------- */
+// La 1re couleur de chaque liste est l'accent (couleur du ".tde" et des boutons)
+const PALETTES = [
+  { id: "lavande", nom: "Lavande ✨", c: ["#6C4DF2", "#C9B8FF", "#D6F5A8", "#FFF0A3"] },
+  { id: "myrtille", nom: "Myrtille ✨", c: ["#3446E8", "#9FD3FF", "#C7B6FF", "#D7F59B"] },
+  { id: "pistache", nom: "Pistache ✨", c: ["#3F8F33", "#C8E89A", "#FFC9A8", "#FBE7A1"] },
+  { id: "abricot", nom: "Abricot ✨", c: ["#E57A1E", "#FFBE8C", "#E4E59A", "#CFE3D7"] },
+  { id: "rose", nom: "Rose praline ✨", c: ["#C93A97", "#FFA8CC", "#D8C2FF", "#ABEBD5"] },
+  { id: "bonbon", nom: "Bonbon (initiale)", c: ["#7B5CFF", "#FF6B5B", "#CFF56A", "#FFD84D"] },
+  { id: "sunset", nom: "Sunset", c: ["#E8771F", "#FFC857", "#FF8F6B", "#F6A6B2"] },
+  { id: "matcha", nom: "Matcha", c: ["#3E7F55", "#B9DC94", "#86C5A4", "#F1D88A"] },
+  { id: "ocean", nom: "Océan", c: ["#1B78C2", "#9EE6D3", "#7CC5F2", "#ABC4F7"] },
+  { id: "pop", nom: "Pop flashy", c: ["#8A3BFF", "#B6FF3B", "#FF5CC8", "#FFE600"] },
+];
+function setPalette(id) {
+  if (id === "bonbon") document.documentElement.removeAttribute("data-palette");
+  else document.documentElement.dataset.palette = id;
+  document.querySelectorAll("#palette-panel button").forEach((b) => b.classList.toggle("on", b.dataset.p === id));
+}
+let paletteChoisie = SITE.palette || "bonbon";
+if (SITE.montrerPalettes) {
+  $("#palette-picker").hidden = false;
+  $("#palette-panel").insertAdjacentHTML("beforeend", PALETTES.map((p) =>
+    `<button data-p="${p.id}"><span class="swatches">${p.c.map((c) => `<i style="background:${c}"></i>`).join("")}</span>${p.nom}</button>`).join(""));
+  $("#palette-toggle").addEventListener("click", () => {
+    const panel = $("#palette-panel");
+    panel.hidden = !panel.hidden;
+    $("#palette-toggle").setAttribute("aria-expanded", String(!panel.hidden));
+  });
+  $("#palette-panel").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    setPalette(b.dataset.p);
+  });
+}
+setPalette(paletteChoisie);
+
+/* ---------- Hero ---------- */
+const instaUrl = `https://www.instagram.com/${SITE.insta}/`;
+$("#insta-top").href = instaUrl;
+$("#insta-bottom").href = instaUrl;
+$("#insta-bottom").textContent = `📸 @${SITE.insta}`;
+$("#hero-name").textContent = SITE.prenom;
+if (SITE.photo) $(".photo-placeholder").innerHTML = `<img src="${esc(SITE.photo)}" alt="${esc(SITE.prenom)}" width="180" height="180">`;
+$("#hero-text").textContent = SITE.accroche;
+$("#hero-chips").innerHTML = SITE.sports.map((s) => `<span class="chip">${esc(s)}</span>`).join("");
+
+/* ---------- Plans gratuits ---------- */
+$("#plans-list").innerHTML = PLANS_GRATUITS.map((p) => `
+  <article class="card">
+    <div class="meta"><span class="t-lime">${esc(p.type)}</span><span>${esc(p.sport)}</span><span class="t-yellow">Gratuit</span></div>
+    <h3>${esc(p.nom)}</h3>
+    <p>${esc(p.desc)}</p>
+    ${p.auteur ? `<p class="author">👤 Plans conçus par <b>${esc(p.auteur)}</b>${p.auteurBio ? ` : ${esc(p.auteurBio)}` : ""}</p>` : ""}
+    ${p.avis ? `<p class="quote">${esc(p.avis)}</p>` : ""}
+    ${link(p.lien, "Voir le site")}
+  </article>`).join("");
+
+/* ---------- Codes promo ---------- */
+$("#codes-list").hidden = CODES_PROMO.length === 0;
+$("#codes-list").innerHTML = CODES_PROMO.map((c, i) => `
+  <button class="code" data-i="${i}" aria-label="Copier le code ${esc(c.code)}">
+    <span class="reduc">${esc(c.reduc)}</span>
+    <span class="info">
+      <b>${esc(c.marque)}</b>
+      <small>${esc(c.desc)}</small><br>
+      <span class="the-code">${esc(c.code)}</span>
+    </span>
+    <span aria-hidden="true">📋</span>
+  </button>`).join("");
+
+$("#codes-list").addEventListener("click", async (e) => {
+  const btn = e.target.closest(".code");
+  if (!btn) return;
+  const c = CODES_PROMO[btn.dataset.i];
+  try { await navigator.clipboard.writeText(c.code); toast(`Code ${c.code} copié ! 🐭`); }
+  catch { toast(`Ton code : ${c.code}`); }
+  if (c.lien && c.lien !== "#") setTimeout(() => window.open(c.lien, "_blank", "noopener"), 600);
+});
+
+$("#tips-list").innerHTML = ASTUCES_REDUC.map((t) => `
+  <div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p></div></div>`).join("");
+
+/* ---------- Cours ---------- */
+const stars = (n) => [1, 2, 3, 4, 5].map((i) => `<span class="${i <= n ? "" : "off"}">⭐</span>`).join("");
+function renderCours(filtre) {
+  const liste = filtre === "Tout" ? COURS_PARIS : COURS_PARIS.filter((c) => c.type === filtre);
+  $("#cours-list").innerHTML = liste.map((c) => `
+    <article class="card">
+      <div class="meta"><span class="t-lilac">${esc(c.type)}</span>${c.quartier ? `<span>📍 ${esc(c.quartier)}</span>` : ""}</div>
+      <h3>${esc(c.salle)}</h3>
+      ${c.note ? `<div class="stars" aria-label="Note : ${c.note} sur 5">${stars(c.note)}</div>` : ""}
+      ${c.prix ? `<p class="price">💶 ${esc(c.prix)}</p>` : ""}
+      ${c.cours && c.cours.length ? `<ul class="class-list">${c.cours.map((k) => `<li><span>${esc(k.nom)}</span><span class="stars" aria-label="${k.note} sur 5">${stars(k.note)}</span>${k.avis ? `<small>${esc(k.avis)}</small>` : ""}</li>`).join("")}</ul>` : ""}
+      ${c.coachs.length ? `<div class="coachs">Mes coachs préférés : ${c.coachs.map((n) => `<span>${esc(n)}</span>`).join("")}</div>` : ""}
+      ${c.monAvis ? `<p class="quote">${esc(c.monAvis)}</p>` : ""}
+      ${link(c.lien, "Réserver")}
+    </article>`).join("");
+}
+const types = ["Tout", ...new Set(COURS_PARIS.map((c) => c.type))];
+$("#cours-filters").innerHTML = types.map((t, i) => `<button class="${i ? "" : "on"}">${esc(t)}</button>`).join("");
+$("#cours-filters").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  $("#cours-filters").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+  renderCours(b.textContent);
+});
+$("#cours-filters").hidden = COURS_PARIS.length < 4;
+renderCours("Tout");
+
+/* ---------- Plannings ---------- */
+const JOURS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+// Jours d'entraînement selon le nombre de séances (0 = lundi, 6 = dimanche)
+const JOURS_ACTIFS = { 2: [2, 6], 3: [1, 3, 6], 4: [1, 2, 4, 6], 5: [1, 2, 3, 5, 6], 6: [0, 1, 2, 3, 5, 6] };
+const state = { spe: "course", niveau: "debutant", nb: 3 };
+
+$("#ctrl-spe").innerHTML = Object.entries(PLANNINGS)
+  .map(([k, p]) => `<button data-v="${k}" class="${k === state.spe ? "on" : ""}">${p.emoji} ${esc(p.label)}</button>`).join("");
+$("#ctrl-nb").innerHTML = [2, 3, 4, 5, 6]
+  .map((n) => `<button data-v="${n}" class="${n === state.nb ? "on" : ""}">${n}</button>`).join("");
+
+function bindSeg(sel, key, cast = (v) => v) {
+  $(sel).addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    $(sel).querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+    state[key] = cast(b.dataset.v);
+    renderWeek();
+  });
+}
+bindSeg("#ctrl-spe", "spe");
+bindSeg("#ctrl-niveau", "niveau");
+bindSeg("#ctrl-nb", "nb", Number);
+
+function renderWeek() {
+  $("#nb-label").textContent = state.nb;
+  const seances = PLANNINGS[state.spe][state.niveau].slice(0, state.nb).sort((a, b) => a.ordre - b.ordre);
+  const actifs = JOURS_ACTIFS[state.nb];
+  $("#week").innerHTML = JOURS.map((j, i) => {
+    const idx = actifs.indexOf(i);
+    const s = idx >= 0 ? seances[idx] : null;
+    const delay = `style="animation-delay:${i * 40}ms"`;
+    if (!s) return `<li class="day rest" ${delay}><span class="dname">${j}</span><div class="session"><b>Repos 😴</b><p>Ou marche, étirements, vélo balade...</p></div></li>`;
+    return `<li class="day" ${delay}><span class="dname">${j}</span><div class="session g-${s.genre}"><b>${esc(s.titre)}</b><p>${esc(s.detail)}</p></div></li>`;
+  }).join("");
+}
+renderWeek();
+
+/* ---------- Matos ---------- */
+const matosEmoji = (cat) => (cat.toLowerCase().includes("short") ? "🩳" : "👟");
+$("#matos-list").innerHTML = MATOS.map((m) => {
+  const fav = m.cat.toLowerCase().includes("short");
+  return `
+  <article class="card ${fav ? "fav" : ""}">
+    <div class="matos-photo">${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.nom)}" loading="lazy">` : matosEmoji(m.cat)}</div>
+    <div class="meta"><span class="${fav ? "t-pink" : "t-sky"}">${fav ? "💖 " : ""}${esc(m.cat)}</span></div>
+    <h3>${esc(m.nom)}</h3>
+    ${m.usage ? `<p><b>Pour :</b> ${esc(m.usage)}</p>` : ""}
+    ${m.pourquoi ? `<p class="quote">${esc(m.pourquoi)}</p>` : ""}
+    ${m.prix ? `<p class="price">💶 ${esc(m.prix)}</p>` : ""}
+    ${link(m.lien, "Voir le produit")}
+  </article>`;
+}).join("");
+
+/* ---------- Objectifs : ligne du temps ---------- */
+const jour = (d) => new Date(d + "T00:00:00");
+const joursAvant = (d) => Math.ceil((jour(d) - new Date()) / 86400000);
+const dateFr = (d, mois = "long") => jour(d).toLocaleDateString("fr-FR", { day: "numeric", month: mois, year: mois === "long" ? "numeric" : undefined });
+const dateCourte = (d) => jour(d).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+const tlItem = ({ cls = "", date = "", dot = "", body = "" }) =>
+  `<div class="tl-item ${cls}"><span class="tl-date">${date}</span><span class="tl-dot">${dot}</span>${body}</div>`;
+
+const aVenir = [...OBJECTIFS]
+  .filter((o) => !o.date || joursAvant(o.date) > 0)
+  .sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+const prochain = aVenir.find((o) => o.date);
+const debutPrepa = OBJECTIFS.map((o) => o.debutPrepa).filter(Boolean).sort()[0];
+
+const goalItems = [tlItem({ cls: "now mini", date: "Aujourd'hui", body: `<span class="tl-note">${new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}<small>On est là 📍</small></span>` })];
+if (debutPrepa && joursAvant(debutPrepa) > 0) {
+  goalItems.push(tlItem({ cls: "mini", date: dateCourte(debutPrepa), dot: "🚀", body: `<span class="tl-note">Début de la prépa<small>C'est parti !</small></span>` }));
+}
+aVenir.forEach((o) => {
+  let prepa = "";
+  if (o.date && o.debutPrepa) {
+    const total = jour(o.date) - jour(o.debutPrepa);
+    const p = Math.round(Math.max(0, Math.min(1, (new Date() - jour(o.debutPrepa)) / total)) * 100);
+    prepa = `<div class="bar" aria-label="Prépa à ${p} %"><span style="width:${p}%"></span></div><small>${p > 0 ? `Prépa : ${p} %` : "Prépa pas encore lancée"}</small>`;
+  }
+  goalItems.push(tlItem({
+    cls: `${o === prochain ? "next" : "race"} ${o.date ? "" : "tbd"}`,
+    date: o.date ? dateCourte(o.date) : "Date à venir",
+    dot: o === prochain ? "🎯" : "",
+    body: `<div class="tl-card">
+      ${o.date ? `<span class="countdown">J-${joursAvant(o.date)}</span>` : ""}
+      <b>${esc(o.nom)}</b>
+      ${o.avec ? `<span class="target">🤝 Avec ${esc(o.avec)}</span>` : ""}
+      ${o.objectif ? `<span class="target">🎯 ${esc(o.objectif)}</span>` : ""}
+      ${o.aConfirmer ? `<span class="target">🤞 À confirmer</span>` : ""}
+      ${prepa}
+    </div>`,
+  }));
+});
+$("#goals").innerHTML = `<div class="tl-track">${goalItems.join("")}</div>`;
+
+/* ---------- Chronos ---------- */
+const recItems = RECORDS.map((r) => tlItem({
+  cls: "pr", date: esc([r.mois, r.annee].filter(Boolean).join(" ")), dot: "🏆",
+  body: `<div class="tl-card"><small>Record ${esc(r.dist)}</small><span class="chrono">${esc(r.temps)}</span></div>`,
+}));
+if (prochain) {
+  recItems.push(tlItem({
+    cls: "ghost tbd", date: "Le prochain ?", dot: "✨",
+    body: `<div class="tl-card"><b>${esc(prochain.nom)}</b><small>Rendez-vous le ${dateFr(prochain.date)} 🤞</small></div>`,
+  }));
+}
+$("#records").innerHTML = `<div class="tl-track past">${recItems.join("")}</div>`;
+/* Courbe de progression : allure au km de chaque course à pied, dans le temps */
+const toSec = (c) => { const m = c.match(/(?:(\d+)h)?(\d+)'(\d+)/); return (+(m[1] || 0)) * 3600 + +m[2] * 60 + +m[3]; };
+const runs = COMPETES.filter((c) => c.km).map((c) => ({ ...c, t: jour(c.iso).getTime(), pace: toSec(c.chrono) / c.km })).sort((a, b) => a.t - b.t);
+if (runs.length) {
+  const W = 340, H = 262, L = 40, R = 18, T = 34, B = 62;
+  const t0 = runs[0].t, t1 = runs[runs.length - 1].t || t0 + 1;
+  const pMin = Math.floor(Math.min(...runs.map((r) => r.pace)) / 15) * 15 - 15;
+  const pMax = Math.ceil(Math.max(...runs.map((r) => r.pace)) / 15) * 15 + 15;
+  const x = (t) => { const i = runs.findIndex((r) => r.t === t); return L + 22 + (runs.length < 2 ? 0 : (i / (runs.length - 1)) * (W - L - R - 36)); }; // points espacés régulièrement
+  const y = (p) => T + ((p - pMin) / (pMax - pMin)) * (H - T - B); // plus rapide = plus haut
+  const col = (r) => (r.km > 15 ? "var(--lilac)" : "var(--lime)");
+  const trait = (r) => (r.km > 15 ? "var(--accent)" : "var(--ink)");
+  const lignes = [[...runs.filter((r) => r.km <= 15)], [...runs.filter((r) => r.km > 15)]];
+  const coupe = (nom) => { const l = []; nom.split(" ").forEach((m) => { if (l.length && (l[l.length - 1] + " " + m).length <= 9) l[l.length - 1] += " " + m; else l.push(m); }); return l.slice(0, 3); };
+  const grid = [];
+  for (let p = Math.ceil(pMin / 15) * 15; p <= pMax; p += 15) grid.push(`<line x1="${L}" x2="${W - R}" y1="${y(p)}" y2="${y(p)}" class="g"/><text x="${L - 6}" y="${y(p) + 4}" text-anchor="end">${Math.floor(p / 60)}'${String(p % 60).padStart(2, "0")}</text>`);
+  const mois = (r) => jour(r.iso).toLocaleDateString("fr-FR", { month: "short", year: "2-digit" }).replace(".", "");
+  const line = lignes.filter((g) => g.length > 1).map((g) => `<polyline points="${g.map((r) => `${x(r.t).toFixed(1)},${y(r.pace).toFixed(1)}`).join(" ")}" class="ln" style="stroke:${trait(g[0])}"/>`).join("");
+  const dots = runs.map((r, i) => {
+    const cx = x(r.t), cy = y(r.pace), best = r.souvenir.startsWith("Record");
+    const anchor = "middle";
+    return `<g><circle cx="${cx}" cy="${cy}" r="${best ? 9 : 7}" fill="${col(r)}" class="dot" style="stroke:${trait(r)}"/>
+      ${best ? `<text x="${cx}" y="${cy + 4}" text-anchor="middle" class="em">🏆</text>` : ""}
+      <text x="${cx}" y="${i === 0 && runs[1] && runs[1].pace < r.pace ? cy + 24 : cy - 14}" text-anchor="${anchor}" class="v">${esc(r.chrono)}</text>
+      <text x="${cx}" y="${H - 38}" text-anchor="${anchor}" class="d">${esc(mois(r))}</text>
+      ${coupe(r.nom).map((l, k) => `<text x="${cx}" y="${H - 25 + k * 9}" text-anchor="${anchor}" class="n">${esc(l)}</text>`).join("")}</g>`;
+  }).join("");
+  const resume = runs.map((r) => `${r.nom} ${r.date} : ${r.chrono}`).join(" ; ");
+  const tri = COMPETES.filter((c) => !c.km).map((c) => `<li><span>${c.sport === "Triathlon" ? "🏊‍♀️" : "🏅"} ${esc(c.nom)} · ${esc(c.date)}</span><b>${esc(c.chrono)}</b></li>`).join("");
+  $("#progress").innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Progression de l'allure au km. ${esc(resume)}">
+      <text x="${L}" y="14" class="ax">min/km · plus c'est haut, plus c'est rapide ⚡</text>
+      ${grid.join("")}${line}${dots}
+    </svg>
+    <div class="legend"><span><i style="background:var(--lime);border-color:var(--ink)"></i>10 km</span><span><i style="background:var(--lilac);border-color:var(--accent)"></i>Semi</span></div>
+    ${tri ? `<ul class="other">${tri}</ul>` : ""}`;
+}
+$("#timeline").remove();
+
+/* ---------- Allures VMA ---------- */
+const fmt = (sec) => {
+  const s = Math.round(sec);
+  return `${Math.floor(s / 60)}'${String(s % 60).padStart(2, "0")}`;
+};
+const allure = (vitesse) => fmt(3600 / vitesse); // min/km
+const tempsSur = (m, vitesse) => fmt(m / (vitesse / 3.6));
+let vma = 14;
+function setVma(v) {
+  vma = Math.max(9, Math.min(22, Math.round(v * 10) / 10));
+  $("#vma-value").textContent = String(vma).replace(".", ",");
+  $("#vma-range").value = vma;
+  renderPaces();
+}
+function renderPaces() {
+  $("#paces").innerHTML = ALLURES_VMA.map((a) => {
+    const vLent = (vma * a.min) / 100;
+    const vRapide = (vma * a.max) / 100;
+    const vMoy = (vLent + vRapide) / 2;
+    const pace = a.min === a.max ? allure(vRapide) : `${allure(vLent)} → ${allure(vRapide)}`;
+    const pct = a.min === a.max ? `${a.min} %` : `${a.min}-${a.max} %`;
+    return `
+    <div class="pace t-${a.couleur}">
+      <div class="pace-head"><b>${a.emoji} ${esc(a.nom)}</b><span class="pct">${pct}</span></div>
+      <div class="pace-main">${pace}<small> /km</small></div>
+      <div class="pace-splits">
+        <span>${vMoy.toFixed(1).replace(".", ",")} km/h</span>
+        <span>400 m : ${tempsSur(400, vMoy)}</span>
+        <span>1 km : ${tempsSur(1000, vMoy)}</span>
+      </div>
+      <p>${esc(a.usage)}</p>
+    </div>`;
+  }).join("");
+}
+$("#vma-range").addEventListener("input", (e) => setVma(Number(e.target.value)));
+document.querySelectorAll(".vma-step").forEach((b) => b.addEventListener("click", () => setVma(vma + Number(b.dataset.d))));
+setVma(vma);
+
+let vmaTest = null;
+$("#cooper-dist").addEventListener("input", (e) => {
+  const d = Number(e.target.value);
+  if (d >= 500 && d <= 2500) {
+    vmaTest = d / 100;
+    $("#cooper-result").innerHTML = `Ta VMA est d'environ <b>${String(vmaTest.toFixed(1)).replace(".", ",")} km/h</b> 🎉`;
+    $("#cooper-use").hidden = false;
+  } else {
+    vmaTest = null;
+    $("#cooper-result").textContent = "Entre ta distance pour connaître ta VMA.";
+    $("#cooper-use").hidden = true;
+  }
+});
+$("#cooper-use").addEventListener("click", () => {
+  if (!vmaTest) return;
+  setVma(vmaTest);
+  $("#vma").scrollIntoView({ behavior: "smooth" });
+  toast("Allures mises à jour ⚡");
+});
+
+/* ---------- Prédicteur de chrono (formule de Riegel) ---------- */
+const DISTANCES = [
+  { d: 5, nom: "5 km", pctVma: 93.5 },
+  { d: 10, nom: "10 km", pctVma: 90 },
+  { d: 21.0975, nom: "Semi", pctVma: 82.5 },
+  { d: 42.195, nom: "Marathon", pctVma: 77.5 },
+];
+const chronoTxt = (sec) => {
+  const s = Math.round(sec);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+  return h ? `${h}h${String(m).padStart(2, "0")}'${String(r).padStart(2, "0")}"` : `${m}'${String(r).padStart(2, "0")}"`;
+};
+const parseChrono = (t) => {
+  const m = String(t).match(/(?:(\d+)h)?\s*(\d+)'\s*(\d+)?/);
+  return m ? { h: +(m[1] || 0), m: +m[2], s: +(m[3] || 0) } : null;
+};
+let predDist = 10;
+let vmaEstimee = null;
+function renderPredict() {
+  const total = (+$("#pred-h").value || 0) * 3600 + (+$("#pred-m").value || 0) * 60 + (+$("#pred-s").value || 0);
+  if (total < 600) {
+    $("#pred-results").innerHTML = `<p class="disclaimer">Entre ton chrono pour voir les prédictions.</p>`;
+    $("#pred-vma").innerHTML = "";
+    return;
+  }
+  $("#pred-results").innerHTML = DISTANCES.map((x) => {
+    const t = total * Math.pow(x.d / predDist, 1.06);
+    const src = Math.abs(x.d - predDist) < 0.01;
+    return `<div class="pred ${src ? "src" : ""}"><small>${x.nom}${src ? " · ton chrono" : ""}</small><b>${chronoTxt(t)}</b><span>${fmt(t / x.d)} /km</span></div>`;
+  }).join("");
+  const ref = DISTANCES.find((x) => Math.abs(x.d - predDist) < 0.01);
+  vmaEstimee = Math.round(((predDist / (total / 3600)) / (ref.pctVma / 100)) * 10) / 10;
+  $("#pred-vma").innerHTML = `<span>⚡ Ta VMA estimée : <b>${String(vmaEstimee).replace(".", ",")} km/h</b></span><button class="btn btn-small" id="pred-use">Voir mes allures</button>`;
+}
+$("#pred-dist").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  $("#pred-dist").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+  predDist = Number(b.dataset.d);
+  renderPredict();
+});
+["#pred-h", "#pred-m", "#pred-s"].forEach((id) => $(id).addEventListener("input", renderPredict));
+$("#pred-vma").addEventListener("click", (e) => {
+  if (!e.target.closest("#pred-use") || !vmaEstimee) return;
+  setVma(vmaEstimee);
+  $("#vma").scrollIntoView({ behavior: "smooth" });
+  toast("Allures mises à jour ⚡");
+});
+// Raccourcis : remplir avec mes records
+const recRaccourcis = RECORDS.map((r) => {
+  const dist = DISTANCES.find((x) => x.nom.toLowerCase() === r.dist.toLowerCase());
+  const t = parseChrono(r.temps);
+  return dist && t ? { ...t, d: dist.d, label: `${r.dist} ${r.temps}` } : null;
+}).filter(Boolean);
+if (recRaccourcis.length) {
+  $("#pred-records").innerHTML = `Mes records : ${recRaccourcis.map((r, i) => `<button data-i="${i}">${esc(r.label)}</button>`).join("")}`;
+  $("#pred-records").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const r = recRaccourcis[b.dataset.i];
+    $("#pred-h").value = r.h; $("#pred-m").value = r.m; $("#pred-s").value = r.s;
+    predDist = r.d;
+    $("#pred-dist").querySelectorAll("button").forEach((x) => x.classList.toggle("on", Number(x.dataset.d) === r.d));
+    renderPredict();
+  });
+}
+renderPredict();
+
+/* ---------- Suis ma prépa marathon ---------- */
+(() => {
+  const P = PREPA_MARATHON;
+  const SEMAINE = 7 * 86400000;
+  const nbSemaines = Math.ceil((jour(P.date) - jour(P.debut)) / SEMAINE);
+  const idxNow = Math.floor((new Date() - jour(P.debut)) / SEMAINE);
+  const faites = P.semaines.filter((s) => s && s.km);
+  const maxKm = Math.max(60, ...faites.map((s) => s.km));
+  const totalKm = faites.reduce((t, s) => t + s.km, 0);
+  const plusLongue = Math.max(0, ...faites.map((s) => s.sortieLongue || 0));
+
+  $("#prepa-intro").textContent = `Objectif : ${P.course} le ${dateFr(P.date)}. Je mets à jour mes kilomètres chaque semaine, reviens voir où j'en suis 👀`;
+  const avantDebut = idxNow < 0;
+  $("#prepa-stats").innerHTML = [
+    avantDebut ? ["Début de la prépa", `J-${joursAvant(P.debut)}`] : ["Semaine", `${Math.min(idxNow + 1, nbSemaines)}/${nbSemaines}`],
+    ["Km au total", `${Math.round(totalKm)} km`],
+    ["Plus longue sortie", plusLongue ? `${plusLongue} km` : "–"],
+    ["Avant le jour J", `J-${Math.max(0, joursAvant(P.date))}`],
+  ].map(([l, v]) => `<div class="pstat"><small>${l}</small><b>${v}</b></div>`).join("");
+
+  const cols = [];
+  for (let i = 0; i < nbSemaines; i++) {
+    const debutS = new Date(jour(P.debut).getTime() + i * SEMAINE);
+    const finS = new Date(debutS.getTime() + SEMAINE);
+    const course = OBJECTIFS.some((o) => o.date && jour(o.date) >= debutS && jour(o.date) < finS);
+    const s = P.semaines[i];
+    const km = s && s.km ? s.km : 0;
+    const cls = [km ? "done" : "todo", i === idxNow ? "now" : ""].join(" ");
+    const h = km ? Math.max(8, Math.round((km / maxKm) * 120)) : 14;
+    const titre = `Semaine ${i + 1} (${debutS.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })})${km ? ` : ${km} km` : ""}${course ? " · course" : ""}`;
+    cols.push(`<div class="pw ${cls}" title="${titre}"><span class="flag">${course ? "🏁" : ""}</span><span class="km">${km || ""}</span><span class="bar" style="height:${h}px"></span><span class="lbl">${i + 1}</span></div>`);
+  }
+  $("#prepa-chart").innerHTML = cols.join("");
+  $("#prepa-chart").classList.toggle("empty", !faites.length);
+  $("#prepa-chart").setAttribute("aria-label", `Kilomètres par semaine sur ${nbSemaines} semaines de prépa. ${Math.round(totalKm)} km au total pour l'instant.`);
+
+  const notes = P.semaines.map((s, i) => ({ ...s, i })).filter((s) => s.note).slice(-3).reverse();
+  $("#prepa-notes").innerHTML = notes.length
+    ? notes.map((s) => `<p class="pnote"><b>Semaine ${s.i + 1}${s.km ? ` · ${s.km} km` : ""}</b> : ${esc(s.note)}</p>`).join("")
+    : `<p class="pnote">${avantDebut ? `🚀 La prépa commence le ${dateFr(P.debut)} : premières barres très bientôt !` : "📝 Les notes de la semaine arrivent bientôt."}</p>`;
+})();
+
+/* ---------- Jour J : nutrition ---------- */
+$("#nutri-regles").innerHTML = NUTRITION_REGLES.map((t) => `
+  <div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p></div></div>`).join("");
+$("#nutri-dist").innerHTML = NUTRITION_DISTANCES.map((d) => `<div class="dist-tab"><b>${esc(d.dist)}</b><p>${esc(d.texte)}</p></div>`).join("");
+$("#nutri-ratz").innerHTML = NUTRITION_RATZ.map((f) => `
+  <div class="food"><span class="em">${f.emoji}</span><div><b>${esc(f.nom)}</b><span class="carb">${esc(f.glucides)}</span><p>${esc(f.astuce)}</p></div></div>`).join("");
+
+/* ---------- Jour J : sac (les cases cochées restent en mémoire dans le navigateur) ---------- */
+(() => {
+  let coches = {};
+  try { coches = JSON.parse(localStorage.getItem("sac-course") || "{}"); } catch {}
+  const total = SAC_COURSE.reduce((t, g) => t + g.items.length, 0);
+  $("#bag-list").innerHTML = SAC_COURSE.map((g, gi) => `
+    <div class="bag-group"><h4>${esc(g.groupe)}</h4>
+      ${g.items.map((it, ii) => `<label><input type="checkbox" data-k="${gi}-${ii}" ${coches[`${gi}-${ii}`] ? "checked" : ""}><span>${esc(it)}</span></label>`).join("")}
+    </div>`).join("") + `<p class="bag-done" id="bag-done" hidden>🎉 Sac prêt, plus qu'à dormir !</p>`;
+  const maj = () => {
+    const n = Object.values(coches).filter(Boolean).length;
+    $("#bag-bar").style.width = `${(n / total) * 100}%`;
+    $("#bag-count").textContent = `${n}/${total}`;
+    $("#bag-done").hidden = n < total;
+    try { localStorage.setItem("sac-course", JSON.stringify(coches)); } catch {}
+  };
+  $("#bag-list").addEventListener("change", (e) => {
+    if (!e.target.dataset.k) return;
+    coches[e.target.dataset.k] = e.target.checked;
+    maj();
+  });
+  $("#bag-reset").addEventListener("click", () => {
+    coches = {};
+    $("#bag-list").querySelectorAll("input").forEach((i) => (i.checked = false));
+    maj();
+  });
+  maj();
+})();
+
+/* ---------- Comparateur gels & électrolytes ---------- */
+const GELS_AFFICHES = GELS.filter((g) => !g.cache);
+// Note « intérêt nutritionnel » sur 5. Les critères sont expliqués sous le comparateur.
+function noteNutri(g) {
+  const raisons = [];
+  let n = 0;
+  if (g.type === "electrolyte") {
+    const na = g.sodium ?? 0, k = g.potassium ?? 0, mg = g.magnesium ?? 0;
+    const pNa = na >= 500 ? 3 : na >= 350 ? 2.5 : na >= 250 ? 2 : na >= 150 ? 1 : 0;
+    const pK = k >= 150 ? 1.5 : k >= 75 ? 1 : k > 0 ? 0.5 : 0;
+    const pMg = mg >= 25 ? 0.5 : mg > 0 ? 0.25 : 0;
+    n = pNa + pK + pMg;
+    raisons.push([`${na} mg de sodium`, pNa >= 2.5]);
+    if (k) raisons.push([`Potassium ${k} mg`, pK >= 1]);
+    if (mg) raisons.push([`Magnésium ${mg} mg`, pMg >= 0.5]);
+  } else {
+    let pMix = 0.5, mix = "Une seule sorte de sucre";
+    if (g.ratioGF) {
+      const [x, y] = g.ratioGF.split(":").map(Number);
+      const f = y / x;
+      pMix = f >= 0.5 && f <= 1 ? 2 : 1.5;
+      mix = `Glucose + fructose ${g.ratioGF}`;
+    } else if (g.melange) { pMix = 1.5; mix = "Glucose + fructose"; }
+    const c = g.glucides ?? 0;
+    const pC = c >= 25 ? 2 : c >= 20 ? 1.5 : c >= 15 ? 1 : 0;
+    const na = g.sodium ?? 0;
+    const pNa = na >= 100 ? 1 : na >= 50 ? 0.5 : 0;
+    n = pMix + pC + pNa;
+    raisons.push([mix, pMix >= 1.5], [`${c} g par prise`, pC >= 1.5]);
+    if (na) raisons.push([`${na} mg de sodium`, pNa >= 0.5]);
+  }
+  return { note: Math.round(n * 2) / 2, raisons };
+}
+(() => {
+  const GROUPES = { gels: GELS_AFFICHES.some((g) => g.type === "alternative") ? "Gels & alternatives" : "Gels", electrolytes: "Électrolytes" };
+  const groupe = (g) => (g.type === "electrolyte" ? "electrolytes" : "gels");
+  const ratio = (g) => {
+    if (!g.prix) return null;
+    if (g.type === "electrolyte") return g.sodium ? (g.prix / g.sodium) * 500 : null;
+    return g.glucides ? (g.prix / g.glucides) * 10 : null;
+  };
+  const euro = (n) => `${n.toFixed(2).replace(".", ",")} €`;
+  const fmt = (n) => String(n).replace(".", ",");
+  let filtre = "gels", tri = "nutri";
+
+  const render = () => {
+    const liste = GELS_AFFICHES.filter((g) => groupe(g) === filtre);
+    const notes = new Map(liste.map((g) => [g, noteNutri(g)]));
+    const parPrix = (a, b) => (ratio(a) ?? Infinity) - (ratio(b) ?? Infinity);
+    liste.sort(tri === "nutri" ? (a, b) => notes.get(b).note - notes.get(a).note || parPrix(a, b) : parPrix);
+    const topNutri = Math.max(...liste.map((g) => notes.get(g).note));
+    const topPrix = [...liste].sort(parPrix)[0];
+    $("#gel-unite").textContent = filtre === "gels" ? "Prix pour 10 g de glucides" : "Prix pour 500 mg de sodium";
+
+    $("#gel-list").innerHTML = liste.map((g, i) => {
+      const r = ratio(g), { note, raisons } = notes.get(g);
+      const stat = (l, v, u) => `<div><small>${l}</small><b>${v != null ? `${fmt(v)}${u}` : "–"}</b></div>`;
+      const badges = [note === topNutri ? `<span class="best b-nutri">💪 Top nutrition</span>` : "", g === topPrix ? `<span class="best">🐭 Meilleur prix</span>` : ""].join("");
+      const stats = g.type === "electrolyte"
+        ? stat("Prix", g.prix != null ? euro(g.prix) : null, "") + stat("Sodium", g.sodium, " mg") + stat("Potassium", g.potassium, " mg") + stat("Magnésium", g.magnesium, " mg")
+        : stat("Prix", g.prix != null ? euro(g.prix) : null, "") + stat("Glucides", g.glucides, " g") + stat("Sodium", g.sodium, " mg") + stat("Kcal", g.kcal, "");
+      return `
+      <article class="card gel">
+        <div class="gel-badges"><span class="rang">${i + 1}</span>${badges}</div>
+        <span class="brand">${g.pays ? `<span class="flag" title="Marque : ${esc(g.paysNom || "")}">${g.pays}</span> ` : ""}${esc(g.marque)}${g.type === "alternative" ? " · Alternative" : ""}</span>
+        <h3>${esc(g.nom)}</h3>
+        <div class="meta">${g.format ? `<span>${esc(g.format)}</span>` : ""}${g.cafeine ? `<span class="t-orange">☕ ${g.cafeine} mg caféine</span>` : ""}</div>
+        <div class="gel-stats">${stats}</div>
+        <div class="gel-scores">
+          <div class="gel-ratio nutri"><span>Intérêt nutritionnel</span><b>${fmt(note)}/5</b></div>
+          ${r != null ? `<div class="gel-ratio"><span>${filtre === "gels" ? "Pour 10 g de glucides" : "Pour 500 mg de sodium"}</span><b>${euro(r)}</b></div>` : ""}
+        </div>
+        ${g.type === "electrolyte" && g.sucres > 0 ? `<p class="gel-sugar">⚠️ <b>Attention : contient du sucre</b> (${fmt(g.sucres)} g par dose)</p>` : ""}
+        ${g.type === "electrolyte" && g.sucres === 0 ? `<p class="gel-nosugar">✓ Sans sucre</p>` : ""}
+        <div class="gel-why">${raisons.map(([t, ok]) => `<span class="${ok ? "ok" : ""}">${ok ? "✓" : "·"} ${esc(t)}</span>`).join("")}</div>
+        ${g.sources ? `<p class="gel-src"><b>Sucres :</b> ${esc(g.sources)}</p>` : ""}
+        ${g.note ? `<p class="quote">${esc(g.note)}</p>` : ""}
+        ${g.prixNote ? `<p class="prix-note">💶 ${esc(g.prixNote)}</p>` : ""}
+        ${link(g.url, "Voir le produit")}
+      </article>`;
+    }).join("");
+  };
+
+  $("#gel-filters").innerHTML = Object.entries(GROUPES).map(([k, t]) => `<button data-k="${k}" class="${k === filtre ? "on" : ""}">${t}</button>`).join("");
+  $("#gel-filters").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    filtre = b.dataset.k;
+    $("#gel-filters").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+    render();
+  });
+  $("#gel-sort").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    tri = b.dataset.t;
+    $("#gel-sort").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+    render();
+  });
+  render();
+})();
+
+/* ---------- SOS blessure ---------- */
+$("#sos-reflexes").innerHTML = SOS_REFLEXES.map((t) => `
+  <div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p></div></div>`).join("");
+$("#sos-consulter").innerHTML = SOS_CONSULTER.map((s) => `<li>${esc(s)}</li>`).join("");
+const liste = (arr) => `<ul>${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+$("#blessures").innerHTML = BLESSURES.map((b) => `
+  <details class="injury">
+    <summary><span class="em">${b.emoji}</span><span><b>${esc(b.nom)}</b><small>${esc(b.aka)}</small></span></summary>
+    <div class="injury-body">
+      <div><h4>🔎 Ça ressemble à quoi ?</h4><p>${esc(b.symptomes)}</p></div>
+      <div><h4>🛟 Ce que je fais</h4>${liste(b.quoiFaire)}</div>
+      <div><h4>💪 Le renfo du kiné</h4>${liste(b.renfo)}</div>
+      ${b.attention ? `<p class="alert">⚠️ ${esc(b.attention)}</p>` : ""}
+      ${b.video && b.video !== "#"
+        ? `<a class="btn" href="${esc(b.video)}" target="_blank" rel="noopener">▶️ Voir la vidéo renfo</a>`
+        : `<p class="novideo">▶️ Vidéo renfo bientôt disponible</p>`}
+    </div>
+  </details>`).join("");
+$("#mon-kine").innerHTML = `
+  <span class="em">🩺</span>
+  <div><b>${esc(MON_KINE.nom)}</b><p>${esc(MON_KINE.texte)}</p>${link(MON_KINE.lien, "Prendre rendez-vous")}</div>`;
+
+/* ---------- La science ---------- */
+const VERDICTS = { oui: "✅ Ça marche", bof: "🤷 Ça dépend", non: "❌ Inutile" };
+const pubmed = (titre) => `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(titre)}`;
+function renderScience(filtre) {
+  const items = filtre === "Tout" ? SCIENCE : SCIENCE.filter((s) => s.categorie === filtre);
+  $("#science-list").innerHTML = items.map((s) => `
+    <article class="card sci">
+      <span class="verdict v-${s.verdict}">${VERDICTS[s.verdict]}</span>
+      <h3><span>${s.emoji}</span>${esc(s.nom)}</h3>
+      <p>${esc(s.resume)}</p>
+      <p class="advice">${esc(s.conseil)}</p>
+      <div class="studies">📚 ${s.etudes.map((e) => `<a href="${pubmed(e.titre)}" target="_blank" rel="noopener">${esc(e.ref)}</a>`).join(" · ")}</div>
+    </article>`).join("");
+}
+$("#science-list").classList.add("sci-list");
+const cats = ["Tout", ...new Set(SCIENCE.map((s) => s.categorie))];
+$("#science-filters").innerHTML = cats.map((c, i) => `<button class="${i ? "" : "on"}">${esc(c)}</button>`).join("");
+$("#science-filters").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  $("#science-filters").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+  renderScience(b.textContent);
+});
+renderScience("Tout");
+
+/* ---------- À propos ---------- */
+$("#about-text").innerHTML = A_PROPOS.map((p) => `<p>${esc(p)}</p>`).join("");
+
+/* ---------- Tous les liens vers d'autres sites s'ouvrent dans un nouvel onglet ---------- */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[href]");
+  if (!a || a.target === "_blank") return;
+  const url = new URL(a.href, location.href);
+  if (url.origin !== location.origin) {
+    e.preventDefault();
+    window.open(url.href, "_blank", "noopener");
+  }
+});
+document.querySelectorAll("a[href^='http']").forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
+
+/* ---------- Starter pack coureur débutant ---------- */
+(() => {
+  const euros = (a, b) => (b === 0 ? "gratuit" : a === b ? `${a} €` : `${a} à ${b} €`);
+  $("#starter-kit").innerHTML = STARTER_KIT.map((k) => `
+    <div class="food${k.indispensable ? "" : " bonus"}"><span class="em">${k.emoji}</span><div>
+      <b>${esc(k.nom)}</b><span class="carb">${euros(k.prixMin, k.prixMax)}</span>${k.indispensable ? "" : `<span class="carb bonus-tag">bonus</span>`}
+      <p>${esc(k.astuce)}</p></div></div>`).join("");
+  const ess = STARTER_KIT.filter((k) => k.indispensable);
+  const min = ess.reduce((t, k) => t + k.prixMin, 0), max = ess.reduce((t, k) => t + k.prixMax, 0);
+  $("#starter-budget").innerHTML = `<span>🐭 Budget pour démarrer</span><b>${min} à ${max} €</b><small>(seulement l'indispensable)</small>`;
+  $("#starter-prog").innerHTML = STARTER_PROGRAMME.map((s) => `<div class="dist-tab"><b>Sem. ${s.semaine}</b><p>${esc(s.seance)}</p></div>`).join("");
+  const tips = (l) => l.map((t) => `<div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p></div></div>`).join("");
+  $("#starter-regles").innerHTML = tips(STARTER_REGLES);
+  $("#starter-erreurs").innerHTML = tips(STARTER_ERREURS).replace("la rubrique SOS", `la rubrique <a href="#sos">SOS</a>`);
+  $("#starter-applis").innerHTML = STARTER_APPLIS.map((a) => `
+    <div class="tip"><span class="em">📲</span><div><b>${esc(a.nom)}</b><p>${esc(a.texte)}</p>${link(a.url, "Découvrir")}</div></div>`).join("");
+})();
+
+/* ---------- Courir dans Paris ---------- */
+$("#starter-paris").innerHTML = PARIS_PRATIQUE.map((p) => `
+  <div class="tip"><span class="em">${p.emoji}</span><div><b>${esc(p.nom)}</b><p>${esc(p.texte)}</p>${link(p.url, "Ouvrir la carte")}</div></div>`).join("");
+
+/* ---------- Calculateur de glucides ---------- */
+(() => {
+  let entraine = false, parGel = 25;
+  const compote = GELS.find((g) => g.type === "alternative");
+  const hm = (min) => (min < 60 ? `${min} min` : `${Math.floor(min / 60)}h${String(min % 60).padStart(2, "0")}`);
+  const euro = (n) => n.toFixed(2).replace(".", ",") + " €";
+
+  function calc() {
+    const duree = (Number($("#carb-h").value) || 0) * 60 + (Number($("#carb-m").value) || 0);
+    let parHeure;
+    if (duree < 60) parHeure = 0;
+    else if (duree < 90) parHeure = 30;
+    else if (duree < 150) parHeure = entraine ? 60 : 45;
+    else parHeure = entraine ? 80 : 60;
+
+    if (!parHeure) {
+      $("#carb-result").innerHTML = `<div class="carb-zero">💧 <b>Pas besoin de manger pendant la course !</b> Sous 1 h, les réserves suffisent. Un bon repas la veille, un petit-déjeuner 2 à 3 h avant et de l'eau si besoin.</div>`;
+      return;
+    }
+    // Une prise = un gel, la 1re vers 30 min, puis à intervalle régulier
+    const ecart = Math.max(15, Math.round((parGel / parHeure) * 60 / 5) * 5);
+    const prises = [];
+    for (let t = 30; t <= duree - 10; t += ecart) prises.push(t);
+    const total = prises.length * parGel;
+    const nbGels = prises.length, nbComp = Math.ceil(total / compote.glucides);
+
+    $("#carb-result").innerHTML = `
+      <div class="pred-results">
+        <div class="pred src"><small>Par heure</small><b>${parHeure} g</b><span>de glucides</span></div>
+        <div class="pred"><small>Au total</small><b>${total} g</b><span>en ${prises.length} prise${prises.length > 1 ? "s" : ""} de ${parGel} g</span></div>
+      </div>
+      <div class="carb-plan"><b>⏱️ Quand manger ?</b><div>${prises.map((t) => `<span>${hm(t)}</span>`).join("")}</div></div>
+      <div class="carb-eq">
+        <div><b>${nbGels} gel${nbGels > 1 ? "s" : ""}</b> de ${parGel} g de glucides<span>à emporter</span></div>
+        <div><b>ou ${nbComp} compote${nbComp > 1 ? "s" : ""}</b> à boire<span>≈ ${euro(nbComp * compote.prix)} 🐭</span></div>
+      </div>`;
+  }
+
+  $("#carb-preset").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    $("#carb-preset").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+    $("#carb-h").value = Math.floor(b.dataset.t / 60); $("#carb-m").value = b.dataset.t % 60; calc();
+  });
+  $("#carb-gut").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    entraine = b.dataset.g === "1";
+    $("#carb-gut").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); calc();
+  });
+  $("#carb-gel").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    parGel = Number(b.dataset.q);
+    $("#carb-gel").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); calc();
+  });
+  ["#carb-h", "#carb-m"].forEach((s) => $(s).addEventListener("input", () => {
+    $("#carb-preset").querySelectorAll("button").forEach((x) => x.classList.remove("on")); calc();
+  }));
+  calc();
+})();
+
+/* ---------- Univers : accueil + une page par univers (navigation par #ancre) ---------- */
+(() => {
+  const main = $("main");
+  const hub = $("#univers");
+  const titreBase = document.title;
+
+  // Tuiles de l'accueil
+  hub.innerHTML = UNIVERS.map((u, i) => `
+    <a href="#${u.id}" class="tile ${u.couleur}${i === 0 ? " t-wide" : ""}">
+      <b>${u.emoji}</b><span>${esc(u.nom)}<small>${esc(u.texte)}</small></span></a>`).join("");
+
+  // Une page par univers : on y déplace ses rubriques, dans l'ordre
+  const pages = {}, ouVa = {}; // ouVa : id d'ancre -> id d'univers
+  UNIVERS.forEach((u) => {
+    const page = document.createElement("div");
+    page.className = "univers"; page.id = `u-${u.id}`;
+    const autres = UNIVERS.filter((x) => x !== u);
+    page.innerHTML = `
+      <div class="u-head">
+        <a href="#univers" class="u-back">← Accueil</a>
+        <h1 class="u-title"><span class="u-emoji ${u.couleur}">${u.emoji}</span>${esc(u.nom)}</h1>
+        <p class="u-text">${esc(u.texte)}</p>
+      </div>
+      <nav class="u-tabs" aria-label="Rubriques de ${esc(u.nom)}">
+        ${u.rubriques.map(([id, nom]) => `<a href="#${id}" data-id="${id}">${esc(nom)}</a>`).join("")}
+      </nav>
+      <div class="u-body"></div>
+      <div class="u-foot">
+        <h3 class="sub">Les autres univers</h3>
+        <div class="tiles u-more">${autres.map((x) => `<a href="#${x.id}" class="tile ${x.couleur}"><b>${x.emoji}</b><span>${esc(x.nom)}</span></a>`).join("")}</div>
+      </div>`;
+    const body = page.querySelector(".u-body");
+    u.rubriques.forEach(([id]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const section = el.closest("section.section") || el;
+      if (section.parentElement !== body) body.appendChild(section);
+      ouVa[id] = u.id; ouVa[section.id] = u.id;
+    });
+    ouVa[u.id] = u.id;
+    pages[u.id] = page;
+  });
+  // Les pages se suivent juste après les tuiles
+  let apres = hub;
+  UNIVERS.forEach((u) => { apres.after(pages[u.id]); apres = pages[u.id]; });
+  // Tout élément dans une page (ex. #cooper) trouve aussi son univers
+  Object.values(pages).forEach((p) => p.querySelectorAll(".u-body [id]").forEach((el) => { ouVa[el.id] ??= p.id.slice(2); }));
+
+  let actuel = null;
+  function afficher() {
+    const cible = decodeURIComponent(location.hash.slice(1));
+    const u = ouVa[cible] || null;
+    const changement = u !== actuel;
+    actuel = u;
+    document.body.classList.toggle("in-u", !!u);
+    Object.entries(pages).forEach(([id, p]) => p.classList.toggle("on", id === u));
+    document.title = u ? `${UNIVERS.find((x) => x.id === u).nom} · ${titreBase}` : titreBase;
+
+    requestAnimationFrame(() => {
+      const el = cible && document.getElementById(cible);
+      if (u && cible === u) window.scrollTo({ top: 0, behavior: "instant" });
+      else if (el && el.offsetParent !== null) el.scrollIntoView({ behavior: changement ? "instant" : "smooth", block: "start" });
+      else if (!u && changement) window.scrollTo({ top: 0, behavior: "instant" });
+      majOnglet();
+    });
+  }
+
+  // Onglet actif selon le défilement
+  function majOnglet() {
+    if (!actuel) return;
+    const tabs = [...pages[actuel].querySelectorAll(".u-tabs a")];
+    let actif = tabs[0];
+    tabs.forEach((t) => { const el = document.getElementById(t.dataset.id); if (el && el.getBoundingClientRect().top < 160) actif = t; });
+    tabs.forEach((t) => t.classList.toggle("on", t === actif));
+    if (actif && actif.dataset.vu !== "1") {
+      tabs.forEach((t) => (t.dataset.vu = ""));
+      actif.dataset.vu = "1";
+      actif.parentElement.scrollTo({ left: actif.offsetLeft - 16, behavior: "smooth" });
+    }
+  }
+  let tic;
+  window.addEventListener("scroll", () => { cancelAnimationFrame(tic); tic = requestAnimationFrame(majOnglet); }, { passive: true });
+  window.addEventListener("hashchange", afficher);
+  afficher();
+})();
+
+/* ---------- Playlists Spotify ---------- */
+(() => {
+  const idSpotify = (url) => (url || "").match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album)\/([A-Za-z0-9]+)/);
+  $("#playlists-list").innerHTML = PLAYLISTS.map((p) => {
+    const m = idSpotify(p.lien);
+    return `
+    <article class="playlist${m ? "" : " soon"}">
+      <div class="pl-head"><span class="em">${p.emoji}</span><div><b>${esc(p.nom)}</b><p>${esc(p.pour)}</p></div>${m ? "" : `<span class="pl-soon">Bientôt</span>`}</div>
+      ${m ? `<iframe class="pl-embed" title="Playlist ${esc(p.nom)}" src="https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      ${link(p.lien, "Ouvrir dans Spotify")}` : ""}
+    </article>`;
+  }).join("");
+})();

@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blanche · Master Ratz</title>
+  <meta name="description" content="Bons plans running, Hyrox et cycling à Paris : plans gratuits, réductions, cours préférés, plannings et matos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=36">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#accueil" class="logo">blanche<span>.tde</span></a>
+  <a class="btn btn-small" id="insta-top" target="_blank" rel="noopener">📸 Insta</a>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-photo">
+      <div class="photo-placeholder" aria-label="Photo de Blanche">📷<small>ta photo ici</small></div>
+      <div class="sticker sticker-spin" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
+          <text><textPath href="#circ" textLength="230" lengthAdjust="spacingAndGlyphs">MASTER RATZ · APPROVED · MASTER RATZ · APPROVED ·</textPath></text></svg>
+        <span>🐭</span>
+      </div>
+    </div>
+    <p class="eyebrow">Salut, moi c'est</p>
+    <h1 id="hero-name">Blanche</h1>
+    <p class="hero-text" id="hero-text"></p>
+    <div class="chips" id="hero-chips"></div>
+  </section>
+
+  <!-- PROCHAINS OBJECTIFS -->
+  <section id="objectifs" class="goals-top" aria-label="Mes prochains objectifs">
+    <div class="tl-head"><h2 class="goals-title">🎯 Mes prochains objectifs</h2><span class="tl-hint">glisse 👉</span></div>
+    <div class="tl" id="goals"></div>
+  </section>
+
+  <!-- LES UNIVERS (générés depuis UNIVERS dans content.js) -->
+  <nav class="tiles hub" id="univers" aria-label="Univers"></nav>
+
+  <!-- STARTER PACK -->
+  <section id="starter" class="section">
+    <div class="section-head">
+      <span class="tag t-yellow">🌱 Starter pack</span>
+      <h2>Tu veux te mettre à courir ?</h2>
+      <p>Tout ce qu'il te faut pour débuter sans te ruiner : le kit, un programme de 8 semaines et les erreurs que j'aurais aimé éviter.</p>
+    </div>
+    <h3 class="sub">🛍️ Le kit Master Ratz</h3>
+    <div class="ratz-food" id="starter-kit"></div>
+    <div class="starter-budget" id="starter-budget"></div>
+
+    <h3 class="sub">🗓️ De 0 à 30 minutes en 8 semaines</h3>
+    <p class="starter-intro">3 séances par semaine, avec 5 min de marche avant et après. Une semaine trop dure ? Refais-la, ce n'est pas une course 😉</p>
+    <div class="dist-tabs" id="starter-prog"></div>
+
+    <h3 class="sub">✨ Les règles d'or</h3>
+    <div class="tips" id="starter-regles"></div>
+
+    <h3 class="sub">🙈 Les erreurs de débutant</h3>
+    <div class="tips" id="starter-erreurs"></div>
+
+    <h3 class="sub">🚰 Courir dans Paris : eau et toilettes</h3>
+    <div class="tips" id="starter-paris"></div>
+
+    <h3 class="sub">📱 Les applis gratuites</h3>
+    <div class="tips" id="starter-applis"></div>
+    <p class="disclaimer">💡 Une fois les 30 minutes atteintes, pioche un plan gratuit dans les <a href="#plans">plans gratuits</a> ou dans mes <a href="#plannings">plannings</a>. Les prix du kit sont des ordres de grandeur.</p>
+  </section>
+
+  <!-- PLANS GRATUITS -->
+  <section id="plans" class="section">
+    <div class="section-head">
+      <span class="tag t-lime">🆓 Plans gratuits</span>
+      <h2>Des plans d'entraînement gratuits</h2>
+      <p>Pas besoin de payer un coach pour commencer. Voici les sites et applis que je recommande.</p>
+    </div>
+    <div class="cards" id="plans-list"></div>
+  </section>
+
+  <!-- REDUCS -->
+  <section id="reducs" class="section">
+    <div class="section-head">
+      <span class="tag t-coral">💸 Réductions</span>
+      <h2>Payer moins, courir plus</h2>
+      <p>Mes codes partenaires (clique pour copier) et mes astuces pour ne jamais payer plein pot.</p>
+    </div>
+    <div class="codes" id="codes-list"></div>
+    <h3 class="sub">Mes astuces</h3>
+    <div class="tips" id="tips-list"></div>
+  </section>
+
+  <!-- COURS -->
+  <section id="cours" class="section">
+    <div class="section-head">
+      <span class="tag t-lilac">📍 Paris</span>
+      <h2>Mes cours préférés</h2>
+      <p>Les salles que je teste et que j'adore, avec les prix et mes coachs chouchous.</p>
+    </div>
+    <div class="filters" id="cours-filters"></div>
+    <div class="cards" id="cours-list"></div>
+  </section>
+
+  <!-- PLANNINGS -->
+  <section id="plannings" class="section">
+    <div class="section-head">
+      <span class="tag t-yellow">🗓️ Plannings</span>
+      <h2>Ta semaine type</h2>
+      <p>Choisis ta spé, ton niveau et ton nombre de séances : je te propose une semaine d'exemple.</p>
+    </div>
+    <div class="planner">
+      <div class="ctrl">
+        <span class="ctrl-label">Ta spé</span>
+        <div class="seg seg-spe" id="ctrl-spe"></div>
+      </div>
+      <div class="ctrl">
+        <span class="ctrl-label">Ton niveau</span>
+        <div class="seg" id="ctrl-niveau">
+          <button data-v="debutant" class="on">🌱 Débutant·e</button>
+          <button data-v="confirme">🚀 Confirmé·e</button>
+        </div>
+      </div>
+      <div class="ctrl">
+        <span class="ctrl-label">Séances par semaine : <b id="nb-label">3</b></span>
+        <div class="seg seg-nb" id="ctrl-nb"></div>
+      </div>
+    </div>
+    <ol class="week" id="week"></ol>
+    <p class="disclaimer">💡 Ce sont des exemples pour t'inspirer, pas un plan médical. Écoute ton corps, et garde au moins un jour de repos !</p>
+  </section>
+
+  <!-- VMA -->
+  <section id="vma" class="section">
+    <div class="section-head">
+      <span class="tag t-coral">⚡ Calculateur</span>
+      <h2>Tes allures selon ta VMA</h2>
+      <p>Entre ta VMA et découvre à quelle allure courir tes fractionnés, ton seuil et tes courses.</p>
+    </div>
+
+    <div class="vma-input">
+      <span class="ctrl-label">Ma VMA</span>
+      <div class="vma-row">
+        <button class="vma-step" data-d="-0.5" aria-label="Baisser la VMA">−</button>
+        <output id="vma-value" class="vma-value">14</output>
+        <span class="vma-unit">km/h</span>
+        <button class="vma-step" data-d="0.5" aria-label="Augmenter la VMA">+</button>
+      </div>
+      <input type="range" id="vma-range" min="9" max="22" step="0.1" value="14" aria-label="Ma VMA en km/h">
+      <p class="vma-hint">Tu ne connais pas ta VMA ? Fais le test juste en dessous 👇</p>
+    </div>
+
+    <div class="paces" id="paces"></div>
+    <p class="disclaimer">💡 Les pourcentages sont des moyennes : selon ton profil (plutôt rapide ou plutôt endurante), tes vraies allures peuvent varier un peu. Ajuste avec tes sensations.</p>
+
+    <div class="vma-test">
+      <h3 class="sub">C'est quoi, la VMA ?</h3>
+      <p>La <b>Vitesse Maximale Aérobie</b>, c'est la vitesse à partir de laquelle ton corps consomme le maximum d'oxygène possible (ta VO2max). On peut la tenir environ 4 à 7 minutes. C'est ta référence pour calculer toutes tes allures d'entraînement.</p>
+
+      <h3 class="sub">Le test demi-Cooper</h3>
+      <p>Le plus simple à faire seule : courir le plus loin possible en <b>6 minutes</b>.</p>
+      <ol class="steps">
+        <li><b>Où ?</b> Sur une piste d'athlétisme (400 m), c'est plus facile pour mesurer. Sinon un parcours plat avec ta montre GPS.</li>
+        <li><b>Échauffement :</b> 20 min de footing facile, puis 3 ou 4 accélérations.</li>
+        <li><b>Le test :</b> 6 min à fond, mais à allure régulière ! Si tu pars trop vite, tu exploses au bout de 3 min.</li>
+        <li><b>Le calcul :</b> ta VMA (km/h) = la distance parcourue (en mètres) ÷ 100.</li>
+      </ol>
+      <div class="calc">
+        <label for="cooper-dist">J'ai couru en 6 min :</label>
+        <div class="calc-row">
+          <input type="number" id="cooper-dist" inputmode="numeric" min="500" max="2500" step="10" placeholder="1400">
+          <span>mètres</span>
+        </div>
+        <p class="calc-result" id="cooper-result">Entre ta distance pour connaître ta VMA.</p>
+        <button class="btn btn-small" id="cooper-use" hidden>Utiliser cette VMA ⚡</button>
+      </div>
+      <p class="disclaimer">Autres tests possibles : le VAMEVAL ou le Léger-Boucher, avec des paliers de vitesse qui augmentent jusqu'à ce que tu ne puisses plus suivre. Ils sont souvent proposés en club.</p>
+    </div>
+
+    <div class="predict" id="predict">
+      <h3 class="sub">🔮 Prédis ton chrono</h3>
+      <p class="predict-intro">Entre un chrono récent : je t'estime ce que tu peux viser sur les autres distances.</p>
+      <div class="predict-form">
+        <span class="ctrl-label">J'ai couru</span>
+        <div class="seg" id="pred-dist">
+          <button data-d="5">5 km</button>
+          <button data-d="10" class="on">10 km</button>
+          <button data-d="21.0975">Semi</button>
+          <button data-d="42.195">Marathon</button>
+        </div>
+        <span class="ctrl-label">en</span>
+        <div class="time-row">
+          <label><input type="number" id="pred-h" inputmode="numeric" min="0" max="9" value="0" aria-label="Heures"><span>h</span></label>
+          <label><input type="number" id="pred-m" inputmode="numeric" min="0" max="59" value="39" aria-label="Minutes"><span>min</span></label>
+          <label><input type="number" id="pred-s" inputmode="numeric" min="0" max="59" value="38" aria-label="Secondes"><span>s</span></label>
+        </div>
+        <div class="pred-records" id="pred-records"></div>
+      </div>
+      <div class="pred-results" id="pred-results"></div>
+      <div class="pred-vma" id="pred-vma"></div>
+      <p class="disclaimer">💡 Calcul avec la formule de Riegel, la plus utilisée pour ce genre d'estimation. C'est une projection « si tu es aussi bien préparée sur la nouvelle distance » : pour le marathon, elle est souvent optimiste si tu manques de sorties longues.</p>
+    </div>
+  </section>
+
+  <!-- PRÉPA MARATHON -->
+  <section id="prepa" class="section">
+    <div class="section-head">
+      <span class="tag t-lime">📈 En direct</span>
+      <h2>Suis ma prépa marathon</h2>
+      <p id="prepa-intro"></p>
+    </div>
+    <div class="prepa-stats" id="prepa-stats"></div>
+    <div class="prepa-chart-wrap">
+      <div class="prepa-chart" id="prepa-chart" role="img"></div>
+      <div class="prepa-legend"><span><i class="lg-done"></i>Fait</span><span><i class="lg-now"></i>Cette semaine</span><span><i class="lg-todo"></i>À venir</span><span>🏁 Course</span></div>
+    </div>
+    <div class="prepa-notes" id="prepa-notes"></div>
+  </section>
+
+  <!-- JOUR J -->
+  <section id="jourj" class="section">
+    <div class="section-head">
+      <span class="tag t-lilac">🎒 Jour J</span>
+      <h2>Nutrition & sac de course</h2>
+      <p>Bien manger pendant la course sans se ruiner, et ne rien oublier la veille.</p>
+    </div>
+    <h3 class="sub">🍌 Combien manger pendant la course ?</h3>
+    <div class="tips" id="nutri-regles"></div>
+    <div class="dist-tabs" id="nutri-dist"></div>
+    <h3 class="sub" id="glucides">🧮 Calcule tes besoins en glucides</h3>
+    <div class="predict-form carb-form">
+      <span class="ctrl-label">Ma course</span>
+      <div class="seg" id="carb-preset">
+        <button data-t="50">10 km</button>
+        <button data-t="110" class="on">Semi</button>
+        <button data-t="240">Marathon</button>
+      </div>
+      <span class="ctrl-label">Temps prévu</span>
+      <div class="time-row">
+        <label><input type="number" id="carb-h" inputmode="numeric" min="0" max="12" value="1" aria-label="Heures"><span>h</span></label>
+        <label><input type="number" id="carb-m" inputmode="numeric" min="0" max="59" value="50" aria-label="Minutes"><span>min</span></label>
+      </div>
+      <span class="ctrl-label">Mon estomac</span>
+      <div class="seg" id="carb-gut">
+        <button data-g="0" class="on">Pas encore habitué</button>
+        <button data-g="1">Entraîné à manger en courant</button>
+      </div>
+      <span class="ctrl-label">Mes gels contiennent</span>
+      <div class="seg seg-nb" id="carb-gel">
+        <button data-q="20">20 g</button>
+        <button data-q="25" class="on">25 g</button>
+        <button data-q="30">30 g</button>
+        <button data-q="40">40 g</button>
+      </div>
+      <p class="carb-hint">C'est la quantité de glucides écrite sur l'emballage, pour un gel.</p>
+    </div>
+    <div id="carb-result"></div>
+    <p class="disclaimer">💡 Repères des recommandations sportives : rien sous 1 h, 30 à 60 g par heure jusqu'à 2 h 30, et jusqu'à 90 g par heure au-delà pour un estomac entraîné (avec un mélange glucose-fructose). Teste toujours ton plan à l'entraînement, jamais pour la première fois le jour J !</p>
+
+    <h3 class="sub">🐭 Les alternatives Master Ratz aux gels</h3>
+    <div class="ratz-food" id="nutri-ratz"></div>
+    <p class="disclaimer">💡 Les quantités de glucides sont des ordres de grandeur. Pour comparer les gels du commerce, file au <a href="#gels">comparateur</a> !</p>
+
+    <h3 class="sub" id="sac">🎒 Mon sac de la veille</h3>
+    <div class="bag">
+      <div class="bag-head">
+        <div class="bag-progress"><div class="bag-bar"><span id="bag-bar"></span></div><b id="bag-count"></b></div>
+        <button class="bag-reset" id="bag-reset">Tout décocher</button>
+      </div>
+      <div id="bag-list"></div>
+    </div>
+  </section>
+
+  <!-- COMPARATEUR GELS -->
+  <section id="gels" class="section">
+    <div class="section-head">
+      <span class="tag t-yellow">⚖️ Comparateur</span>
+      <h2>Gels & électrolytes : lequel vaut le coup ?</h2>
+      <p>Deux classements : le plus intéressant pour ton corps, ou le moins cher pour ton porte-monnaie. À toi de trouver le bon compromis !</p>
+    </div>
+    <div class="gel-controls">
+      <div class="filters" id="gel-filters"></div>
+      <span class="ctrl-label">Classer par</span>
+      <div class="seg gel-sort" id="gel-sort">
+        <button data-t="nutri" class="on">💪 Intérêt nutritionnel</button>
+        <button data-t="prix">💶 Prix</button>
+      </div>
+      <p class="gel-unite-p">Le prix est ramené à la même quantité pour comparer : <b id="gel-unite"></b>.</p>
+    </div>
+    <div class="cards" id="gel-list"></div>
+    <details class="gel-how">
+      <summary>💪 Comment je calcule l'intérêt nutritionnel ?</summary>
+      <p><b>Gels et alternatives (sur 5)</b></p>
+      <ul>
+        <li><b>Le mélange de sucres (2 pts)</b> : le corps absorbe environ 60 g de glucose par heure. En ajoutant du fructose, qui passe par une autre « porte », on monte jusqu'à 90 g par heure avec moins de soucis digestifs. 2 points si la marque annonce un ratio glucose:fructose entre 2:1 et 1:1, 1,5 point si le gel contient les deux sans ratio précis, 0,5 sinon.</li>
+        <li><b>Les glucides par prise (2 pts)</b> : 2 points à partir de 25 g, 1,5 à partir de 20 g, 1 à partir de 15 g.</li>
+        <li><b>Le sodium (1 pt)</b> : 1 point à partir de 100 mg, 0,5 à partir de 50 mg.</li>
+      </ul>
+      <p><b>Électrolytes (sur 5, pour une dose de 500 ml)</b></p>
+      <ul>
+        <li><b>Le sodium (3 pts)</b> : c'est l'électrolyte qu'on perd le plus en transpirant (souvent 400 à 500 mg par demi-litre de sueur, très variable d'une personne à l'autre). 3 points à partir de 500 mg, 2,5 à partir de 350 mg, 2 à partir de 250 mg, 1 à partir de 150 mg.</li>
+        <li><b>Le potassium (1,5 pt)</b> : 1,5 point à partir de 150 mg, 1 à partir de 75 mg, 0,5 s'il y en a un peu.</li>
+        <li><b>Le magnésium (0,5 pt)</b> : 0,5 point à partir de 25 mg.</li>
+      </ul>
+      <p>C'est un repère pour comparer, pas une vérité absolue : le meilleur gel reste celui que ton ventre supporte !</p>
+    </details>
+    <p class="disclaimer" id="gel-note">💡 Prix indicatifs relevés en ligne : ils changent selon les sites et les promos. Les liens s'ouvrent dans un nouvel onglet.</p>
+  </section>
+
+  <!-- MATOS -->
+  <section id="matos" class="section">
+    <div class="section-head">
+      <span class="tag t-sky">👟 Matos</span>
+      <h2>Ce que je porte vraiment</h2>
+      <p>Mes chaussures et mon short préféré, testés et usés jusqu'au bout.</p>
+    </div>
+    <div class="cards" id="matos-list"></div>
+  </section>
+
+  <!-- CHRONOS -->
+  <section id="chronos" class="section">
+    <div class="section-head">
+      <span class="tag t-pink">⏱️ Compètes</span>
+      <h2>Mes courses & chronos</h2>
+    </div>
+    <div class="tl-head"><h3 class="sub">🏆 Mes records</h3><span class="tl-hint">glisse 👉</span></div>
+    <div class="tl" id="records"></div>
+    <h3 class="sub">📈 Ma progression</h3>
+    <div class="chart" id="progress"></div>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <!-- SOS BLESSURE -->
+  <section id="sos" class="section">
+    <div class="section-head">
+      <span class="tag t-mint">🩹 SOS</span>
+      <h2>Je crois que je suis blessée...</h2>
+      <p>Pas de panique ! Les bons réflexes, puis les blessures les plus fréquentes chez les coureurs, avec les exercices de renfo de mon kiné.</p>
+    </div>
+    <div class="warning">⚠️ Je ne suis pas médecin ni kiné : ces conseils ne remplacent pas un vrai diagnostic. Au moindre doute, on consulte !</div>
+    <h3 class="sub">Les premiers réflexes</h3>
+    <div class="tips" id="sos-reflexes"></div>
+    <div class="redflags">
+      <b>🚨 On consulte sans attendre si...</b>
+      <ul id="sos-consulter"></ul>
+    </div>
+    <h3 class="sub">Les blessures fréquentes</h3>
+    <div class="injuries" id="blessures"></div>
+    <div class="kine" id="mon-kine"></div>
+  </section>
+
+  <!-- SCIENCE -->
+  <section id="science" class="section">
+    <div class="section-head">
+      <span class="tag t-orange">🔬 La science</span>
+      <h2>Ce qui marche vraiment (ou pas)</h2>
+      <p>Compléments, gadgets de récup : avant de dépenser, on regarde ce que disent les études. Master Ratz, toujours.</p>
+    </div>
+    <div class="legend">
+      <span><i class="v v-oui">✅</i> Ça marche</span>
+      <span><i class="v v-bof">🤷</i> Ça dépend</span>
+      <span><i class="v v-non">❌</i> Inutile</span>
+    </div>
+    <div class="filters" id="science-filters"></div>
+    <div class="cards" id="science-list"></div>
+    <p class="disclaimer">💡 Avant de prendre un complément, parles-en à ton médecin. Pour la compète, choisis des produits certifiés antidopage (label AFNOR NF V94-001).</p>
+  </section>
+
+  <!-- ABOUT -->
+  <!-- PLAYLISTS -->
+  <section id="playlists" class="section">
+    <div class="section-head">
+      <span class="tag t-mint">🎧 Playlists</span>
+      <h2>Ce qui tourne dans mes oreilles</h2>
+      <p>Mes playlists Spotify, une pour chaque type de séance.</p>
+    </div>
+    <div class="playlists" id="playlists-list"></div>
+  </section>
+
+  <section id="about" class="section about">
+    <div class="section-head">
+      <span class="tag t-ink">✌️ À propos</span>
+      <h2>Mon histoire</h2>
+    </div>
+    <div class="about-card" id="about-text"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>On se retrouve sur Insta ?</p>
+  <a class="btn" id="insta-bottom" target="_blank" rel="noopener">📸 @blanche.tde</a>
+  <small>Fait avec 🧀 par une Master Ratz</small>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Sélecteur de palettes (temporaire, pour choisir) : mets SITE.montrerPalettes à false dans content.js pour le cacher -->
+<div class="palette-picker" id="palette-picker" hidden>
+  <div class="palette-panel" id="palette-panel" hidden>
+    <b>Choisis ta palette</b>
+  </div>
+  <button class="palette-toggle" id="palette-toggle" aria-label="Changer la palette de couleurs" aria-expanded="false">🎨</button>
+</div>
+
+<script src="content.js?v=36"></script>
+<script src="app.js?v=36"></script>
+</body>
+</html>
