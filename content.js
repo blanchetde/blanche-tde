@@ -5,7 +5,7 @@
 const SITE = {
   prenom: "Blanche",
   insta: "blanche.tde",
-  accroche: "Mes copines me demandent toujours mes bons plans running, Hyrox et cycling à Paris. Moi j'aime quand tout est clair et organisé, alors je les ai rangés ici.",
+  accroche: "Je fais du sport depuis un bon moment, alors j'ai amassé pas mal d'astuces et de bonnes références : je te mets tout ici. Et comme mes potes m'appellent Master Ratz parce que je ne laisse jamais passer une occasion d'économiser, je te partage aussi mes bons plans.",
   photo: "photos/profil.jpg",
   sports: ["🏃‍♀️ Course", "🔥 Hyrox", "🚲 Vélo", "🏅 Duathlon"],
   palette: "bonbon", // autres choix : lavande, myrtille, pistache, abricot, rose, sunset, matcha, ocean, pop
@@ -592,11 +592,11 @@ const UNIVERS = [
    ancre : l'endroit où le lien emmène (ex. "glucides", "vma", "sac", "reducs", "gels", "plannings", "progression", "predict", "cooper", "sos", "matos").
    Pour retirer un lien, supprime sa ligne. */
 const LIENS_RAPIDES = [
-  { emoji: "⚡", nom: "Mes allures VMA", ancre: "vma" },
+  { emoji: "⚡", nom: "Les allures VMA", ancre: "vma" },
+  { emoji: "🧪", nom: "Comparateur de gels et électrolytes", ancre: "gels" },
+  { emoji: "👟", nom: "Mes favoris", ancre: "matos" },
   { emoji: "🧮", nom: "Calcul des glucides", ancre: "glucides" },
-  { emoji: "🧪", nom: "Comparateur de gels", ancre: "gels" },
-  { emoji: "🎟️", nom: "Codes promo", ancre: "reducs" },
-  { emoji: "🎒", nom: "Mon sac de la veille", ancre: "sac" },
+  { emoji: "🗓️", nom: "Plans d'entraînement", ancre: "plans" },
 ];
 
 /* ---------- Mes playlists Spotify ----------
