@@ -1,0 +1,11 @@
+# Seuls ces fichiers partent sur le site en ligne.
+# Tout le reste (photos originales, réglages, script) reste sur ton Mac.
+/*
+!/index.html
+!/styles.css
+!/app.js
+!/content.js
+!/.gitignore
+!/photos/
+/photos/*
+# Les photos utilisées par le site sont ajoutées par publier.sh
