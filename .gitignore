@@ -6,6 +6,7 @@
 !/app.js
 !/content.js
 !/.gitignore
+!/LICENSE
 !/photos/
 /photos/*
 # Les photos utilisées par le site sont ajoutées par publier.sh

@@ -944,3 +944,4 @@ details.sci[open] summary::after { transform: rotate(45deg); }
 .fold summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin: 14px 0 0 10px; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); font-family: var(--font-title); font-weight: 800; font-size: 22px; line-height: 1; transition: transform .2s; }
 .fold[open] summary::after { transform: rotate(45deg); }
 .fold:not([open]) summary .sub { margin-bottom: 0; }
+.footer .copyright { display: block; margin-top: 14px; font-size: 12px; font-weight: 700; color: var(--muted); }

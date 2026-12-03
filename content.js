@@ -805,9 +805,11 @@ const GELS = [
    ce que le sport t'apporte, ton prochain objectif, et pourquoi « Master Ratz ».
    Un paragraphe par ligne entre guillemets. */
 const A_PROPOS = [
-  "La course, j'ai commencé au lycée, genre deux fois par semaine. Après, grosse pause : un peu de sport à la maison, une reprise… puis re-stop à cause de mes genoux. Mais bon, j'ai toujours eu besoin de bouger !",
-  "Comme je ne pouvais pas trop courir, je me suis mise à l'Hyrox et au vélo. L'Hyrox, j'adore : c'est intense et il y a plein d'exos différents. Et la course a fini par revenir ! En février je faisais 44'38\" au 10 km, en novembre 39'38\".",
-  "Pourquoi ce site ? Parce que j'adore organiser et tout répertorier, alors autant que ça serve à quelqu'un 😄 Et surtout, je veux te montrer que tout le monde peut progresser, il suffit d'avoir les bonnes infos 🐭",
+  "J’ai commencé à courir au lycée, à raison de deux petites sorties par semaine. Puis j’ai fait une grosse pause, repris un peu le sport à la maison, retenté la course… avant de devoir m’arrêter à nouveau à cause de mes genoux. Bref, les débuts n’ont pas été très linéaires, mais j’ai toujours eu besoin de faire du sport !",
+  "Comme la course et mes genoux n’étaient pas franchement les meilleurs amis du monde, je me suis mise à l’Hyrox et au vélo. Et j’ai adoré ! L’Hyrox pour le côté intense et varié, le vélo pour changer un peu. Et petit à petit, j’ai aussi réussi à reprendre la course.",
+  "Et ce site, alors ? J’adore organiser, faire des listes, comparer des trucs et tout répertorier (oui, je suis un peu folle). Du coup je me suis dit que j’allais partager tout ça ici plutôt que de garder mes petits tableaux pour moi.",
+  "Tu y trouveras mes astuces, mes conseils, mon matériel, des outils pour t’aider à progresser… Bref, tout ce que j’aurais aimé trouver quand j’ai commencé à vouloir courir plus vite.",
+  "Parce que je suis convaincue qu’avec les bonnes infos, un peu de patience et de régularité, on peut tous progresser. Et j’espère bien te le prouver 🐭",
 ];
 
 /* ---------- Ta semaine type ----------
@@ -1020,7 +1022,7 @@ const UNIVERS = [
     rubriques: [["principes", "Les principes"], ["prepa", "Construire sa prépa"], ["plans", "Plans & applis"], ["plannings", "Semaine type"], ["progression", "Règle des 10 %"], ["coach", "Prendre un coach"]] },
   // anciens : d'anciens liens (ex. partagés en story) qui mènent toujours ici
   { id: "mes-seances", anciens: ["allures"], emoji: "⚡", nom: "Allures & séances", texte: "Tes allures VMA, les séances types, l'échauffement, la technique et tes zones cardio", couleur: "t-orange",
-    rubriques: [["vma", "Allures VMA"], ["predict", "Prédicteur"], ["seances", "Séances types"], ["echauffement", "Échauffement"], ["technique", "Technique"], ["cardio", "Zones cardio"], ["montre", "Ta montre"]] },
+    rubriques: [["vma", "Calculateur d'allures"], ["predict", "Prédicteur"], ["seances", "Séances types"], ["echauffement", "Échauffement"], ["technique", "Technique"], ["cardio", "Zones cardio"], ["montre", "Ta montre"]] },
   { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Les temps de passage, la nutrition, le calcul des glucides, le mental et la stratégie, et le sac de la veille", couleur: "t-lime",
     rubriques: [["passage", "Temps de passage"], ["nutrition", "Nutrition"], ["glucides", "Calcul glucides"], ["mental", "Mental & stratégie"], ["sac", "Sac de la veille"]] },
   { id: "sante", emoji: "🩹", nom: "Santé & récup", texte: "SOS blessure, la récup et ce qui marche vraiment, les compléments utiles (ou pas) et les sports pour continuer sans courir", couleur: "t-mint",
@@ -1061,5 +1063,6 @@ const MENTIONS_LEGALES = [
   "<b>Hébergement</b> : GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.",
   "<b>Partenariats</b> : les codes promo de la rubrique Réductions viennent de collaborations commerciales avec les marques. Les autres liens ne sont pas sponsorisés.",
   "<b>Statistiques</b> : je compte les visites avec GoatCounter, sans cookies et sans collecter de données personnelles.",
+  "<b>Droits d'auteur</b> : © 2026 Blanche (@blanche.tde), tous droits réservés. Les textes, la mise en page, le code et la sélection de contenus de ce site sont protégés : toute reproduction sans mon accord écrit est interdite. Les photos de produits et les noms de marques appartiennent à leurs propriétaires.",
   "<b>Santé</b> : les conseils du site sont des repères tirés de mon expérience et de mes lectures, pas un avis médical. En cas de douleur ou de doute, consulte un·e professionnel·le de santé.",
 ];
