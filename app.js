@@ -636,7 +636,7 @@ function noteNutri(g) {
     const na = g.sodium ?? 0;
     const pNa = na >= 100 ? 1 : na >= 50 ? 0.5 : 0;
     n = pMix + pC + pNa;
-    raisons.push([mix, pMix >= 1.5], [`${c} g par prise`, pC >= 1.5]);
+    raisons.push([mix, pMix >= 1.5], [`${String(c).replace(".", ",")} g par prise`, pC >= 1.5]);
     if (na) raisons.push([`${na} mg de sodium`, pNa >= 0.5]);
   }
   return { note: Math.round(n * 2) / 2, raisons };
@@ -660,6 +660,17 @@ function noteNutri(g) {
     liste.sort(tri === "nutri" ? (a, b) => notes.get(b).note - notes.get(a).note || parPrix(a, b) : parPrix);
     const topNutri = Math.max(...liste.map((g) => notes.get(g).note));
     const topPrix = [...liste].sort(parPrix)[0];
+    const info = ELECTROLYTES_INFO, ul = (l) => `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    $("#elec-info").hidden = filtre !== "electrolytes";
+    $("#elec-info").innerHTML = `
+      <h3>${esc(info.titre)}</h3>
+      <p>${esc(info.pourquoi)}</p>
+      <div class="elec-cols">
+        <div class="elec-yes"><b>✅ Ça vaut le coup si…</b>${ul(info.besoin)}</div>
+        <div class="elec-no"><b>🙅‍♀️ Pas besoin si…</b>${ul(info.pasBesoin)}</div>
+      </div>
+      <b>🔬 Ce que dit la science</b>${ul(info.science)}
+      <p class="elec-note">${esc(info.note)}</p>`;
     $("#gel-unite").textContent = filtre === "gels" ? "Prix pour 10 g de glucides" : "Prix pour 500 mg de sodium";
 
     $("#gel-list").innerHTML = liste.map((g, i) => {

@@ -7,7 +7,7 @@ const SITE = {
   insta: "blanche.tde",
   accroche: "Tous les essentiels de running, mes astuces de sport et mes bons plans de gros rat.",
   photo: "photos/profil.jpg",
-  sports: ["🏃‍♀️ Course", "🔥 Hyrox", "🚲 Vélo", "🏅 Duathlon"],
+  sports: ["🏃‍♀️ Course", "🔥 Hyrox", "🚲 Vélo"],
   palette: "bonbon", // autres choix : lavande, myrtille, pistache, abricot, rose, sunset, matcha, ocean, pop
 };
 
@@ -112,6 +112,29 @@ const GLOSSAIRE = [
   { mot: "VO2max", def: "La quantité maximale d'oxygène que ton corps peut utiliser en un effort, un indicateur de ta capacité aérobie. Elle correspond à ta VMA." },
   { mot: "Zones", def: "Les niveaux d'intensité (de 1 très facile à 5 très dur), basés sur ta FC max ou ta VMA, pour savoir à quelle allure courir chaque séance." },
 ];
+
+/* ---------- Encadré « pourquoi des électrolytes ? » (onglet Électrolytes du comparateur) ---------- */
+const ELECTROLYTES_INFO = {
+  titre: "💧 Pourquoi des électrolytes ?",
+  pourquoi: "Quand tu transpires, tu perds de l'eau mais aussi des sels minéraux, surtout du sodium (en moyenne 400 à 1 100 mg par litre de sueur, avec de très grandes différences d'une personne à l'autre). Le sodium aide ton corps à garder l'eau que tu bois et à rester bien hydratée.",
+  besoin: [
+    "Tu cours plus de 2 h, surtout un marathon, un trail ou un ultra",
+    "Il fait chaud et humide, et tu transpires beaucoup",
+    "Tu transpires « salé » : traces blanches sur tes vêtements, yeux qui piquent, goût de sel sur la peau",
+    "Tu enchaînes plusieurs séances dans la journée ou sur des jours rapprochés",
+  ],
+  pasBesoin: [
+    "Tes sorties durent moins d'1 h : de l'eau suffit",
+    "Il fait frais et tu n'es pas en grosse transpiration",
+    "Ton repas d'avant ou d'après contient déjà du sel : l'alimentation moyenne en apporte largement",
+  ],
+  science: [
+    "Le vrai danger n'est pas de manquer de sel, mais de trop boire d'eau pure pendant très longtemps (hyponatrémie). Les recommandations actuelles : boire quand tu as soif, sans te forcer.",
+    "Les crampes viennent surtout de la fatigue musculaire, pas d'un manque de magnésium ou de potassium : les preuves scientifiques sont faibles, ne compte pas dessus pour les éviter.",
+    "Dans les efforts très longs ou à la chaleur, un repère souvent cité est 300 à 600 mg de sodium par heure. En dessous de 2 h, c'est rarement utile.",
+  ],
+  note: "Ce sont des repères généraux, pas un avis médical. En cas de maladie du cœur, de problèmes de tension ou de régime sans sel, demande l'avis de ton médecin.",
+};
 
 /* ---------- Mes cours préférés à Paris ---------- */
 const COURS_PARIS = [
@@ -425,6 +448,10 @@ const GELS = [
     prixNote: "pack de 4 à 1,91 € chez E.Leclerc, déc. 2026 (prix unitaire calculé)",
     url: "https://www.e.leclerc/fp/3564707159296",
     note: "🐭 La compote à boire de supermarché : moins de glucides par prise, mais imbattable sur le prix. Très Master Ratz !" },
+  { marque: "Haribo", pays: "🇩🇪", paysNom: "Allemagne", nom: "Ours d'or (petit sachet)", melange: true, sources: "sirop de glucose, sucre, dextrose", type: "alternative", format: "sachet 40 g", glucides: 30.8, sodium: 11, cafeine: 0, kcal: 137, prix: 0.84,
+    prixNote: "environ 0,84 € le sachet (pack de 30 sachets à 25 € sur Amazon), déc. 2026 : à vérifier en magasin, souvent moins cher",
+    url: "https://fr.openfoodfacts.org/produit/3103220030431/l-ours-d-or-haribo",
+    note: "🐭 Le plan Master Ratz absolu : des glucides purs (77 g pour 100 g) pour une poignée de centimes. Pas fait pour le sport, mais le corps s'en fiche : du sucre, c'est du sucre. Mâche bien, bois un peu d'eau avec, et teste à l'entraînement." },
   // ---------- Électrolytes ----------
   { marque: "Precision Fuel & Hydration", pays: "🇬🇧", paysNom: "Royaume-Uni", nom: "PH 1500 pastilles", sucres: 1, potassium: 125, magnesium: 12, type: "electrolyte", format: "pastille pour 500 ml", glucides: null, sodium: 750, cafeine: 0, kcal: null, prix: 0.99,
     prixNote: "tube de 10 à 9,90 € chez Hardloop (9,99 € sur precisionhydration.com), déc. 2026",

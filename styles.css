@@ -281,7 +281,6 @@ h2 {
   transition: transform .1s;
 }
 .seg button.on { background: var(--ink); color: var(--cream); transform: translateY(-2px); box-shadow: 0 3px 0 var(--accent); }
-.seg-spe { display: grid; grid-template-columns: 1fr 1fr; }
 .seg-nb button { flex: 1; font-family: var(--font-title); font-size: 18px; padding: 6px 0; }
 
 .week { list-style: none; display: grid; gap: 8px; }
@@ -393,16 +392,6 @@ h2 {
 @media (min-width: 640px) { .record:last-child:nth-child(odd) { grid-column: auto; } }
 .record .rec-year { font-size: 12px; opacity: .7; font-weight: 700; }
 .record b { display: block; font-family: var(--font-title); font-size: 24px; line-height: 1.1; }
-.timeline { list-style: none; border-left: 3px solid var(--ink); margin-left: 8px; padding-left: 20px; display: grid; gap: 16px; }
-.timeline li { position: relative; }
-.timeline li::before {
-  content: ""; position: absolute; left: -29px; top: 6px;
-  width: 15px; height: 15px; border-radius: 50%; background: var(--pink); border: 2.5px solid var(--ink);
-}
-.timeline .when { font-size: 13px; font-weight: 700; color: var(--muted); }
-.timeline b { font-family: var(--font-title); font-size: 19px; display: block; }
-.timeline .time { font-family: ui-monospace, monospace; font-weight: 700; background: var(--yellow); padding: 1px 8px; border-radius: 6px; border: 2px solid var(--ink); }
-.timeline p { font-size: 14px; color: var(--muted); margin-top: 4px; }
 
 /* ---------- VMA ---------- */
 .vma-input {
@@ -832,3 +821,13 @@ html:has(body.in-u) { scroll-padding-top: 124px; }
 .day .sessions .session { padding: 8px 12px; }
 .day .sessions .x2 { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
 .day.double .dname { background: var(--yellow); }
+
+/* ---------- Encadré électrolytes ---------- */
+.elec-info { background: var(--sky); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin-bottom: 18px; font-size: 14.5px; }
+.elec-info[hidden] { display: none; }
+.elec-info h3 { font-family: var(--font-title); font-size: 20px; margin-bottom: 6px; }
+.elec-info b { font-family: var(--font-title); font-size: 16px; display: block; margin: 12px 0 2px; }
+.elec-info ul { padding-left: 20px; display: grid; gap: 3px; }
+.elec-cols { display: grid; gap: 4px; }
+@media (min-width: 640px) { .elec-cols { grid-template-columns: 1fr 1fr; gap: 16px; } }
+.elec-note { margin-top: 12px; font-size: 13px; color: var(--muted); }
