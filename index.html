@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Blanche · Master Ratz</title>
+  <title>Blanche</title>
   <meta name="description" content="Tous les essentiels de running, mes astuces de sport et mes bons plans de gros rat.">
   <!-- Aperçu quand on partage le lien (WhatsApp, iMessage, Insta…). Si le site change d'adresse, change aussi les 2 liens "https://..." ci-dessous. -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:site_name" content="Blanche · Master Ratz">
-  <meta property="og:title" content="Blanche · Master Ratz 🐭">
+  <meta property="og:site_name" content="Blanche">
+  <meta property="og:title" content="Blanche">
   <meta property="og:description" content="Tous les essentiels de running, mes astuces de sport et mes bons plans de gros rat.">
   <meta property="og:url" content="https://blanchetde.github.io/blanche-tde/">
   <meta property="og:image" content="https://blanchetde.github.io/blanche-tde/photos/profil.jpg">
@@ -19,12 +19,12 @@
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#FFF6EC">
   <!-- Icône de l'onglet -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%AD%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%83%E2%80%8D%E2%99%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="photos/profil.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=91">
+  <link rel="stylesheet" href="styles.css?v=95">
 </head>
 <body>
 
@@ -41,7 +41,7 @@
       <div class="photo-placeholder" aria-label="Photo de Blanche">📷<small>ta photo ici</small></div>
       <div class="sticker sticker-spin" aria-hidden="true">
         <svg viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
-          <text><textPath href="#circ" textLength="230" lengthAdjust="spacingAndGlyphs">MASTER RATZ · APPROVED · MASTER RATZ · APPROVED ·</textPath></text></svg>
+          <text><textPath href="#circ" textLength="230" lengthAdjust="spacingAndGlyphs">BLANCHE AKA MASTER RATZ · BLANCHE AKA MASTER RATZ ·</textPath></text></svg>
         <span>🐭</span>
       </div>
     </div>
@@ -105,6 +105,20 @@
     <p class="disclaimer" id="glossaire-vide" hidden>Aucun mot trouvé 🐭 Essaie avec un autre.</p>
   </section>
 
+  <!-- LA PISTE -->
+  <section id="piste" class="section">
+    <div class="section-head">
+      <span class="tag t-coral">🏟️ La piste</span>
+      <h2>La piste d'athlé, mode d'emploi</h2>
+      <p>Faire ses fractions sur une piste, c'est génial : c'est plat, c'est mesuré, et il y a toujours du monde pour te motiver. Mais il y a des règles. Les voici pour ne pas te faire remarquer la première fois 😉</p>
+    </div>
+    <h3 class="sub">📐 Comment ça marche</h3>
+    <div class="tips" id="piste-infos"></div>
+    <h3 class="sub">🚦 Les règles de la piste</h3>
+    <div class="tips" id="piste-regles"></div>
+    <p class="disclaimer" id="piste-paris"></p>
+  </section>
+
   <!-- GRANDS PRINCIPES -->
   <section id="principes" class="section">
     <div class="section-head">
@@ -129,6 +143,63 @@
     <div class="cards" id="plans-list"></div>
     <h3 class="sub">📱 Les applis de plans</h3>
     <div class="tips" id="applis-plans"></div>
+  </section>
+
+  <!-- CONSTRUIRE SA PRÉPA -->
+  <section id="prepa" class="section">
+    <div class="section-head">
+      <span class="tag t-lilac">🧱 La prépa</span>
+      <h2>Construire sa prépa</h2>
+      <p>Tous les plans suivent la même logique : on construit le moteur, on l'affine pour la course, puis on s'affûte. Comprends ces blocs et tu sauras où tu en es (et quoi faire quand la vie s'en mêle).</p>
+    </div>
+    <h3 class="sub">🧩 Les blocs d'une prépa</h3>
+    <ol class="warmup" id="prepa-phases"></ol>
+    <h3 class="sub">⏳ Combien de semaines ?</h3>
+    <div class="zones" id="prepa-durees"></div>
+    <h3 class="sub">🆘 Quand la vraie vie s'en mêle</h3>
+    <div class="tips" id="prepa-imprevus"></div>
+  </section>
+
+  <!-- RÉCUP & FATIGUE -->
+  <section id="recup" class="section">
+    <div class="section-head">
+      <span class="tag t-mint">🛌 Récup</span>
+      <h2>Récup & fatigue</h2>
+      <p>On ne progresse pas pendant la séance, on progresse pendant qu'on récupère. Voici ce qui compte vraiment, et les signaux qui disent qu'il faut lever le pied.</p>
+    </div>
+    <h3 class="sub">✅ Ce qui fait vraiment récupérer</h3>
+    <div class="tips" id="recup-piliers"></div>
+    <h3 class="sub">🚨 Les signes qu'il faut lever le pied</h3>
+    <div class="tips" id="fatigue-signes"></div>
+    <h3 class="sub">🧭 Et alors, je fais quoi ?</h3>
+    <div class="tips" id="fatigue-quoi"></div>
+    <div class="tip red-s"><span class="em">🩸</span><div><b>Et tes règles ?</b><p id="red-s"></p></div></div>
+    <p class="disclaimer">💡 Pour savoir ce que valent vraiment les bains froids, les massages ou la compression, file voir <a href="#science">la science de la perf</a>.</p>
+  </section>
+
+  <!-- SPORTS COMPLÉMENTAIRES -->
+  <section id="alternatives" class="section">
+    <div class="section-head">
+      <span class="tag t-sky">🚴‍♀️ Sports complémentaires</span>
+      <h2>Blessée ? Continue sans courir</h2>
+      <p>Une blessure ne veut pas dire tout arrêter. Ces sports gardent ton cardio pendant que la zone blessée guérit, et tu repars bien plus vite.</p>
+    </div>
+    <h3 class="sub">🧮 Combien de temps pour remplacer ma séance ?</h3>
+    <div class="prog-form">
+      <label>Je fais
+        <select id="alt-sport"></select>
+      </label>
+      <label>Pendant (minutes)
+        <input type="number" id="alt-min" min="5" max="300" step="5" value="60" inputmode="numeric">
+      </label>
+    </div>
+    <div class="prepa-stats" id="alt-stats"></div>
+    <p class="disclaimer">⚠️ Ce n'est pas une vraie équivalence : aucun sport ne remplace les chocs et le geste de la course. C'est un ordre de grandeur pour garder le même travail cardio. Dans le sens inverse aussi : pour remplacer 45 min de course, multiplie par le chiffre du sport.</p>
+    <h3 class="sub">🗂️ Les sports, un par un</h3>
+    <div class="tips" id="alt-list"></div>
+    <h3 class="sub">🐭 Les règles du jeu</h3>
+    <div class="tips" id="alt-regles"></div>
+    <p class="disclaimer">💡 Pas sûre de ce que tu as ? Commence par <a href="#sos">SOS blessure</a>.</p>
   </section>
 
   <!-- COACH -->
@@ -576,7 +647,7 @@
 
 <button class="to-top" id="to-top" aria-label="Remonter en haut de la page" hidden>↑</button>
 
-<script src="content.js?v=91"></script>
-<script src="app.js?v=91"></script>
+<script src="content.js?v=95"></script>
+<script src="app.js?v=95"></script>
 </body>
 </html>

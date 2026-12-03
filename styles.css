@@ -874,3 +874,14 @@ html:has(body.in-u) { scroll-padding-top: 124px; }
 .warmup-duree { font-size: 12px; font-weight: 700; border: 2px solid var(--ink); border-radius: 999px; padding: 1px 8px; background: var(--cream); }
 .warmup li p { font-size: 14px; color: var(--muted); margin-top: 2px; }
 @media (min-width: 720px) { .zones { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Récup, prépa, sports complémentaires ---------- */
+.prog-form select {
+  font: 700 16px var(--font-title); width: 100%; padding: 10px; border: var(--border); border-radius: 12px; background: var(--paper); color: var(--ink);
+}
+.alt-ratio { display: inline-block; font-size: 12px; font-weight: 700; border: 2px solid var(--ink); border-radius: 999px; padding: 0 8px; background: var(--sky); vertical-align: middle; margin-left: 4px; }
+.tip p + p { margin-top: 6px; }
+.tip .alt-ok { color: var(--ink); }
+.tip .alt-warn { color: var(--ink); }
+.tip.red-s { margin-top: 12px; background: var(--pink); }
+.tip.red-s p { color: var(--ink); }

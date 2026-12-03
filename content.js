@@ -178,9 +178,9 @@ const MATOS = [
 /* ---------- Ma nutrition préférée ----------
    pourquoi, photo et lien sont facultatifs (photo : "photos/xxx.jpg"). */
 const NUTRITION_FAV = [
-  { type: "Électrolytes", emoji: "💧", marque: "60 pourcent", nom: "Électrolytes citron", pourquoi: "", photo: "photos/60pourcent.webp", lien: "#" },
+  { type: "Électrolytes", emoji: "💧", marque: "60 pourcent", nom: "Électrolytes citron", pourquoi: "", photo: "photos/60pourcent.jpg", lien: "#" },
   { type: "Gel", emoji: "⚡", marque: "TA Energy", nom: "Gel Salted Raspberry", pourquoi: "", photo: "photos/geltasaltedrasberry.avif", lien: "#" },
-  { type: "Gommes", emoji: "🍬", marque: "TA Energy", nom: "Gommes Citron Margarita", pourquoi: "", photo: "photos/tagommes.avif", lien: "#" },
+  { type: "Gommes", emoji: "🍬", marque: "TA Energy", nom: "Gommes Citron Margarita", pourquoi: "", photo: "photos/tagommes.jpg", lien: "#" },
 ];
 
 /* ---------- Compètes & chronos ----------
@@ -795,6 +795,100 @@ const PARIS_PRATIQUE = [
   { emoji: "🚻", nom: "Les toilettes publiques", texte: "Environ 600 toilettes gratuites, la plupart ouvertes 24 h/24. La carte indique celles qui sont en service.", url: "https://opendata.paris.fr/explore/dataset/sanisettesparis/map/" },
 ];
 
+/* ---------- Récup & fatigue ----------
+   RECUP_PILIERS : ce qui fait vraiment récupérer. FATIGUE_SIGNES : les signaux pour lever le pied.
+   FATIGUE_QUOI_FAIRE : la marche à suivre. */
+const RECUP_PILIERS = [
+  { emoji: "😴", titre: "Le sommeil", texte: "La récup n°1, loin devant tout le reste. Vise 7 à 9 h par nuit, et encore un peu plus en grosse période d'entraînement. Une sieste de 20 min compte aussi !" },
+  { emoji: "🍝", titre: "Manger assez", texte: "Dans les 1 à 2 h après une séance dure ou une sortie longue : des glucides pour refaire les réserves et des protéines pour réparer les muscles. Un vrai repas suffit, pas besoin de shaker." },
+  { emoji: "💧", titre: "Boire", texte: "Recharge en eau après la séance, avec un peu de sel si tu as beaucoup transpiré. Le repère : des urines claires." },
+  { emoji: "🛋️", titre: "Le jour off", texte: "Au moins un jour sans course par semaine. Ce n'est pas de la paresse : c'est le jour où tu progresses vraiment." },
+  { emoji: "🌿", titre: "Le footing récup", texte: "Après une grosse séance, 30 min vraiment lentes, plus lentes que ton endurance habituelle. Si tu as envie d'accélérer, c'est que tu cours trop vite." },
+  { emoji: "🧠", titre: "Le stress compte aussi", texte: "Une semaine chargée au boulot, une mauvaise nuit, un deuil : ton corps fait le total de toutes les fatigues. Les semaines difficiles, allège l'entraînement sans culpabiliser." },
+];
+const FATIGUE_SIGNES = [
+  { emoji: "❤️", titre: "Ta FC au repos monte", texte: "Prends-la au réveil, au lit. Si elle est 5 à 10 battements au-dessus de d'habitude plusieurs jours de suite, ton corps n'a pas fini de récupérer." },
+  { emoji: "🦵", titre: "Les jambes lourdes qui durent", texte: "Un lendemain de séance, c'est normal. Plus de 3 ou 4 jours, même en footing facile : c'est un signal." },
+  { emoji: "🐌", titre: "Les allures qui baissent", texte: "Tu cours plus lentement pour le même effort, ou ton cœur monte plus haut pour la même allure, plusieurs séances d'affilée." },
+  { emoji: "🌙", titre: "Le sommeil qui se dérègle", texte: "Paradoxalement, trop d'entraînement peut t'empêcher de bien dormir : endormissement difficile, réveils la nuit." },
+  { emoji: "😶‍🌫️", titre: "Plus envie", texte: "Plus d'envie de courir, de l'irritabilité, de la déprime. La motivation est un vrai indicateur de fatigue, pas un manque de volonté." },
+  { emoji: "🤧", titre: "Malade tout le temps", texte: "Les rhumes qui s'enchaînent, les petites blessures qui ne guérissent pas : ton corps est à court de ressources." },
+];
+const FATIGUE_QUOI_FAIRE = [
+  { emoji: "1️⃣", titre: "Un ou deux signes ?", texte: "Remplace la prochaine séance dure par un footing facile ou un jour off, et dors plus. Souvent, 2 ou 3 jours suffisent." },
+  { emoji: "2️⃣", titre: "Ça dure plus d'une semaine ?", texte: "Fais une vraie semaine allégée : moitié moins de volume, aucune séance intense. Puis reprends doucement." },
+  { emoji: "3️⃣", titre: "Plusieurs semaines sans amélioration ?", texte: "Arrête les séances dures et va voir un médecin. Un bilan sanguin (fer, ferritine, vitamine D…) peut expliquer beaucoup de choses." },
+];
+const RED_S = "Tes règles deviennent irrégulières ou disparaissent ? Ce n'est jamais « normal pour une sportive ». C'est souvent le signe que tu ne manges pas assez pour ce que tu dépenses (on appelle ça le RED-S). Ça fragilise les os (fractures de fatigue) et ça bloque la progression. Parle-en à ton médecin ou à un·e gynéco, et pense à manger plus, surtout autour des séances.";
+
+/* ---------- Construire sa prépa ----------
+   PREPA_PHASES : les blocs d'une prépa, dans l'ordre. PREPA_DUREES : combien de semaines selon la course.
+   PREPA_IMPREVUS : quoi faire quand la vraie vie s'en mêle. */
+const PREPA_PHASES = [
+  { titre: "Le foncier", duree: "4 à 6 semaines", texte: "On construit le moteur : beaucoup d'endurance facile, une sortie longue qui s'allonge, des côtes et un peu de VMA courte. Le volume monte petit à petit." },
+  { titre: "Le spécifique", duree: "4 à 8 semaines", texte: "On travaille l'allure de la course visée : du seuil, des blocs à allure 10 km, semi ou marathon. Le volume se stabilise, les séances deviennent plus précises." },
+  { titre: "L'affûtage", duree: "1 à 3 semaines", texte: "On baisse le volume de 30 à 50 % en gardant un peu d'intensité (courtes accélérations à allure course). Tu dois arriver au départ fraîche, avec des jambes qui piaffent." },
+  { titre: "La course… puis la récup", duree: "1 à 3 semaines", texte: "Après la course, quelques jours sans courir puis du footing facile. On ne repart pas tout de suite dans une nouvelle prépa." },
+];
+const PREPA_DUREES = [
+  { emoji: "⚡", nom: "5 et 10 km", couleur: "coral", semaines: "8 à 10 semaines", texte: "Avec une base de 3 sorties par semaine et 30 à 40 min de course facile." },
+  { emoji: "🏅", nom: "Semi-marathon", couleur: "yellow", semaines: "10 à 12 semaines", texte: "Avec une base de 3 à 4 sorties par semaine et une sortie longue d'au moins 1 h." },
+  { emoji: "🏃‍♀️", nom: "Marathon", couleur: "mint", semaines: "12 à 16 semaines", texte: "Avec au moins 6 mois à 1 an de course régulière derrière toi, et un semi déjà couru idéalement." },
+];
+const PREPA_IMPREVUS = [
+  { emoji: "🙈", titre: "J'ai raté une séance", texte: "On ne la rattrape pas ! Tu reprends le plan là où il en est. Ne colle jamais deux séances dures l'une après l'autre pour « compenser »." },
+  { emoji: "🤒", titre: "Je suis malade", texte: "La règle du cou : un petit rhume au-dessus du cou, un footing léger est possible si tu te sens bien. Fièvre, courbatures, toux grasse ou mal de ventre : repos total, sans discussion." },
+  { emoji: "📉", titre: "Le plan est trop dur", texte: "Si tu n'arrives pas à tenir les allures plusieurs séances de suite, ce n'est pas toi le problème, c'est le plan (ou ta VMA de référence). Baisse les allures ou recule d'une semaine." },
+  { emoji: "🗓️", titre: "La vie prend toute la place", texte: "Une semaine sans pouvoir courir ? Garde juste la sortie longue et une séance de qualité. C'est mieux que rien, et ça suffit à garder la forme." },
+];
+
+/* ---------- Les sports complémentaires (quand on est blessée) ----------
+   ratio : [min, max] minutes de l'activité pour faire le même « travail cardio » qu'1 minute de course facile.
+   C'est un ordre de grandeur pour garder le moteur, pas une vraie équivalence (aucun sport ne remplace les impacts de la course).
+   ok : pour quelles blessures c'est souvent possible ; attention : quand se méfier. */
+const ALTERNATIVES = [
+  { emoji: "🔄", nom: "L'elliptique", ratio: [1, 1.2], texte: "Le geste ressemble beaucoup à la course, sans les chocs. Facile à trouver dans toutes les salles.",
+    astuce: "Mets de la résistance : sans résistance, on mouline vite sans vraiment travailler.",
+    ok: "Périostite, douleurs de genou légères, reprise après une fracture de fatigue", attention: "Tendinite d'Achille et fasciite plantaire (le pied pousse beaucoup)" },
+  { emoji: "🚴‍♀️", nom: "Le vélo (route ou appart)", ratio: [1.5, 2], texte: "Super pour le cardio et les cuisses. Les jambes ne portent pas ton poids, donc il en faut plus pour le même effet.",
+    astuce: "Pour une sortie longue de 1 h, prévois 1 h 30 à 2 h de vélo. Pour le fractionné, garde la même structure et cherche le même essoufflement.",
+    ok: "Périostite, fracture de fatigue du pied ou du tibia, fasciite plantaire", attention: "Syndrome de l'essuie-glace (TFL) et douleurs à l'avant du genou : règle bien la hauteur de selle" },
+  { emoji: "🚣‍♀️", nom: "Le rameur", ratio: [1, 1.3], texte: "Il fait travailler tout le corps et monte bien le cardio. Idéal pour les séances courtes et intenses.",
+    astuce: "La poussée vient des jambes, puis le dos, puis les bras. Sans technique, c'est le dos qui trinque.",
+    ok: "Blessures du pied et de la cheville", attention: "Douleurs lombaires, genou douloureux en flexion" },
+  { emoji: "🏊‍♀️", nom: "La natation", ratio: [1.5, 2], texte: "Zéro impact et un vrai repos pour les jambes. Mais ça dépend beaucoup de ta technique : si tu nages mal, tu t'épuises sans travailler le cardio.",
+    astuce: "Le crawl avec un pull-buoy (le flotteur entre les cuisses) laisse les jambes complètement au repos.",
+    ok: "Toutes les blessures des jambes", attention: "Évite la brasse si tu as mal au genou ou à la hanche" },
+  { emoji: "⛰️", nom: "La marche en côte (ou tapis incliné)", ratio: [1.2, 1.5], texte: "Marcher vite sur un tapis incliné à 10-15 % : ça monte le cardio sans les chocs de la course. Parfait pour une reprise.",
+    astuce: "Ne te tiens pas aux barres du tapis, sinon ça ne sert presque à rien.",
+    ok: "Reprise après une périostite ou une fracture de fatigue", attention: "Tendinite d'Achille et mollets (la pente les étire beaucoup)" },
+];
+const ALTERNATIVES_REGLES = [
+  { emoji: "🚦", titre: "La règle d'or", texte: "Aucune douleur pendant, et rien de pire le lendemain. Si ça fait mal, ce n'est pas le bon sport pour cette blessure, change." },
+  { emoji: "🩺", titre: "Demande à ton kiné", texte: "C'est lui ou ton médecin qui sait ce que ta blessure supporte." },
+  { emoji: "🎯", titre: "Garde ta semaine", texte: "Remplace séance par séance : ton fractionné devient un fractionné sur vélo, ta sortie longue une longue sortie à vélo. Tu gardes le rythme et le moral." },
+  { emoji: "🧘‍♀️", titre: "Et le renfo continue", texte: "Tout ce qui ne fait pas mal reste permis : gainage, haut du corps, et souvent même le renfo de la zone blessée (c'est même lui qui la soigne)." },
+];
+
+/* ---------- La piste d'athlé (onglet Je débute) ---------- */
+const PISTE_INFOS = [
+  { emoji: "📏", titre: "Un tour = 400 m", texte: "Mais seulement dans le couloir 1, celui de la corde (à l'intérieur). Chaque couloir vers l'extérieur ajoute environ 7,5 m par tour : au couloir 8, un tour fait presque 453 m !" },
+  { emoji: "↩️", titre: "On tourne à gauche", texte: "Sur toutes les pistes du monde, on court dans le sens inverse des aiguilles d'une montre. La corde est toujours à ta gauche." },
+  { emoji: "📍", titre: "Les repères", texte: "La ligne d'arrivée sert de départ pour compter tes tours. Les lignes droites font environ 100 m et les virages aussi : parfait pour faire des 200 m ou des 100 m." },
+  { emoji: "⌚", titre: "Et ta montre ?", texte: "Le GPS se perd dans les virages et te donne souvent trop de distance. Sur la piste, fais confiance aux tours et utilise le mode « piste » de ta montre si elle en a un." },
+];
+const PISTE_REGLES = [
+  { emoji: "🏎️", titre: "Les couloirs intérieurs, pour aller vite", texte: "Les couloirs 1 et 2 sont pour celles et ceux qui font leurs fractions. Tu t'échauffes ou tu récupères ? Va dans les couloirs extérieurs." },
+  { emoji: "🛑", titre: "Ne t'arrête jamais dans le couloir 1", texte: "Fin de ta fraction ? Continue quelques mètres et décale-toi vers l'extérieur avant de ralentir, en regardant derrière toi. Quelqu'un arrive peut-être à fond." },
+  { emoji: "📣", titre: "« Piste ! »", texte: "Quand quelqu'un crie « piste » ou « couloir » derrière toi, c'est qu'il arrive vite : décale-toi à droite sans faire d'écart brusque. Et tu peux le crier aussi." },
+  { emoji: "👀", titre: "Regarde avant de traverser", texte: "Comme une route : on regarde à gauche (d'où arrivent les coureurs) avant de traverser la piste. Et on ne stationne pas dessus pour discuter." },
+  { emoji: "🥏", titre: "Attention à la pelouse", texte: "Au milieu, il y a parfois des lanceurs de javelot, de disque ou de poids. Ne coupe jamais par la pelouse et ne t'y pose pas pour tes étirements si ça lance." },
+  { emoji: "👟", titre: "Pas besoin de pointes", texte: "Tes chaussures de route habituelles sont parfaites. Les pointes, c'est pour plus tard (et pas toutes les pistes les acceptent)." },
+  { emoji: "🎧", titre: "Une oreille libre", texte: "Musique pas trop fort, ou un seul écouteur : tu dois entendre quand on te demande le passage." },
+  { emoji: "🤝", titre: "Les clubs sont prioritaires", texte: "Pendant leurs créneaux, les clubs ont souvent la priorité sur les couloirs intérieurs. Pour être tranquille, vise les heures creuses (midi, ou tôt le matin)." },
+];
+const PISTE_PARIS = "À Paris, certains stades municipaux ont des créneaux en accès libre et gratuits pour les particuliers. Cherche le nom du stade le plus proche de chez toi sur paris.fr pour connaître ses horaires.";
+
 /* ---------- Les univers du site ----------
    Chaque univers = une tuile sur l'accueil et une page à part.
    rubriques : [id de la rubrique ou du sous-titre, nom de l'onglet], dans l'ordre d'affichage.
@@ -802,12 +896,12 @@ const PARIS_PRATIQUE = [
 const UNIVERS = [
   { id: "bons-plans", emoji: "🐭", nom: "Matos & bons plans", texte: "Mes favoris, le comparateur de gels et électrolytes, et les réductions", couleur: "t-lilac",
     rubriques: [["matos", "Mes favoris"], ["gels", "Comparateur gels"], ["reducs", "Réductions"]] },
-  { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Les grands principes, les plans, les séances types, l'échauffement, la technique et tous les calculateurs", couleur: "t-coral",
-    rubriques: [["principes", "Les principes"], ["plans", "Plans & applis"], ["plannings", "Semaine type"], ["vma", "Allures VMA"], ["predict", "Prédicteur"], ["seances", "Séances types"], ["echauffement", "Échauffement"], ["technique", "Technique"], ["progression", "Règle des 10 %"], ["coach", "Prendre un coach"]] },
+  { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Les grands principes, construire sa prépa, les séances types, la récup, les sports complémentaires et tous les calculateurs", couleur: "t-coral",
+    rubriques: [["principes", "Les principes"], ["prepa", "Construire sa prépa"], ["plans", "Plans & applis"], ["plannings", "Semaine type"], ["vma", "Allures VMA"], ["predict", "Prédicteur"], ["seances", "Séances types"], ["echauffement", "Échauffement"], ["technique", "Technique"], ["progression", "Règle des 10 %"], ["recup", "Récup & fatigue"], ["alternatives", "Sports complémentaires"], ["coach", "Prendre un coach"]] },
   { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Nutrition, calcul des glucides, temps de passage et sac de la veille", couleur: "t-lime",
     rubriques: [["nutrition", "Nutrition"], ["glucides", "Calcul glucides"], ["passage", "Temps de passage"], ["sac", "Sac de la veille"]] },
-  { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Le kit, un programme de 0 à 30 minutes et les règles d'or pour te lancer", couleur: "t-yellow",
-    rubriques: [["starter", "Les essentiels"], ["glossaire", "Le glossaire"]] },
+  { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Le kit, un programme de 0 à 30 minutes, les règles de la piste et le glossaire pour te lancer", couleur: "t-yellow",
+    rubriques: [["starter", "Les essentiels"], ["piste", "La piste"], ["glossaire", "Le glossaire"]] },
   { id: "paris", emoji: "📍", nom: "Bouger à Paris", texte: "Mes cours de sport préférés, les fontaines et les toilettes", couleur: "t-sky",
     rubriques: [["cours", "Cours de sport"], ["paris-pratique", "Eau & toilettes"]] },
   { id: "sante", emoji: "🔬", nom: "Santé & science", texte: "SOS blessure et la science de la perf", couleur: "t-mint",

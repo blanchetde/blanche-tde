@@ -1073,6 +1073,62 @@ $("#starter-paris").innerHTML = PARIS_PRATIQUE.map((p) => `
   if (typeof GAMMES !== "undefined") remplir("gammes", GAMMES);
   if (typeof ECHAUFFEMENT_SITUATIONS !== "undefined") remplir("echauffement-situations", ECHAUFFEMENT_SITUATIONS);
   if (typeof TECHNIQUE !== "undefined") remplir("technique-list", TECHNIQUE);
+
+  // Construire sa prépa
+  if (typeof PREPA_PHASES !== "undefined") $("#prepa-phases").innerHTML = PREPA_PHASES.map((e) => `
+    <li><div><b>${esc(e.titre)}</b><span class="warmup-duree">${esc(e.duree)}</span></div><p>${esc(e.texte)}</p></li>`).join("");
+  if (typeof PREPA_DUREES !== "undefined") $("#prepa-durees").innerHTML = PREPA_DUREES.map((d) => `
+    <div class="zone t-${d.couleur}">
+      <div class="pace-head"><b>${d.emoji} ${esc(d.nom)}</b><span class="pct">${esc(d.semaines)}</span></div>
+      <p>${esc(d.texte)}</p>
+    </div>`).join("");
+  remplir("prepa-imprevus", typeof PREPA_IMPREVUS !== "undefined" ? PREPA_IMPREVUS : undefined);
+
+  // Récup & fatigue
+  remplir("recup-piliers", typeof RECUP_PILIERS !== "undefined" ? RECUP_PILIERS : undefined);
+  remplir("fatigue-signes", typeof FATIGUE_SIGNES !== "undefined" ? FATIGUE_SIGNES : undefined);
+  remplir("fatigue-quoi", typeof FATIGUE_QUOI_FAIRE !== "undefined" ? FATIGUE_QUOI_FAIRE : undefined);
+  if (typeof RED_S !== "undefined") $("#red-s").textContent = RED_S;
+
+  // La piste
+  remplir("piste-infos", typeof PISTE_INFOS !== "undefined" ? PISTE_INFOS : undefined);
+  remplir("piste-regles", typeof PISTE_REGLES !== "undefined" ? PISTE_REGLES : undefined);
+  if (typeof PISTE_PARIS !== "undefined") $("#piste-paris").textContent = `📍 ${PISTE_PARIS}`;
+})();
+
+/* ---------- Sports complémentaires : liste + calculateur ---------- */
+(() => {
+  if (typeof ALTERNATIVES === "undefined") return;
+  const chiffre = (n) => String(n).replace(".", ",");
+  const ratioTxt = (r) => (r[0] === r[1] ? `× ${chiffre(r[0])}` : `× ${chiffre(r[0])} à ${chiffre(r[1])}`);
+  $("#alt-list").innerHTML = ALTERNATIVES.map((a) => `
+    <div class="tip"><span class="em">${a.emoji}</span><div>
+      <b>${esc(a.nom)} <span class="alt-ratio">${ratioTxt(a.ratio)}</span></b>
+      <p>${esc(a.texte)}</p>
+      <p>🐭 ${esc(a.astuce)}</p>
+      <p class="alt-ok">✅ ${esc(a.ok)}</p>
+      <p class="alt-warn">⚠️ ${esc(a.attention)}</p>
+    </div></div>`).join("");
+  if (typeof ALTERNATIVES_REGLES !== "undefined") $("#alt-regles").innerHTML = ALTERNATIVES_REGLES.map((t) => `
+    <div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p></div></div>`).join("");
+
+  const sport = $("#alt-sport"), min = $("#alt-min");
+  sport.innerHTML = ALTERNATIVES.map((a, i) => `<option value="${i}">${a.emoji} ${esc(a.nom)}</option>`).join("");
+  const r = reglages.alternatives;
+  if (r) { if (ALTERNATIVES[r.sport]) sport.value = r.sport; if (Number(r.min) > 0) min.value = r.min; }
+  const arrondi = (n) => Math.max(5, Math.round(n / 5) * 5);
+  function render() {
+    const a = ALTERNATIVES[sport.value] || ALTERNATIVES[0];
+    const m = Math.min(300, Math.max(5, Number(min.value) || 60));
+    const lo = arrondi(m / a.ratio[1]), hi = arrondi(m / a.ratio[0]);
+    $("#alt-stats").innerHTML = [
+      ["Ça remplace environ", lo === hi ? `${lo} min de course` : `${lo} à ${hi} min de course`],
+      ["Pour 1 min de course", `${ratioTxt(a.ratio).replace("× ", "")} min`],
+    ].map(([l, v]) => `<div class="pstat"><small>${l}</small><b>${v}</b></div>`).join("");
+    garder("alternatives", { sport: sport.value, min: min.value });
+  }
+  [sport, min].forEach((el) => el.addEventListener("input", render));
+  render();
 })();
 
 /* ---------- Liens rapides (LIENS_RAPIDES dans content.js) ---------- */
