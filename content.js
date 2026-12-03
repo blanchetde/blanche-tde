@@ -31,7 +31,7 @@ const PLANS_GRATUITS = [
 /* ---------- Les applis de plans d'entraînement ----------
    prix : ce qu'on affiche dans l'étiquette (ex. "Gratuit", "Payant"). avis : ton avis (facultatif). */
 const APPLIS_PLANS = [
-  { nom: "Kotcha", prix: "7 jours gratuits, puis payant", texte: "L'appli de coaching cofondée par Kilian Jornet et Eliud Kipchoge : un plan du 10 km au marathon et au trail, qui se réajuste si tu rates une séance.", url: "https://www.kotcha.com/fr", avis: "" },
+  { nom: "Kotcha", prix: "1 mois gratuit avec mon code blanchou", texte: "Appli française de coaching, cofondée par Kilian Jornet et Eliud Kipchoge : un plan du 10 km au marathon et au trail, qui se réajuste si tu rates une séance.", url: "https://www.kotcha.com/fr", avis: "" },
   { nom: "Garmin Coach", prix: "Gratuit avec une Garmin", texte: "Des plans du 5 km au semi qui s'ajustent à tes séances, directement dans Garmin Connect et sur ta montre.", url: "https://www.garmin.com/fr-FR/garmin-coach/", avis: "" },
   { nom: "COROS", prix: "Gratuit avec une COROS", texte: "Des plans tout faits à charger dans l'appli COROS, qui envoie chaque séance sur ta montre.", url: "https://www.coros.com/", avis: "" },
   { nom: "Polar", prix: "Gratuit avec une Polar", texte: "Le programme de course de Polar Flow construit un plan selon ton objectif et ta date de course.", url: "https://www.polar.com/fr/", avis: "" },
@@ -56,6 +56,7 @@ const COACH_OPTIONS = [
    { marque: "Nom de la marque", code: "BLANCHE10", reduc: "-10 %", desc: "Sur toute la boutique", lien: "https://..." },
    Tant que la liste est vide, seules les astuces s'affichent. */
 const CODES_PROMO = [
+  { marque: "Kotcha", code: "blanchou", reduc: "1 mois offert", desc: "Pour tester l'appli de coaching", lien: "https://www.kotcha.com/fr" },
 ];
 
 const ASTUCES_REDUC = [
@@ -64,6 +65,8 @@ const ASTUCES_REDUC = [
   { emoji: "♻️", titre: "La seconde main", texte: "Vinted et les rayons « seconde vie » des magasins de sport, parfaits pour le textile et le vélo." },
   { emoji: "💳", titre: "Les cartes de fidélité", texte: "Gratuites dans la plupart des enseignes sport : points, offres d'anniversaire, ventes privées." },
   { emoji: "🎟️", titre: "Les cours d'essai", texte: "Presque toutes les salles offrent un premier cours gratuit ou à prix réduit." },
+  { emoji: "🏢", titre: "Ton CE (ou CSE)", texte: "Regarde la plateforme de ton comité d'entreprise : réductions sur les marques de sport, billets, abonnements de salle et parfois même les dossards." },
+  { emoji: "🎓", titre: "Si t'es étudiant·e", texte: "Inscris-toi sur Student Beans et UNiDAYS : beaucoup de marques de running y ont des codes étudiants.", liens: [["Student Beans", "https://www.studentbeans.com/fr"], ["UNiDAYS", "https://www.myunidays.com/FR/fr-FR"]] },
 ];
 
 /* ---------- Mes cours préférés à Paris ---------- */
@@ -95,8 +98,16 @@ const MATOS = [
   { cat: "Chaussures", nom: "ASICS Superblast 3", usage: "Sorties longues", pourquoi: "", prix: "", photo: "photos/asicssuperblast3.webp", lien: "#" },
   { cat: "Chaussures", nom: "Saucony Endorphin Azura", usage: "Fractionné et seuil", pourquoi: "", prix: "", photo: "photos/sauconyazura.jpeg", lien: "#" },
   { cat: "Chaussures", nom: "adidas Adizero Adios Pro 4", usage: "Les jours de course", pourquoi: "", prix: "", photo: "photos/adidasadiospro4.jpg", lien: "#" },
-  { cat: "Mon short préféré", nom: "On Performance Tights", usage: "", pourquoi: "", prix: "", photo: "photos/onshorts.avif", lien: "#" },
-  { cat: "Ma brassière préférée", nom: "Brassière Hoka", usage: "", pourquoi: "", prix: "", photo: "photos/hokabrassiere.webp", lien: "#" },
+  { cat: "Mon short préféré", nom: "On Performance Tights Shorts", usage: "", pourquoi: "", prix: "", photo: "photos/onshorts.avif", lien: "#" },
+  { cat: "Ma brassière préférée", nom: "Brassière Hoka Race Day", usage: "", pourquoi: "", prix: "", photo: "photos/hokabrassiere.webp", lien: "#" },
+];
+
+/* ---------- Ma nutrition préférée ----------
+   pourquoi, photo et lien sont facultatifs (photo : "photos/xxx.jpg"). */
+const NUTRITION_FAV = [
+  { type: "Électrolytes", emoji: "💧", marque: "60 pourcent", nom: "Électrolytes citron", pourquoi: "", photo: "", lien: "#" },
+  { type: "Gel", emoji: "⚡", marque: "TA Energy", nom: "Gel Salted Raspberry", pourquoi: "", photo: "", lien: "#" },
+  { type: "Gommes", emoji: "🍬", marque: "TA Energy", nom: "Gommes Citron Margarita", pourquoi: "", photo: "", lien: "#" },
 ];
 
 /* ---------- Compètes & chronos ----------
@@ -389,7 +400,7 @@ const GELS = [
     prixNote: "pot de 560 g (environ 14 doses) à 10,99 € chez i-run, indisponible lors du relevé, déc. 2026",
     url: "https://www.i-run.fr/dietetique/Boissons_c1078/Isostar_m170/Isostar-Hydrate-Perform-Citron_Isostar_fiche_17631.html",
     note: "Boisson sucrée : apporte aussi 35 g de glucides, comme un gel en version liquide." },
-  { marque: "60 pourcent", pays: "🇫🇷", paysNom: "France", nom: "Électrolytes citron", sucres: 0, type: "electrolyte", format: "stick pour 500 à 800 ml", glucides: 0, sodium: 550, cafeine: 0, kcal: null, prix: 1.30,
+  { marque: "60 pourcent", pays: "🇫🇷", paysNom: "France", nom: "Électrolytes citron", favori: true, sucres: 0, type: "electrolyte", format: "stick pour 500 à 800 ml", glucides: 0, sodium: 550, cafeine: 0, kcal: null, prix: 1.30,
     potassium: 500, magnesium: 80,
     prixNote: "boîte de 30 sticks à 39 € sur 60pourcent.com (1,43 € le stick par 7), déc. 2026",
     url: "https://60pourcent.com/products/electrolytes-hydratation",
@@ -574,8 +585,8 @@ const UNIVERS = [
     rubriques: [["sos", "SOS blessure"], ["science", "La science"]] },
   { id: "paris", emoji: "🗼", nom: "Bouger à Paris", texte: "Mes cours de sport préférés, les fontaines et les toilettes", couleur: "t-sky",
     rubriques: [["cours", "Cours de sport"], ["paris-pratique", "Eau & toilettes"]] },
-  { id: "bons-plans", emoji: "🐭", nom: "Matos & bons plans", texte: "Mon matos, le comparateur de gels et électrolytes, et les réductions", couleur: "t-lilac",
-    rubriques: [["matos", "Mon matos"], ["gels", "Comparateur gels"], ["reducs", "Réductions"]] },
+  { id: "bons-plans", emoji: "🐭", nom: "Matos & bons plans", texte: "Mes favoris, le comparateur de gels et électrolytes, et les réductions", couleur: "t-lilac",
+    rubriques: [["matos", "Mes favoris"], ["gels", "Comparateur gels"], ["reducs", "Réductions"]] },
 ];
 
 /* ---------- Mes playlists Spotify ----------

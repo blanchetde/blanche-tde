@@ -785,3 +785,5 @@ html:has(body.in-u) { scroll-padding-top: 124px; }
   display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 99px;
   border: 1.5px solid var(--ink); background: var(--yellow); font-size: 11px; font-weight: 700; vertical-align: 2px;
 }
+.gel-badges .b-fav { background: var(--pink); }
+.tip .card-link + .card-link { margin-left: 14px; }

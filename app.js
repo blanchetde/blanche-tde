@@ -100,7 +100,7 @@ $("#codes-list").addEventListener("click", async (e) => {
 });
 
 $("#tips-list").innerHTML = ASTUCES_REDUC.map((t) => `
-  <div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p></div></div>`).join("");
+  <div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p>${(t.liens || []).map(([nom, url]) => link(url, nom)).join(" ")}</div></div>`).join("");
 
 /* ---------- Cours ---------- */
 const stars = (n) => [1, 2, 3, 4, 5].map((i) => `<span class="${i <= n ? "" : "off"}">⭐</span>`).join("");
@@ -182,6 +182,17 @@ $("#matos-list").innerHTML = MATOS.map((m) => {
     ${link(m.lien, "Voir le produit")}
   </article>`;
 }).join("");
+
+/* ---------- Ma nutrition préférée ---------- */
+$("#nutri-fav").innerHTML = NUTRITION_FAV.map((n) => `
+  <article class="card fav">
+    <div class="matos-photo">${n.photo ? `<img src="${esc(n.photo)}" alt="${esc(n.nom)}" loading="lazy">` : n.emoji}</div>
+    <div class="meta"><span class="t-pink">💖 ${esc(n.type)}</span></div>
+    <h3>${esc(n.nom)}</h3>
+    <p><b>${esc(n.marque)}</b></p>
+    ${n.pourquoi ? `<p class="quote">${esc(n.pourquoi)}</p>` : ""}
+    ${link(n.lien, "Voir le produit")}
+  </article>`).join("");
 
 /* ---------- Objectifs : ligne du temps ---------- */
 const jour = (d) => new Date(d + "T00:00:00");
@@ -526,7 +537,7 @@ function noteNutri(g) {
     $("#gel-list").innerHTML = liste.map((g, i) => {
       const r = ratio(g), { note, raisons } = notes.get(g);
       const stat = (l, v, u) => `<div><small>${l}</small><b>${v != null ? `${fmt(v)}${u}` : "–"}</b></div>`;
-      const badges = [note === topNutri ? `<span class="best b-nutri">💪 Top nutrition</span>` : "", g === topPrix ? `<span class="best">🐭 Meilleur prix</span>` : ""].join("");
+      const badges = [note === topNutri ? `<span class="best b-nutri">💪 Top nutrition</span>` : "", g === topPrix ? `<span class="best">🐭 Meilleur prix</span>` : "", g.favori ? `<span class="best b-fav">💖 Mon choix</span>` : ""].join("");
       const stats = g.type === "electrolyte"
         ? stat("Prix", g.prix != null ? euro(g.prix) : null, "") + stat("Sodium", g.sodium, " mg") + stat("Potassium", g.potassium, " mg") + stat("Magnésium", g.magnesium, " mg")
         : stat("Prix", g.prix != null ? euro(g.prix) : null, "") + stat("Glucides", g.glucides, " g") + stat("Sodium", g.sodium, " mg") + stat("Kcal", g.kcal, "");
