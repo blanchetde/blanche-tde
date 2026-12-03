@@ -257,7 +257,7 @@ if (runs.length) {
   const tri = COMPETES.filter((c) => !c.km).map((c) => `<li><span>${c.sport === "Triathlon" ? "🏊‍♀️" : "🏅"} ${esc(c.nom)} · ${esc(c.date)}</span><b>${esc(c.chrono)}</b></li>`).join("");
   $("#progress").innerHTML = `
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Progression de l'allure au km. ${esc(resume)}">
-      <text x="${L}" y="14" class="ax">min/km · plus c'est haut, plus c'est rapide ⚡</text>
+      <text x="${L}" y="14" class="ax">min/km</text>
       ${grid.join("")}${line}${dots}
     </svg>
     <div class="legend"><span><i style="background:var(--lime);border-color:var(--ink)"></i>10 km</span><span><i style="background:var(--lilac);border-color:var(--accent)"></i>Semi</span></div>

@@ -5,7 +5,7 @@
 const SITE = {
   prenom: "Blanche",
   insta: "blanche.tde",
-  accroche: "Toutes mes astuces de sport, et mes bons plans de gros rat : je ne laisse jamais passer une occasion d'économiser.",
+  accroche: "Toutes mes astuces de sport et mes bons plans de gros rat : je ne laisse jamais passer une occasion d'économiser.",
   photo: "photos/profil.jpg",
   sports: ["🏃‍♀️ Course", "🔥 Hyrox", "🚲 Vélo", "🏅 Duathlon"],
   palette: "bonbon", // autres choix : lavande, myrtille, pistache, abricot, rose, sunset, matcha, ocean, pop
@@ -16,7 +16,7 @@ const PLANS_GRATUITS = [
   {
     nom: "Decathlon Coach", type: "Appli + site", sport: "Course / multi",
     desc: "100 % gratuit : des plans du 5 km au marathon, du débutant à l'expert, et aussi VMA, reprise, tapis ou trail.",
-    auteur: "Philippe Propage", auteurBio: "",
+    auteur: "Philippe Propage", auteurBio: "10 ans en équipe de France de trail, de 2009 à 2019.",
     lien: "https://www.decathloncoach.com/fr/home/coaching/programs/sport", avis: "",
   },
   {
@@ -416,10 +416,11 @@ const GELS = [
 ];
 
 /* ---------- À propos ---------- */
+/* Idées pour plus tard : comment tu as commencé à courir, pourquoi l'Hyrox et le cycling,
+   ce que le sport t'apporte, ton prochain objectif, et pourquoi « Master Ratz ».
+   Un paragraphe par ligne entre guillemets. */
 const A_PROPOS = [
-  "À REMPLIR : comment tu as commencé à courir.",
-  "Pourquoi l'Hyrox et le cycling, ce que le sport t'apporte, ton prochain objectif...",
-  "Et pourquoi « Master Ratz » : parce qu'on peut bien s'équiper et bien s'entraîner sans se ruiner.",
+  "TODO",
 ];
 
 /* ---------- Plannings d'entraînement ----------
