@@ -574,18 +574,18 @@ const PARIS_PRATIQUE = [
    rubriques : [id de la rubrique ou du sous-titre, nom de l'onglet], dans l'ordre d'affichage.
    Les rubriques qui ne sont dans aucun univers restent sur l'accueil (objectifs, chronos, histoire). */
 const UNIVERS = [
-  { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Le kit, un programme de 0 à 30 minutes et les règles d'or pour te lancer", couleur: "t-yellow",
-    rubriques: [["starter", "Les essentiels"]] },
-  { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Plans et applis, semaine type, allures VMA, prédicteur, règle des 10 % et coach", couleur: "t-coral",
-    rubriques: [["plans", "Plans & applis"], ["plannings", "Semaine type"], ["vma", "Allures VMA"], ["predict", "Prédicteur"], ["progression", "Règle des 10 %"], ["coach", "Prendre un coach"]] },
-  { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Nutrition, calcul des glucides et sac de la veille", couleur: "t-lime",
-    rubriques: [["jourj", "Nutrition"], ["glucides", "Calcul glucides"], ["sac", "Sac de la veille"]] },
-  { id: "sante", emoji: "🩹", nom: "Santé & science", texte: "SOS blessure et la science de la perf", couleur: "t-mint",
-    rubriques: [["sos", "SOS blessure"], ["science", "La science"]] },
-  { id: "paris", emoji: "🗼", nom: "Bouger à Paris", texte: "Mes cours de sport préférés, les fontaines et les toilettes", couleur: "t-sky",
-    rubriques: [["cours", "Cours de sport"], ["paris-pratique", "Eau & toilettes"]] },
   { id: "bons-plans", emoji: "🐭", nom: "Matos & bons plans", texte: "Mes favoris, le comparateur de gels et électrolytes, et les réductions", couleur: "t-lilac",
     rubriques: [["matos", "Mes favoris"], ["gels", "Comparateur gels"], ["reducs", "Réductions"]] },
+  { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Plans et applis, semaine type, allures VMA, prédicteur, règle des 10 % et coach", couleur: "t-coral",
+    rubriques: [["plans", "Plans & applis"], ["plannings", "Semaine type"], ["vma", "Allures VMA"], ["predict", "Prédicteur"], ["progression", "Règle des 10 %"], ["coach", "Prendre un coach"]] },
+  { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Calcul des glucides, nutrition et sac de la veille", couleur: "t-lime",
+    rubriques: [["glucides", "Calcul glucides"], ["nutrition", "Nutrition"], ["sac", "Sac de la veille"]] },
+  { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Le kit, un programme de 0 à 30 minutes et les règles d'or pour te lancer", couleur: "t-yellow",
+    rubriques: [["starter", "Les essentiels"]] },
+  { id: "paris", emoji: "🗼", nom: "Bouger à Paris", texte: "Mes cours de sport préférés, les fontaines et les toilettes", couleur: "t-sky",
+    rubriques: [["cours", "Cours de sport"], ["paris-pratique", "Eau & toilettes"]] },
+  { id: "sante", emoji: "🩹", nom: "Santé & science", texte: "SOS blessure et la science de la perf", couleur: "t-mint",
+    rubriques: [["sos", "SOS blessure"], ["science", "La science"]] },
 ];
 
 /* ---------- Mes playlists Spotify ----------

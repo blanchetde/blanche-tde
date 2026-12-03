@@ -387,6 +387,30 @@ $("#pred-dist").addEventListener("click", (e) => {
   renderPredict();
 });
 ["#pred-h", "#pred-m", "#pred-s"].forEach((id) => $(id).addEventListener("input", renderPredict));
+/* VMA estimée depuis un temps au 10 km (même calcul que le prédicteur) */
+(() => {
+  const pct10 = DISTANCES.find((x) => Math.abs(x.d - 10) < 0.01).pctVma;
+  const HINTS = {
+    vma: "Tu ne connais pas ta VMA ? Entre ton temps au 10 km juste au-dessus, ou fais le test plus bas 👇",
+    "10k": `Estimation : on considère qu'un 10 km se court à environ ${pct10} % de la VMA. Ajuste avec + et − si besoin.`,
+  };
+  function depuis10k() {
+    const t = (+$("#vma10-m").value || 0) * 60 + (+$("#vma10-s").value || 0);
+    if (t < 25 * 60 || t > 120 * 60) return;
+    setVma((10 / (t / 3600)) / (pct10 / 100));
+  }
+  $("#vma-mode").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const m = b.dataset.m;
+    $("#vma-mode").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+    $("#vma-10k").hidden = m !== "10k";
+    $("#vma-label").textContent = m === "10k" ? "Ma VMA estimée" : "Ma VMA";
+    $("#vma-hint").textContent = HINTS[m];
+    if (m === "10k") depuis10k();
+  });
+  ["#vma10-m", "#vma10-s"].forEach((id) => $(id).addEventListener("input", depuis10k));
+})();
 $("#pred-vma").addEventListener("click", (e) => {
   if (!e.target.closest("#pred-use") || !vmaEstimee) return;
   setVma(vmaEstimee);
@@ -730,7 +754,7 @@ $("#starter-paris").innerHTML = PARIS_PRATIQUE.map((p) => `
 /* ---------- Univers : accueil + une page par univers (navigation par #ancre) ---------- */
 (() => {
   const main = $("main");
-  const hub = $("#univers");
+  const hub = $("#themes");
   const titreBase = document.title;
 
   // Tuiles de l'accueil
@@ -746,7 +770,7 @@ $("#starter-paris").innerHTML = PARIS_PRATIQUE.map((p) => `
     const autres = UNIVERS.filter((x) => x !== u);
     page.innerHTML = `
       <div class="u-head">
-        <a href="#univers" class="u-back">← Accueil</a>
+        <a href="#themes" class="u-back">← Accueil</a>
         <h1 class="u-title"><span class="u-emoji ${u.couleur}">${u.emoji}</span>${esc(u.nom)}</h1>
         <p class="u-text">${esc(u.texte)}</p>
       </div>
@@ -755,7 +779,7 @@ $("#starter-paris").innerHTML = PARIS_PRATIQUE.map((p) => `
       </nav>
       <div class="u-body"></div>
       <div class="u-foot">
-        <h3 class="sub">Les autres univers</h3>
+        <h3 class="sub">Les autres thèmes</h3>
         <div class="tiles u-more">${autres.map((x) => `<a href="#${x.id}" class="tile ${x.couleur}"><b>${x.emoji}</b><span>${esc(x.nom)}</span></a>`).join("")}</div>
       </div>`;
     const body = page.querySelector(".u-body");

@@ -787,3 +787,9 @@ html:has(body.in-u) { scroll-padding-top: 124px; }
 }
 .gel-badges .b-fav { background: var(--pink); }
 .tip .card-link + .card-link { margin-left: 14px; }
+
+/* ---------- VMA : choix VMA ou temps au 10 km ---------- */
+.vma-mode { margin-bottom: 12px; }
+.vma-mode button { flex: 1; }
+.vma-10k { margin-bottom: 12px; }
+.vma-10k .time-row { margin-top: 6px; }
