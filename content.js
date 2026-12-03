@@ -113,6 +113,28 @@ const GLOSSAIRE = [
   { mot: "Zones", def: "Les niveaux d'intensité (de 1 très facile à 5 très dur), basés sur ta FC max ou ta VMA, pour savoir à quelle allure courir chaque séance." },
 ];
 
+/* ---------- Encadré « pourquoi des gels ? » (onglet Gels du comparateur) ---------- */
+const GELS_INFO = {
+  titre: "⚡ Pourquoi un gel pendant la course ?",
+  pourquoi: "Ton corps stocke des glucides dans les muscles et le foie (le glycogène), de quoi tenir environ 1 h 30 à 2 h à allure soutenue. Ensuite, sans apport, tu ralentis fortement : c'est le « mur ». Un gel, c'est juste du sucre concentré, facile à avaler en courant.",
+  besoin: [
+    "Tu cours plus de 1 h 15 à 1 h 30 à allure soutenue",
+    "Tu prépares un semi, un marathon, un trail ou une longue sortie",
+    "Tu pars avec un petit-déjeuner léger, ou tu enchaînes plusieurs séances",
+  ],
+  pasBesoin: [
+    "Tes sorties durent moins d'1 h : tes réserves suffisent",
+    "Tu fais un footing facile et court",
+    "Tu préfères une alternative (compote, dattes, pâtes de fruits) : le corps ne fait pas la différence",
+  ],
+  science: [
+    "Les repères habituels : 30 à 60 g de glucides par heure, et jusqu'à 90 g par heure dans les efforts très longs, avec un mélange glucose + fructose et un estomac entraîné.",
+    "Un gel n'a rien de magique : du sucre en compote ou en bonbon marche aussi. Ce que tu paies, c'est surtout le côté pratique, la texture et le dosage.",
+    "Avec un gel classique, bois quelques gorgées d'eau pour mieux le digérer. Et teste toujours tes gels à l'entraînement : l'estomac s'habitue, rien de nouveau le jour J !",
+  ],
+  note: "Ce sont des repères généraux, pas un avis médical ou diététique personnalisé.",
+};
+
 /* ---------- Encadré « pourquoi des électrolytes ? » (onglet Électrolytes du comparateur) ---------- */
 const ELECTROLYTES_INFO = {
   titre: "💧 Pourquoi des électrolytes ?",
@@ -210,6 +232,7 @@ const RECORDS = [
    objectif : le chrono visé (facultatif). avec : club ou partenaire (facultatif).
    aConfirmer : true si ta participation n'est pas encore sûre. */
 const OBJECTIFS = [
+  { nom: "Hyrox Double Women", date: "2026-12-13", sport: "Hyrox", avec: "", objectif: "" },
   { nom: "10 km de Montmartre", date: "2027-01-24", sport: "Course", avec: "Kotcha", objectif: "", debutPrepa: "2026-12-07" },
   { nom: "10 km du Bois de Vincennes", date: "2027-01-31", sport: "Course", avec: "", objectif: "", debutPrepa: "2026-12-07" },
   { nom: "Semi de la RATP", date: "2027-03-14", sport: "Course", avec: "", objectif: "", debutPrepa: "2026-12-07" },
@@ -277,6 +300,67 @@ const TECHNIQUE = [
   { emoji: "💪", titre: "Les bras", texte: "Coudes à environ 90°, les bras vont d'avant en arrière, pas en travers du corps. Mains relâchées, comme si tu tenais une chips sans la casser." },
   { emoji: "😌", titre: "Le relâchement", texte: "Épaules basses, mâchoire et visage détendus. Toute tension inutile, c'est de l'énergie perdue. Quand ça devient dur, pense « relâche les épaules »." },
   { emoji: "👀", titre: "Le regard", texte: "Loin devant, à 10-20 m, pas sur tes pieds ni sur ta montre. La tête reste dans l'axe du dos." },
+];
+
+/* ---------- Cardio & sensations ----------
+   ZONES_CARDIO : les 5 zones de fréquence cardiaque, calculées avec la méthode de Karvonen.
+   min / max : pourcentage de la FC de réserve (FC max − FC repos). Tu peux ajuster les fourchettes.
+   rpe : l'effort ressenti sur 10. vma : l'équivalent en % de VMA, juste pour info. */
+const ZONES_CARDIO = [
+  { nom: "Z1 · Récup", emoji: "😴", min: 50, max: 60, couleur: "sky", rpe: "2-3/10", vma: "< 65 % VMA", usage: "Footing de récup, retour au calme, échauffement. Ça paraît presque trop lent : c'est normal." },
+  { nom: "Z2 · Endurance", emoji: "🌿", min: 60, max: 70, couleur: "mint", rpe: "3-4/10", vma: "65-75 % VMA", usage: "Le cœur de ton entraînement : footings et sorties longues. Tu peux parler en phrases complètes." },
+  { nom: "Z3 · Tempo", emoji: "🏃‍♀️", min: 70, max: 80, couleur: "yellow", rpe: "5-6/10", vma: "75-85 % VMA", usage: "Allure marathon, blocs longs. La zone « ni facile ni dure » où l'on traîne trop souvent sans le vouloir." },
+  { nom: "Z4 · Seuil", emoji: "🎯", min: 80, max: 90, couleur: "orange", rpe: "7-8/10", vma: "85-92 % VMA", usage: "Seuil, allures semi et 10 km. Tu peux dire quelques mots, pas plus." },
+  { nom: "Z5 · VMA", emoji: "🚀", min: 90, max: 100, couleur: "coral", rpe: "9-10/10", vma: "92-100 % VMA", usage: "Fractionné court, côtes, fin de 5 km. Impossible de parler. Le cardio met du temps à monter : en 30/30, il n'atteint jamais vraiment cette zone." },
+];
+
+/* ---------- Ce que te dit ta montre ----------
+   fiable : 3 = tu peux t'y fier, 2 = à regarder en tendance, 1 = juste indicatif. */
+const MONTRE = [
+  { emoji: "🛰️", titre: "Le GPS et l'allure", fiable: 2, texte: "Plutôt juste en terrain dégagé. Entre les immeubles parisiens, sous les arbres ou sur une piste, il peut se tromper de 5 à 10 %. L'allure instantanée saute dans tous les sens : regarde plutôt l'allure moyenne du tour." },
+  { emoji: "❤️", titre: "Le cardio au poignet", fiable: 2, texte: "Correct en footing régulier. Il se trompe plus en fractionné, quand il fait froid ou si le bracelet est lâche. Si tu t'entraînes vraiment au cardio, une ceinture pectorale est bien plus précise." },
+  { emoji: "🛏️", titre: "La FC au repos", fiable: 3, texte: "Un des meilleurs indicateurs de forme. Si elle est 5 à 7 battements plus haute que d'habitude plusieurs jours de suite, c'est souvent de la fatigue ou un virus qui arrive.", lien: ["recup", "Voir les signes de fatigue"] },
+  { emoji: "📊", titre: "La VFC (variabilité cardiaque)", fiable: 3, texte: "Mesurée la nuit, elle reflète ta récup. Ne regarde pas le chiffre du jour mais la tendance sur 7 jours par rapport à ta normale. Et ne la compare jamais à celle des autres : elle est très personnelle." },
+  { emoji: "🫁", titre: "La VO2max estimée", fiable: 2, texte: "Une estimation à partir de ton allure et de ton cardio, pas une vraie mesure. Utile pour suivre ta progression, pas pour te comparer. Elle chute souvent quand il fait chaud, en trail ou quand tu es fatiguée, sans que tu aies perdu ta forme." },
+  { emoji: "🔮", titre: "Les prédictions de course", fiable: 1, texte: "Souvent optimistes sur semi et marathon : la montre ne sait pas si tu as l'endurance pour tenir la distance. Un vrai chrono récent reste la meilleure base.", lien: ["predict", "Essayer le prédicteur"] },
+  { emoji: "⚖️", titre: "La charge d'entraînement", fiable: 2, texte: "Utile pour voir si tu montes trop vite d'une semaine à l'autre, comme la règle des 10 %. Mais les seuils « optimal » ou « trop élevé » sont des repères approximatifs, pas une règle scientifique.", lien: ["progression", "Voir la règle des 10 %"] },
+  { emoji: "🚦", titre: "Le statut « improductif » ou « surmenage »", fiable: 1, texte: "L'algorithme se trompe souvent : chaleur, nouvelle montre, séances sur tapis ou en côte… Si tu te sens bien et que tu progresses, ignore-le sans culpabiliser." },
+  { emoji: "⏱️", titre: "Le temps de récup conseillé", fiable: 1, texte: "Purement indicatif. « 72 h de récup » ne veut pas dire 3 jours sans courir : un footing très facile reste possible, c'est même souvent bénéfique." },
+  { emoji: "🔋", titre: "Le score de forme du matin", fiable: 2, texte: "Body Battery, Readiness… Un mélange de ton sommeil et de ta VFC. Un bon rappel pour lever le pied, mais tes sensations ont le dernier mot." },
+  { emoji: "😴", titre: "Le sommeil", fiable: 2, texte: "La durée est assez fiable. Les phases (profond, paradoxal, léger) le sont beaucoup moins : ne stresse pas pour un « mauvais » score de sommeil profond." },
+  { emoji: "🔥", titre: "Les calories", fiable: 1, texte: "Les montres se trompent souvent de 20 à 40 %. Ne mange jamais « selon ta montre » : écoute ta faim, surtout en grosse période d'entraînement." },
+];
+
+/* ---------- Le mental & la stratégie de course ----------
+   MENTAL_TIERS : la course découpée en 3 parties. MENTAL_DISTANCES : la stratégie d'allure selon la distance.
+   MENTAL_OUTILS : les techniques mentales. MENTAL_DUR : quand ça devient dur. */
+const MENTAL_TIERS = [
+  { titre: "Le 1er tiers : la tête", duree: "Retenir", texte: "L'adrénaline te fait croire que c'est facile. Retiens-toi ! Chaque seconde gagnée en partant trop vite se paie au centuple à la fin. Ton seul travail : être pile à ton allure, voire un poil en dessous." },
+  { titre: "Le 2e tiers : les jambes", duree: "Tenir", texte: "Tu trouves ton rythme. Reste concentrée sur ta foulée, ton relâchement et tes ravitos. C'est souvent ici que ça commence à piquer : c'est normal et prévu." },
+  { titre: "Le dernier tiers : le cœur", duree: "Aller chercher", texte: "C'est là que la course se joue. Si tu as été sage avant, tu as de quoi accélérer. Découpe, va chercher la personne devant toi, puis la suivante." },
+];
+const MENTAL_DISTANCES = [
+  { emoji: "🔥", nom: "5 km", couleur: "coral", plan: "Départ contrôlé", texte: "Le 1er km 2 à 3 secondes plus lent que ton objectif (tout le monde part trop vite). Le 3e et le 4e km sont les plus durs : accroche-toi. Le dernier km, tu vides tout." },
+  { emoji: "⚡", nom: "10 km", couleur: "yellow", plan: "Régulière puis on accélère", texte: "Ton allure objectif dès le 1er km, sans essayer de gagner du temps. Du 6e au 8e km, le moment dur : concentre-toi sur ta foulée. À partir du 8e, si ça va, tu accélères." },
+  { emoji: "🏅", nom: "Semi", couleur: "lilac", plan: "Prudente au début", texte: "Les 5 premiers km environ 5 secondes plus lent que ton allure. Du 5e au 15e, tu es pile à ton allure. Les 6 derniers km, tu accélères si tu en as encore sous le pied." },
+  { emoji: "🏃‍♀️", nom: "Marathon", couleur: "mint", plan: "La course commence au 30e", texte: "Jusqu'au 30e km, tu dois avoir l'impression que c'est trop facile. Vise un 2e semi aussi rapide (ou un peu plus) que le 1er. Mange tôt et régulièrement, avant d'avoir faim." },
+];
+const MENTAL_OUTILS = [
+  { emoji: "🗣️", titre: "Le dialogue interne", texte: "Parle-toi de façon encourageante, en te disant « tu » : « Allez, tu gères, tu l'as fait à l'entraînement. » Des études montrent que le dialogue positif aide à tenir plus longtemps un effort." },
+  { emoji: "🔂", titre: "Le mantra", texte: "Une phrase courte, à répéter au rythme de tes pas quand ça devient dur : « Légère et rapide », « Je suis forte », « Encore un ». Trouve-la à l'entraînement, pas le jour J." },
+  { emoji: "🍕", titre: "Découper la course", texte: "Ne pense jamais aux 15 km qui restent. Pense au prochain ravito, au prochain km, au prochain lampadaire. Un petit objectif à la fois." },
+  { emoji: "😊", titre: "Sourire", texte: "Ça a l'air bête, mais une étude a montré que sourire en courant rend l'effort un peu plus facile à ressentir. Et ça relâche le visage et les épaules au passage." },
+  { emoji: "🎯", titre: "Le focus", texte: "Quand tu cours vite, concentre-toi sur toi (posture, bras, respiration). Quand c'est long et facile, laisse ton esprit partir : paysage, public, musique." },
+  { emoji: "🧩", titre: "Les plans « si… alors »", texte: "Prépare tes réponses à l'avance : « Si j'ai un point de côté, alors je souffle fort et je ralentis 1 min. » « Si je suis en retard sur mon temps, alors je ne force pas avant le 15e. » Le jour J, tu n'as plus à réfléchir." },
+  { emoji: "🅰️", titre: "Les objectifs A, B et C", texte: "A : le rêve si tout va bien. B : réaliste. C : finir avec le sourire. Comme ça, même un jour sans, tu as un objectif à atteindre et tu ne lâches pas." },
+  { emoji: "🎬", titre: "La visualisation", texte: "La veille, imagine ta course du départ à l'arrivée : ton échauffement, ton allure, et surtout le moment dur et comment tu le surmontes. Ton cerveau sera prêt quand il arrivera." },
+];
+const MENTAL_DUR = [
+  { emoji: "🔥", titre: "Ça brûle, c'est normal", texte: "Jambes lourdes, souffle court, envie d'arrêter : c'est l'effort, pas une blessure. Par contre, une douleur vive à un endroit précis qui te fait boiter, c'est stop." },
+  { emoji: "🫁", titre: "Le point de côté", texte: "Ralentis, souffle fort par la bouche (expiration longue) et appuie avec tes doigts sur le point douloureux. Ça passe en général en 1 ou 2 minutes." },
+  { emoji: "🚀", titre: "Je suis partie trop vite", texte: "Ce n'est pas fini ! Ralentis franchement pendant 1 km pour laisser redescendre, puis reprends ton allure. Mieux vaut perdre 20 secondes maintenant que 5 minutes à la fin." },
+  { emoji: "🧱", titre: "Le mur du marathon", texte: "Vers le 30e km, tes réserves d'énergie se vident d'un coup. On l'évite en partant prudente et en mangeant dès le début. S'il arrive quand même : ralentis, prends un gel, marche au ravito et repars.", lien: ["nutrition", "Combien manger pendant la course ?"] },
+  { emoji: "🌧️", titre: "Ce n'est pas mon jour", texte: "Chaleur, mauvaise nuit, jambes vides : ça arrive à tout le monde. Passe au plan B ou C sans culpabiliser. Une course gérée intelligemment, c'est aussi une réussite." },
 ];
 /* ---------- La bibliothèque de séances ----------
    Les séances classiques du running, inspirées des grands entraîneurs
@@ -601,6 +685,14 @@ const GELS = [
     prixNote: "2,49 € l'unité chez Decathlon (6 gels à 10,99 €, soit environ 1,83 € pièce), déc. 2026",
     url: "https://www.decathlon.fr/p/gel-energetique-de-3h-citron-energy-gel-x1/341484/g29m8750812",
     note: "Pensé pour les efforts de plus de 3 h, avec un mélange glucose-fructose." },
+  { marque: "Decathlon", pays: "🇫🇷", paysNom: "France", nom: "Energy Gel fruits rouges", melange: false, sources: "sirop de glucose", potassium: null, magnesium: null, type: "gel", format: "gel 46 g", glucides: 30, sodium: 0, cafeine: 0, kcal: 120, prix: 1.50,
+    prixNote: "pack de 6 à 8,99 € chez Decathlon, soit environ 1,50 € le gel (1,99 € à l'unité), déc. 2026",
+    url: "https://www.decathlon.fr/p/gel-energetique-de-3h-fruits-rouges-energy-gel-x6/341348/g51m8758853",
+    note: "La version « moins de 3 h » : 30 g de glucides et des vitamines B1, B6 et B12, mais un seul sucre (glucose) et pas de sodium. Bon rapport qualité-prix pour les courses courtes." },
+  { marque: "Impulse Nutrition", pays: "🇫🇷", paysNom: "France", nom: "Gel énergétique cola", ratioGF: "1:0.8", sources: "maltodextrine, fructose", potassium: null, magnesium: null, type: "gel", format: "gel 50 g", glucides: 30, sodium: 157, cafeine: 0, kcal: 121, prix: 3.30,
+    prixNote: "3,30 € l'unité sur impulse-nutrition.fr (pack de 10 à 29,90 €, soit 2,99 € le gel), déc. 2026",
+    url: "https://impulse-nutrition.fr/products/gel-energetique-cola",
+    note: "Marque française. Mélange maltodextrine-fructose avec du sodium et des vitamines B6 et B12." },
   { marque: "Isostar", pays: "🇨🇭", paysNom: "Suisse", nom: "Energy Gel Neutral", cache: true, type: "gel", format: "gel 35 g", glucides: 24.5, sodium: 3.5, cafeine: 0, kcal: 98, prix: 2.25,
     prixNote: "2,25 € l'unité chez i-run (indisponible lors du relevé), déc. 2026",
     url: "https://www.i-run.fr/dietetique/Gels_c1079/Isostar_m170/Isostar-Energy-Gel-Neutral-35g_Isostar_fiche_72220.html",
@@ -632,10 +724,6 @@ const GELS = [
     prixNote: "pack de 4 à 1,91 € chez E.Leclerc, déc. 2026 (prix unitaire calculé)",
     url: "https://www.e.leclerc/fp/3564707159296",
     note: "🐭 La compote à boire de supermarché : moins de glucides par prise, mais imbattable sur le prix. Très Master Ratz !" },
-  { marque: "Haribo", pays: "🇩🇪", paysNom: "Allemagne", nom: "Ours d'or (petit sachet)", melange: true, sources: "sirop de glucose, sucre, dextrose", type: "alternative", format: "sachet 40 g", glucides: 30.8, sodium: 11, cafeine: 0, kcal: 137, prix: 0.84,
-    prixNote: "environ 0,84 € le sachet (pack de 30 sachets à 25 € sur Amazon), déc. 2026 : à vérifier en magasin, souvent moins cher",
-    url: "https://fr.openfoodfacts.org/produit/3103220030431/l-ours-d-or-haribo",
-    note: "🐭 Le plan Master Ratz absolu : des glucides purs (77 g pour 100 g) pour une poignée de centimes. Pas fait pour le sport, mais le corps s'en fiche : du sucre, c'est du sucre." },
   // ---------- Électrolytes ----------
   { marque: "Precision Fuel & Hydration", pays: "🇬🇧", paysNom: "Royaume-Uni", nom: "PH 1500 pastilles", sucres: 1, potassium: 125, magnesium: 12, type: "electrolyte", format: "pastille pour 500 ml", glucides: null, sodium: 750, cafeine: 0, kcal: null, prix: 0.99,
     prixNote: "tube de 10 à 9,90 € chez Hardloop (9,99 € sur precisionhydration.com), déc. 2026",
@@ -896,8 +984,8 @@ const PISTE_PARIS = "À Paris, certains stades municipaux ont des créneaux en a
 const UNIVERS = [
   { id: "bons-plans", emoji: "🐭", nom: "Matos & bons plans", texte: "Mes favoris, le comparateur de gels et électrolytes, et les réductions", couleur: "t-lilac",
     rubriques: [["matos", "Mes favoris"], ["gels", "Comparateur gels"], ["reducs", "Réductions"]] },
-  { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Les grands principes, construire sa prépa, les séances types, la récup, les sports complémentaires et tous les calculateurs", couleur: "t-coral",
-    rubriques: [["principes", "Les principes"], ["prepa", "Construire sa prépa"], ["plans", "Plans & applis"], ["plannings", "Semaine type"], ["vma", "Allures VMA"], ["predict", "Prédicteur"], ["seances", "Séances types"], ["echauffement", "Échauffement"], ["technique", "Technique"], ["progression", "Règle des 10 %"], ["recup", "Récup & fatigue"], ["alternatives", "Sports complémentaires"], ["coach", "Prendre un coach"]] },
+  { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Les grands principes, construire sa prépa, les séances types, le cardio, ta montre, le mental, la récup et tous les calculateurs", couleur: "t-coral",
+    rubriques: [["principes", "Les principes"], ["prepa", "Construire sa prépa"], ["plans", "Plans & applis"], ["plannings", "Semaine type"], ["vma", "Allures VMA"], ["predict", "Prédicteur"], ["cardio", "Zones cardio"], ["montre", "Ta montre"], ["seances", "Séances types"], ["echauffement", "Échauffement"], ["technique", "Technique"], ["mental", "Mental & stratégie"], ["progression", "Règle des 10 %"], ["recup", "Récup & fatigue"], ["alternatives", "Sports complémentaires"], ["coach", "Prendre un coach"]] },
   { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Nutrition, calcul des glucides, temps de passage et sac de la veille", couleur: "t-lime",
     rubriques: [["nutrition", "Nutrition"], ["glucides", "Calcul glucides"], ["passage", "Temps de passage"], ["sac", "Sac de la veille"]] },
   { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Le kit, un programme de 0 à 30 minutes, les règles de la piste et le glossaire pour te lancer", couleur: "t-yellow",

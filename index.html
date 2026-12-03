@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=95">
+  <link rel="stylesheet" href="styles.css?v=101">
 </head>
 <body>
 
@@ -412,6 +412,58 @@
     <p class="disclaimer">💡 Une douleur qui revient toujours au même endroit ? Ça peut venir de la foulée : un bilan chez un kiné ou un podologue du sport vaut le coup.</p>
   </section>
 
+  <!-- CARDIO & SENSATIONS -->
+  <section id="cardio" class="section">
+    <div class="section-head">
+      <span class="tag t-pink">❤️ Calculateur</span>
+      <h2>Tes zones cardio</h2>
+      <p>Tu cours avec une montre cardio ? Entre tes chiffres et découvre tes 5 zones, avec les sensations et l'allure qui vont avec.</p>
+    </div>
+    <div class="prog-form">
+      <label>Mon âge
+        <input type="number" id="fc-age" min="12" max="90" step="1" value="30" inputmode="numeric">
+      </label>
+      <label>Ma FC au repos
+        <input type="number" id="fc-repos" min="30" max="110" step="1" value="60" inputmode="numeric">
+      </label>
+      <label class="fc-max-label">Ma FC max, si je la connais
+        <input type="number" id="fc-max" min="120" max="230" step="1" placeholder="Estimée avec mon âge" inputmode="numeric">
+      </label>
+    </div>
+    <div class="prepa-stats" id="fc-stats"></div>
+    <div class="paces" id="fc-zones"></div>
+    <p class="disclaimer">💡 Zones calculées avec la méthode de Karvonen, qui tient compte de ta FC au repos : c'est plus juste qu'un simple pourcentage de la FC max. Sans FC max, elle est estimée avec la formule de Tanaka (208 − 0,7 × âge), qui peut se tromper d'une dizaine de battements.</p>
+  </section>
+
+  <!-- MONTRE -->
+  <section id="montre" class="section">
+    <div class="section-head">
+      <span class="tag t-sky">⌚ Ta montre</span>
+      <h2>Ce que te dit (vraiment) ta montre</h2>
+      <p>VO2max, VFC, charge, statut d'entraînement… Ta montre te donne plein de chiffres. Voici ceux qu'on peut croire, et ceux à prendre avec des pincettes.</p>
+    </div>
+    <div class="fiab-legende"><span class="fiab f3">Fiable</span><span class="fiab f2">En tendance</span><span class="fiab f1">Juste indicatif</span></div>
+    <div class="tips" id="montre-list"></div>
+  </section>
+
+  <!-- MENTAL & STRATÉGIE -->
+  <section id="mental" class="section">
+    <div class="section-head">
+      <span class="tag t-lilac">🧠 Mental</span>
+      <h2>Le mental & la stratégie de course</h2>
+      <p>Le jour J, les jambes font le travail, mais c'est la tête qui décide. Comment gérer ton allure, et quoi faire quand ça devient dur.</p>
+    </div>
+    <h3 class="sub">🍰 Ta course en 3 parts</h3>
+    <ol class="warmup" id="mental-tiers"></ol>
+    <h3 class="sub">🗺️ La stratégie selon la distance</h3>
+    <div class="zones" id="mental-distances"></div>
+    <p class="disclaimer">⏱️ Pour avoir tes temps de passage km par km, file voir <a href="#passage">les temps de passage</a>.</p>
+    <h3 class="sub">🧰 Les outils mentaux</h3>
+    <div class="tips" id="mental-outils"></div>
+    <h3 class="sub">😮‍💨 Quand ça devient dur</h3>
+    <div class="tips" id="mental-dur"></div>
+  </section>
+
   <!-- RÈGLE DES 10 % -->
   <section id="progression" class="section">
     <div class="section-head">
@@ -533,7 +585,8 @@
       </div>
       <p class="gel-unite-p">Le prix est ramené à la même quantité pour comparer : <b id="gel-unite"></b>.</p>
     </div>
-    <div class="elec-info" id="elec-info" hidden></div>
+    <details class="elec-info gel-info" id="gel-info" hidden></details>
+    <details class="elec-info" id="elec-info" hidden></details>
     <div class="cards" id="gel-list"></div>
     <details class="gel-how">
       <summary>💪 Comment je calcule l'intérêt nutritionnel ?</summary>
@@ -647,7 +700,7 @@
 
 <button class="to-top" id="to-top" aria-label="Remonter en haut de la page" hidden>↑</button>
 
-<script src="content.js?v=95"></script>
-<script src="app.js?v=95"></script>
+<script src="content.js?v=101"></script>
+<script src="app.js?v=101"></script>
 </body>
 </html>

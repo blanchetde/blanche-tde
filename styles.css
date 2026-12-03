@@ -823,9 +823,14 @@ html:has(body.in-u) { scroll-padding-top: 124px; }
 .day.double .dname { background: var(--yellow); }
 
 /* ---------- Encadré électrolytes ---------- */
-.elec-info { background: var(--sky); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin-bottom: 18px; font-size: 14.5px; }
+.elec-info { background: var(--sky); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 18px; font-size: 14.5px; overflow: hidden; }
 .elec-info[hidden] { display: none; }
-.elec-info h3 { font-family: var(--font-title); font-size: 20px; margin-bottom: 6px; }
+.elec-info summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 14px 16px; font-family: var(--font-title); font-weight: 800; font-size: 19px; }
+.elec-info summary::-webkit-details-marker { display: none; }
+.elec-info summary::after { content: "+"; margin-left: auto; font-weight: 800; font-size: 26px; line-height: 1; transition: transform .2s; }
+.elec-info[open] summary::after { transform: rotate(45deg); }
+.elec-info[open] summary { border-bottom: 2px dashed var(--ink); }
+.elec-body { padding: 14px 16px 16px; }
 .elec-info b { font-family: var(--font-title); font-size: 16px; display: block; margin: 12px 0 2px; }
 .elec-info ul { padding-left: 20px; display: grid; gap: 3px; }
 .elec-cols { display: grid; gap: 4px; }
@@ -885,3 +890,15 @@ html:has(body.in-u) { scroll-padding-top: 124px; }
 .tip .alt-warn { color: var(--ink); }
 .tip.red-s { margin-top: 12px; background: var(--pink); }
 .tip.red-s p { color: var(--ink); }
+.gel-info { background: var(--lime); }
+
+/* ---------- Cardio, montre, mental ---------- */
+.prog-form .fc-max-label { grid-column: 1 / -1; }
+.prog-form input::placeholder { font-size: 14px; font-weight: 600; color: var(--muted); }
+.fc-bpm small { font-size: 15px; font-weight: 700; }
+.fiab { display: inline-block; font-family: var(--font-body, inherit); font-size: 12px; font-weight: 700; border: 2px solid var(--ink); border-radius: 999px; padding: 0 8px; vertical-align: middle; margin-left: 4px; color: var(--ink); }
+.fiab.f3 { background: var(--mint); } .fiab.f2 { background: var(--yellow); } .fiab.f1 { background: var(--coral); }
+.fiab-legende { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.fiab-legende .fiab { margin-left: 0; }
+.zone .plan-tag { font-size: 13px; font-weight: 700; margin: 2px 0 4px; }
+@media (min-width: 720px) { #mental-distances { grid-template-columns: repeat(2, 1fr); } }

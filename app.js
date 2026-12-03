@@ -734,6 +734,23 @@ function noteNutri(g) {
   const fmt = (n) => String(n).replace(".", ",");
   let filtre = "gels", tri = "nutri";
 
+  // encadrés « pourquoi ? » (gels, électrolytes) : repliés, on les lit avec le +
+  const encadre = (sel, info) => {
+    const ul = (l) => `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    $(sel).innerHTML = `
+      <summary>${esc(info.titre)}</summary>
+      <div class="elec-body">
+        <p>${esc(info.pourquoi)}</p>
+        <div class="elec-cols">
+          <div class="elec-yes"><b>✅ Ça vaut le coup si…</b>${ul(info.besoin)}</div>
+          <div class="elec-no"><b>🙅‍♀️ Pas besoin si…</b>${ul(info.pasBesoin)}</div>
+        </div>
+        <b>🔬 Ce que dit la science</b>${ul(info.science)}
+        <p class="elec-note">${esc(info.note)}</p>
+      </div>`;
+  };
+  encadre("#gel-info", GELS_INFO);
+  encadre("#elec-info", ELECTROLYTES_INFO);
   const render = () => {
     const liste = GELS_AFFICHES.filter((g) => groupe(g) === filtre);
     const notes = new Map(liste.map((g) => [g, noteNutri(g)]));
@@ -741,17 +758,8 @@ function noteNutri(g) {
     liste.sort(tri === "nutri" ? (a, b) => notes.get(b).note - notes.get(a).note || parPrix(a, b) : parPrix);
     const topNutri = Math.max(...liste.map((g) => notes.get(g).note));
     const topPrix = [...liste].sort(parPrix)[0];
-    const info = ELECTROLYTES_INFO, ul = (l) => `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    $("#gel-info").hidden = filtre !== "gels";
     $("#elec-info").hidden = filtre !== "electrolytes";
-    $("#elec-info").innerHTML = `
-      <h3>${esc(info.titre)}</h3>
-      <p>${esc(info.pourquoi)}</p>
-      <div class="elec-cols">
-        <div class="elec-yes"><b>✅ Ça vaut le coup si…</b>${ul(info.besoin)}</div>
-        <div class="elec-no"><b>🙅‍♀️ Pas besoin si…</b>${ul(info.pasBesoin)}</div>
-      </div>
-      <b>🔬 Ce que dit la science</b>${ul(info.science)}
-      <p class="elec-note">${esc(info.note)}</p>`;
     $("#gel-unite").textContent = filtre === "gels" ? "Prix pour 10 g de glucides" : "Prix pour 500 mg de sodium";
 
     $("#gel-list").innerHTML = liste.map((g, i) => {
@@ -1094,6 +1102,58 @@ $("#starter-paris").innerHTML = PARIS_PRATIQUE.map((p) => `
   remplir("piste-infos", typeof PISTE_INFOS !== "undefined" ? PISTE_INFOS : undefined);
   remplir("piste-regles", typeof PISTE_REGLES !== "undefined" ? PISTE_REGLES : undefined);
   if (typeof PISTE_PARIS !== "undefined") $("#piste-paris").textContent = `📍 ${PISTE_PARIS}`;
+
+  // Ce que te dit ta montre (avec un badge de fiabilité)
+  const FIAB = { 3: "Fiable", 2: "En tendance", 1: "Juste indicatif" };
+  if (typeof MONTRE !== "undefined" && $("#montre-list")) $("#montre-list").innerHTML = MONTRE.map((t) => `
+    <div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)} <span class="fiab f${t.fiable}">${FIAB[t.fiable] || ""}</span></b><p>${esc(t.texte)}</p>${t.lien ? `<a class="card-link" href="#${t.lien[0]}">${esc(t.lien[1])}</a>` : ""}</div></div>`).join("");
+
+  // Mental & stratégie de course
+  if (typeof MENTAL_TIERS !== "undefined" && $("#mental-tiers")) $("#mental-tiers").innerHTML = MENTAL_TIERS.map((e) => `
+    <li><div><b>${esc(e.titre)}</b><span class="warmup-duree">${esc(e.duree)}</span></div><p>${esc(e.texte)}</p></li>`).join("");
+  if (typeof MENTAL_DISTANCES !== "undefined" && $("#mental-distances")) $("#mental-distances").innerHTML = MENTAL_DISTANCES.map((d) => `
+    <div class="zone t-${d.couleur}">
+      <div class="pace-head"><b>${d.emoji} ${esc(d.nom)}</b></div>
+      <p class="plan-tag">🎯 ${esc(d.plan)}</p>
+      <p>${esc(d.texte)}</p>
+    </div>`).join("");
+  remplir("mental-outils", typeof MENTAL_OUTILS !== "undefined" ? MENTAL_OUTILS : undefined);
+  remplir("mental-dur", typeof MENTAL_DUR !== "undefined" ? MENTAL_DUR : undefined);
+})();
+
+/* ---------- Zones cardio (méthode de Karvonen) ---------- */
+(() => {
+  if (typeof ZONES_CARDIO === "undefined" || !$("#fc-zones")) return;
+  const age = $("#fc-age"), repos = $("#fc-repos"), max = $("#fc-max");
+  const r = reglages.cardio;
+  if (r) { if (r.age) age.value = r.age; if (r.repos) repos.value = r.repos; if (r.max) max.value = r.max; }
+  function render() {
+    garder("cardio", { age: age.value, repos: repos.value, max: max.value });
+    const a = Math.min(90, Math.max(12, Number(age.value) || 30));
+    const fcRepos = Math.min(110, Math.max(30, Number(repos.value) || 60));
+    const saisie = Number(max.value);
+    const connue = saisie >= 120 && saisie <= 230;
+    const fcMax = connue ? saisie : Math.round(208 - 0.7 * a);
+    const reserve = fcMax - fcRepos;
+    $("#fc-stats").innerHTML = [
+      [connue ? "Ma FC max" : "FC max estimée", `${fcMax} bpm`],
+      ["FC de réserve", reserve > 30 ? `${reserve} bpm` : "—"],
+    ].map(([l, v]) => `<div class="pstat"><small>${l}</small><b>${v}</b></div>`).join("");
+    if (reserve <= 30) {
+      $("#fc-zones").innerHTML = `<p class="disclaimer">🤔 Ta FC max doit être bien plus haute que ta FC au repos : vérifie tes chiffres.</p>`;
+      return;
+    }
+    const bpm = (pct) => Math.round(fcRepos + (reserve * pct) / 100);
+    $("#fc-zones").innerHTML = ZONES_CARDIO.map((z) => `
+    <div class="pace t-${z.couleur}">
+      <div class="pace-head"><b>${z.emoji} ${esc(z.nom)}</b><span class="pct">${z.min}-${z.max} %</span></div>
+      <div class="pace-main fc-bpm">${bpm(z.min)} → ${bpm(z.max)}<small> bpm</small></div>
+      <div class="pace-splits"><span>Ressenti ${esc(z.rpe)}</span><span>${esc(z.vma)}</span></div>
+      <p>${esc(z.usage)}</p>
+    </div>`).join("");
+  }
+  [age, repos, max].forEach((el) => el.addEventListener("input", render));
+  render();
 })();
 
 /* ---------- Sports complémentaires : liste + calculateur ---------- */
@@ -1143,6 +1203,7 @@ if (typeof LIENS_RAPIDES !== "undefined" && LIENS_RAPIDES.length) {
     ["plannings", "Ta semaine type"],
     ["vma", "Tes allures selon ta VMA"],
     ["predict", "Prédis ton chrono"],
+    ["cardio", "Tes zones cardio"],
     ["seances", "Les séances types"],
     ["progression", "Augmenter son kilométrage sans se blesser"],
     ["glucides", "Calcule tes besoins en glucides"],
