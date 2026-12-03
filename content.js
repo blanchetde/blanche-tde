@@ -1036,7 +1036,7 @@ const UNIVERS = [
    ancre : l'endroit où le lien emmène (ex. "glucides", "vma", "sac", "reducs", "gels", "plannings", "progression", "predict", "cooper", "sos", "matos").
    Pour retirer un lien, supprime sa ligne. */
 const LIENS_RAPIDES = [
-  { emoji: "⚡", nom: "Les allures VMA", ancre: "vma" },
+  { emoji: "⚡", nom: "Calculateur d'allures", ancre: "vma" },
   { emoji: "🧪", nom: "Comparateur de gels et électrolytes", ancre: "gels" },
   { emoji: "👟", nom: "Mes favoris", ancre: "matos" },
   { emoji: "🧮", nom: "Calcul des glucides", ancre: "glucides" },
