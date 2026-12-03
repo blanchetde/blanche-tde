@@ -140,7 +140,7 @@ const ELECTROLYTES_INFO = {
 const COURS_PARIS = [
   {
     salle: "Chez Simone", type: "Hyrox, Pilates & Yoga ", quartier: "", prix: "", note: 0,
-    cours: [{ nom: "Hyrox", note: 5, avis: "" },
+    cours: [{ nom: "Hyrox", note: 5, avis: "Parfait pour travailler son cardio autrement et ajouter un peu de renfo full body" },
             { nom: "Adrenaline", note: 5, avis: "" }
            ],
     coachs: ["Pierre", "Vincent"],
@@ -150,7 +150,7 @@ const COURS_PARIS = [
   {
     salle: "Episod", type: "Cycling, Bootcamp & Reformer", quartier: "", prix: "", note: 0,
     cours: [
-      { nom: "Cycling", note: 5, avis: "" },
+      { nom: "Cycling", note: 5, avis: "Super complément pour la course" },
       { nom: "Athletic Hyrox / Training", note: 5, avis: "" },
       { nom: "Bootcamp", note: 3, avis: "Trop court à mon goût" },
     ],
@@ -228,6 +228,56 @@ const ALLURES_VMA = [
   { nom: "SV1 · endurance", emoji: "🌿", min: 65, max: 75, couleur: "mint", usage: "Footings et sorties longues, tu peux parler" },
 ];
 
+/* ---------- Les grands principes de l'entraînement ----------
+   Les règles de base, valables du 5 km au marathon.
+   PRINCIPES : les cartes. ZONES : les 3 intensités (pct = % de VMA, juste pour info). */
+const PRINCIPES = [
+  { emoji: "📈", titre: "La surcompensation", texte: "L'entraînement fatigue, et c'est pendant le repos que ton corps se reconstruit un peu plus fort qu'avant. Sans récup, pas de progrès : juste de la fatigue." },
+  { emoji: "🐢", titre: "La progressivité", texte: "On augmente petit à petit : le volume d'abord, l'intensité ensuite, jamais les deux en même temps. Le repère : pas plus de 10 % de kilomètres en plus par semaine.", lien: ["progression", "Voir le calculateur de la règle des 10 %"] },
+  { emoji: "⚖️", titre: "Le 80/20", texte: "Environ 80 % de ton temps de course en endurance facile, 20 % en séances dures. Les coureurs élites font comme ça. Le piège classique : courir tout le temps « moyen »." },
+  { emoji: "🔁", titre: "La régularité", texte: "3 sorties par semaine toute l'année valent mieux que 6 pendant un mois puis plus rien. Ce qui paie, ce sont les mois et les années d'entraînement." },
+  { emoji: "🛌", titre: "La semaine allégée", texte: "Toutes les 3 ou 4 semaines, on baisse le volume de 20 à 30 %. C'est là que ton corps encaisse le travail des semaines d'avant." },
+  { emoji: "📉", titre: "La réversibilité", texte: "Ce qui ne s'entretient pas se perd : après 2 à 3 semaines d'arrêt, la forme commence à baisser. Mais pas de panique, elle revient plus vite la deuxième fois." },
+];
+const ZONES = [
+  { emoji: "🌿", nom: "Facile", couleur: "mint", pct: "65-75 % VMA", parole: "Tu peux parler en phrases complètes", usage: "Footings, sorties longues, récup. 80 % de ton entraînement." },
+  { emoji: "🎯", nom: "Soutenu", couleur: "yellow", pct: "80-90 % VMA", parole: "Tu peux dire quelques mots", usage: "Seuil, tempo, allures semi et 10 km." },
+  { emoji: "🚀", nom: "Dur", couleur: "coral", pct: "90-100 % VMA", parole: "Impossible de parler", usage: "Fractionné, VMA, côtes. Court et intense." },
+];
+
+/* ---------- Les échauffements ---------- */
+const ECHAUFFEMENT_ETAPES = [
+  { titre: "Footing très facile", duree: "10 à 20 min", texte: "Plus lent que ton endurance habituelle. Le cœur monte doucement, les muscles se réchauffent." },
+  { titre: "Mobilité dynamique", duree: "3 à 5 min", texte: "Balancés de jambes avant-arrière et sur le côté, cercles de hanches, fentes marchées. On bouge, on ne s'étire pas en statique." },
+  { titre: "Les gammes", duree: "5 min", texte: "2 fois chaque exercice sur 20 à 30 m, retour en marchant. Voir le détail juste en dessous 👇" },
+  { titre: "Les lignes droites", duree: "3 à 5 min", texte: "3 ou 4 accélérations de 80 m en allant progressivement jusqu'à ton allure de séance. Retour en marchant." },
+];
+const GAMMES = [
+  { emoji: "🦵", titre: "Montées de genoux", texte: "Genoux à hauteur de hanches, petits pas rapides, sur l'avant du pied. Les bras suivent." },
+  { emoji: "🍑", titre: "Talons-fesses", texte: "Les talons viennent taper les fesses, genoux vers le sol, rythme rapide." },
+  { emoji: "↔️", titre: "Pas chassés", texte: "De côté, un aller sur chaque profil. Ça réveille les hanches et les fessiers." },
+  { emoji: "✖️", titre: "Pas croisés", texte: "De côté, le pied arrière passe devant puis derrière. Le bassin tourne, les épaules restent face." },
+  { emoji: "📏", titre: "Jambes tendues", texte: "Tu avances jambes quasi tendues en griffant le sol sous toi. Travaille l'appui et l'arrière des cuisses." },
+  { emoji: "🐾", titre: "Le skipping", texte: "Petites montées de genoux très rapides, presque sur place. Pied actif, contact au sol le plus court possible." },
+];
+const ECHAUFFEMENT_SITUATIONS = [
+  { emoji: "🌿", titre: "Avant un footing", texte: "Pas besoin d'échauffement : pars juste plus lentement les 5 à 10 premières minutes." },
+  { emoji: "💥", titre: "Avant un fractionné", texte: "L'échauffement complet : footing, mobilité, gammes et lignes droites. Plus la séance est rapide, plus il doit être soigné." },
+  { emoji: "⚡", titre: "Avant un 5 ou 10 km", texte: "L'échauffement complet, terminé 10 min avant le départ. Plus la course est courte, plus il compte : tu pars vite dès le premier mètre." },
+  { emoji: "🏅", titre: "Avant un semi", texte: "10 min de footing, quelques gammes et 2 lignes droites suffisent. Tu peux utiliser le 1er km comme fin d'échauffement." },
+  { emoji: "🏃‍♀️", titre: "Avant un marathon", texte: "5 min de trottinement et un peu de mobilité, c'est tout. On garde son énergie : les premiers kilomètres serviront d'échauffement." },
+  { emoji: "🧊", titre: "Et après ?", texte: "10 min de footing très facile ou de marche pour faire redescendre le cardio. Les étirements, si tu aimes ça, plutôt plus tard dans la journée et tout en douceur." },
+];
+
+/* ---------- La technique de course ---------- */
+const TECHNIQUE = [
+  { emoji: "🧍‍♀️", titre: "La posture", texte: "Grande, comme si un fil te tirait le haut de la tête. Légère inclinaison vers l'avant depuis les chevilles, pas en cassant la taille. Bassin sous toi, pas en arrière." },
+  { emoji: "👣", titre: "La pose du pied", texte: "Le plus important : poser le pied sous toi, pas loin devant. Talon, médio-pied ou avant-pied : les études ne montrent pas de « meilleure » attaque, ne change pas la tienne sans raison." },
+  { emoji: "🥁", titre: "La cadence", texte: "Le nombre de pas par minute (ta montre te la donne). Pas de chiffre magique, mais si tu fais de grandes enjambées, l'augmenter de 5 à 10 % réduit les chocs sur les genoux." },
+  { emoji: "💪", titre: "Les bras", texte: "Coudes à environ 90°, les bras vont d'avant en arrière, pas en travers du corps. Mains relâchées, comme si tu tenais une chips sans la casser." },
+  { emoji: "😌", titre: "Le relâchement", texte: "Épaules basses, mâchoire et visage détendus. Toute tension inutile, c'est de l'énergie perdue. Quand ça devient dur, pense « relâche les épaules »." },
+  { emoji: "👀", titre: "Le regard", texte: "Loin devant, à 10-20 m, pas sur tes pieds ni sur ta montre. La tête reste dans l'axe du dos." },
+];
 /* ---------- La bibliothèque de séances ----------
    Les séances classiques du running, inspirées des grands entraîneurs
    (Véronique Billat pour le 30/30, Georges Gacon pour le 45/15, Jack Daniels pour le seuil et les allures).
@@ -515,6 +565,7 @@ const NUTRITION_DISTANCES = [
 const NUTRITION_RATZ = [
   { emoji: "🍎", nom: "Pompote", glucides: "environ 12 à 15 g la gourde", astuce: "🐭 Le classique Master Ratz : se trouve partout, se boit facilement, et coûte bien moins cher qu'un gel." },
   { emoji: "🌴", nom: "Dattes", glucides: "environ 15 à 18 g la grosse datte", astuce: "Parfaites pour les sorties longues à allure tranquille, moins pratiques à fond." },
+  { emoji: "🐻", nom: "Haribo (petit sachet d'Ours d'or)", glucides: "environ 31 g le sachet de 40 g", astuce: "🐭 Imbattable sur le prix : moins d'1 € le sachet." },
   { emoji: "🍬", nom: "Pâtes de fruits", glucides: "environ 10 à 15 g le morceau", astuce: "Faciles à mâcher et à doser, à garder dans une poche." },
 ];
 
@@ -546,18 +597,18 @@ const GELS = [
     prixNote: "1,73 € le gel par lot de 3 (1,31 € par 30) chez Mantel, déc. 2026",
     url: "https://www.mantel.com/fr/gel-energetique-sis-go-orange",
     note: "Très liquide, se prend sans eau. Pratique s'il n'y a pas de ravito à côté." },
-  { marque: "Decathlon", pays: "🇫🇷", paysNom: "France", nom: "Energy Gel+ citron", ratioGF: "2:1", sources: "sirop de glucose, miel", potassium: 300, magnesium: 56, type: "gel", format: "gel 46 g", glucides: 30, sodium: 70, cafeine: 0, kcal: 118, prix: 1.40,
-    prixNote: "lot de 50 à 69,99 € chez Decathlon Pro, déc. 2026 (prix unitaire calculé ; environ 2 € à l'unité par 6)",
-    url: "https://www.decathlonpro.fr/nrj-gel-ld-50-id-8882839.html",
+  { marque: "Decathlon", pays: "🇫🇷", paysNom: "France", nom: "Energy Gel+ citron", ratioGF: "2:1", sources: "sirop de glucose, miel", potassium: 300, magnesium: 56, type: "gel", format: "gel 46 g", glucides: 30, sodium: 70, cafeine: 0, kcal: 118, prix: 2.49,
+    prixNote: "2,49 € l'unité chez Decathlon (6 gels à 10,99 €, soit environ 1,83 € pièce), déc. 2026",
+    url: "https://www.decathlon.fr/p/gel-energetique-de-3h-citron-energy-gel-x1/341484/g29m8750812",
     note: "Pensé pour les efforts de plus de 3 h, avec un mélange glucose-fructose." },
   { marque: "Isostar", pays: "🇨🇭", paysNom: "Suisse", nom: "Energy Gel Neutral", cache: true, type: "gel", format: "gel 35 g", glucides: 24.5, sodium: 3.5, cafeine: 0, kcal: 98, prix: 2.25,
     prixNote: "2,25 € l'unité chez i-run (indisponible lors du relevé), déc. 2026",
     url: "https://www.i-run.fr/dietetique/Gels_c1079/Isostar_m170/Isostar-Energy-Gel-Neutral-35g_Isostar_fiche_72220.html",
     note: "Goût neutre, valeurs calculées à partir de la fiche pour 100 g." },
-  { marque: "Overstims", pays: "🇫🇷", paysNom: "France", nom: "Gel Antioxydant fruits rouges", melange: true, sources: "sirop de glucose, fructose, un peu de maltodextrine", potassium: null, magnesium: 61, type: "gel", format: "gel 34 g", glucides: 26, sodium: 68, cafeine: 0, kcal: 102, prix: 2.50,
-    prixNote: "2,50 € l'unité chez i-run, déc. 2026",
-    url: "https://www.i-run.fr/dietetique/Gels_c1079/OVERSTIMS_m287/OVERSTIMS-Gel-Antioxydant-Fruits-Rouges_OVERSTIMS_fiche_137356.html",
-    note: "Marque française, enrichi en vitamines et magnésium." },
+  { marque: "Overstims", pays: "🇫🇷", paysNom: "France", nom: "Gel Coup de Fouet cola", melange: false, sources: "sirop de glucose", potassium: null, magnesium: null, type: "gel", format: "gel 34 g", glucides: 26, sodium: 44, cafeine: 0, kcal: 102, prix: 2.70,
+    prixNote: "2,70 € l'unité chez i-run, déc. 2026",
+    url: "https://www.i-run.fr/dietetique/Gels_c1079/OVERSTIMS_m287/OVERSTIMS-Gel-Coup-de-Fouet_OVERSTIMS_fiche_137365.html",
+    note: "Marque française, avec vitamines B1 et B6, gelée royale et acérola. Pensé pour le coup de boost de fin de course. Un seul sucre (glucose) : plutôt pour des efforts de moins de 2 h." },
   { marque: "Näak", pays: "🇨🇦", paysNom: "Canada", nom: "Ultra Energy Gel érable salé", melange: true, sources: "sirop d'érable, maltodextrine", potassium: 175, magnesium: 21, type: "gel", format: "gel 57 g", glucides: 27, sodium: 187, cafeine: 0, kcal: 200, prix: 3.50,
     prixNote: "3,50 € l'unité chez i-run, déc. 2026",
     url: "https://www.i-run.fr/dietetique/Gels_c1079/Naak_m442/Naak-Gel-Ultra-Energy-sirop-d-erable-sale_Naak_fiche_140834.html",
@@ -584,7 +635,7 @@ const GELS = [
   { marque: "Haribo", pays: "🇩🇪", paysNom: "Allemagne", nom: "Ours d'or (petit sachet)", melange: true, sources: "sirop de glucose, sucre, dextrose", type: "alternative", format: "sachet 40 g", glucides: 30.8, sodium: 11, cafeine: 0, kcal: 137, prix: 0.84,
     prixNote: "environ 0,84 € le sachet (pack de 30 sachets à 25 € sur Amazon), déc. 2026 : à vérifier en magasin, souvent moins cher",
     url: "https://fr.openfoodfacts.org/produit/3103220030431/l-ours-d-or-haribo",
-    note: "🐭 Le plan Master Ratz absolu : des glucides purs (77 g pour 100 g) pour une poignée de centimes. Pas fait pour le sport, mais le corps s'en fiche : du sucre, c'est du sucre. Mâche bien, bois un peu d'eau avec, et teste à l'entraînement." },
+    note: "🐭 Le plan Master Ratz absolu : des glucides purs (77 g pour 100 g) pour une poignée de centimes. Pas fait pour le sport, mais le corps s'en fiche : du sucre, c'est du sucre." },
   // ---------- Électrolytes ----------
   { marque: "Precision Fuel & Hydration", pays: "🇬🇧", paysNom: "Royaume-Uni", nom: "PH 1500 pastilles", sucres: 1, potassium: 125, magnesium: 12, type: "electrolyte", format: "pastille pour 500 ml", glucides: null, sodium: 750, cafeine: 0, kcal: null, prix: 0.99,
     prixNote: "tube de 10 à 9,90 € chez Hardloop (9,99 € sur precisionhydration.com), déc. 2026",
@@ -708,18 +759,16 @@ const STARTER_REGLES = [
   { emoji: "🗣️", titre: "Cours en pouvant parler", texte: "Si tu ne peux plus dire une phrase, ralentis. Au début, presque toutes les sorties se font à cette allure « conversation »." },
   { emoji: "📅", titre: "3 sorties par semaine", texte: "C'est le bon rythme pour progresser. Laisse un jour de repos entre deux sorties au début." },
   { emoji: "🐢", titre: "Augmente tout doucement", texte: "Ton cœur progresse plus vite que tes tendons. Un repère : pas plus de 10 % de temps de course en plus d'une semaine à l'autre." },
-  { emoji: "😴", titre: "Le repos compte aussi", texte: "C'est pendant le repos que le corps progresse. Dormir, c'est s'entraîner !" },
   { emoji: "💪", titre: "Un peu de renfo", texte: "10 à 15 min de gainage, squats et mollets une ou deux fois par semaine, ça protège des blessures." },
 ];
 
 const STARTER_STRESS = [
   { emoji: "🫶", titre: "Un peu de stress, c'est normal", texte: "Tout le monde stresse avant une première course, même les habitués. C'est ton corps qui se prépare : ça veut dire que ça compte pour toi." },
   { emoji: "🎯", titre: "Ton objectif : la finir, pas la gagner", texte: "Pour une première, finir en t'amusant, c'est déjà une énorme victoire. Pas de chrono à tenir, tu pourras t'en occuper à la deuxième." },
-  { emoji: "🐢", titre: "Pars doucement", texte: "L'erreur numéro 1, c'est de se laisser embarquer par la foule au départ. Garde ton allure de footing : tu auras de quoi accélérer à la fin." },
+  { emoji: "🐢", titre: "Pars à ton rythme", texte: "L'erreur numéro 1, c'est de se laisser embarquer par la foule au départ. Garde ton allure de footing : tu auras de quoi accélérer à la fin." },
   { emoji: "🚶‍♀️", titre: "Marcher n'est pas interdit", texte: "Marcher un peu à un ravito ou dans une côte, ce n'est pas un échec. Beaucoup de gens font des pauses marche et finissent plus frais." },
   { emoji: "🧳", titre: "Prépare tout la veille", texte: "Dossard, tenue, chaussures déjà portées, montre chargée, gel et eau : pose tout sur une chaise. Moins de choses à gérer le matin, moins de stress.", lien: ["sac", "Voir le sac de la veille"] },
   { emoji: "🍝", titre: "Rien de nouveau le jour J", texte: "Pas de nouvelles chaussures, pas de nouveau gel, pas de nouveau petit-déj. Teste tout à l'entraînement avant." },
-  { emoji: "😴", titre: "Dors bien… surtout deux nuits avant", texte: "On dort souvent mal la veille d'une course : c'est normal et sans conséquence. Ce qui compte, c'est d'avoir bien dormi les jours d'avant." },
   { emoji: "⏰", titre: "Arrive en avance", texte: "Prévois 1 h à 1 h 30 avant le départ : retrait du dossard, consigne, toilettes (il y a souvent la queue), échauffement tranquille." },
   { emoji: "🌬️", titre: "Respire et fais redescendre la pression", texte: "Quelques grandes respirations lentes avant le départ, des épaules relâchées, un petit sourire : ça marche vraiment pour calmer le stress." },
   { emoji: "👯‍♀️", titre: "Cours avec une copine", texte: "S'inscrire à deux, c'est motivant, rassurant, et ça rend la ligne d'arrivée encore plus belle. Si tu es seule, tu verras : l'ambiance fait tout." },
@@ -731,13 +780,13 @@ const STARTER_ERREURS = [
   { emoji: "🐭", titre: "Acheter des chaussures carbone à 250 €", texte: "Elles sont faites pour les courses rapides, pas pour débuter. Garde tes sous !" },
   { emoji: "🩹", titre: "Courir avec une douleur qui empire", texte: "Une douleur qui augmente pendant la sortie, on s'arrête. Va voir la rubrique SOS." },
   { emoji: "📊", titre: "Se comparer aux autres sur Strava", texte: "Chacun son rythme. La seule personne à battre, c'est toi le mois dernier." },
-  { emoji: "🏁", titre: "Viser un semi dans 6 semaines", texte: "Commence par un 5 ou un 10 km : c'est déjà une super fête, et ça laisse le temps au corps de s'habituer." },
+  { emoji: "🏁", titre: "Viser un semi dans 6 semaines", texte: "Commence par un 5 ou un 10 km : c'est déjà top, et ça laisse le temps au corps de s'habituer." },
 ];
 
 const STARTER_APPLIS = [
   { nom: "Decathlon Coach", texte: "Des plans gratuits pour débuter, avec un coach audio.", url: "https://www.decathloncoach.com/fr/home/coaching/programs/sport" },
   { nom: "Nike Run Club", texte: "Des courses guidées en audio, parfaites pour les premières sorties.", url: "https://www.nike.com/fr/nrc-app" },
-  { nom: "Strava", texte: "Pour garder une trace de tes sorties et suivre les copines.", url: "https://www.strava.com/" },
+  { nom: "Strava", texte: "Pour garder une trace de tes sorties et suivre les potes.", url: "https://www.strava.com/" },
 ];
 
 /* ---------- Courir dans Paris : les cartes officielles de la Ville (open data) ---------- */
@@ -753,10 +802,10 @@ const PARIS_PRATIQUE = [
 const UNIVERS = [
   { id: "bons-plans", emoji: "🐭", nom: "Matos & bons plans", texte: "Mes favoris, le comparateur de gels et électrolytes, et les réductions", couleur: "t-lilac",
     rubriques: [["matos", "Mes favoris"], ["gels", "Comparateur gels"], ["reducs", "Réductions"]] },
-  { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Plans et applis, semaine type, allures VMA, prédicteur, séances types, temps de passage, règle des 10 % et coach", couleur: "t-coral",
-    rubriques: [["plans", "Plans & applis"], ["plannings", "Semaine type"], ["vma", "Allures VMA"], ["predict", "Prédicteur"], ["seances", "Séances types"], ["passage", "Temps de passage"], ["progression", "Règle des 10 %"], ["coach", "Prendre un coach"]] },
-  { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Calcul des glucides, nutrition et sac de la veille", couleur: "t-lime",
-    rubriques: [["glucides", "Calcul glucides"], ["nutrition", "Nutrition"], ["sac", "Sac de la veille"]] },
+  { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Les grands principes, les plans, les séances types, l'échauffement, la technique et tous les calculateurs", couleur: "t-coral",
+    rubriques: [["principes", "Les principes"], ["plans", "Plans & applis"], ["plannings", "Semaine type"], ["vma", "Allures VMA"], ["predict", "Prédicteur"], ["seances", "Séances types"], ["echauffement", "Échauffement"], ["technique", "Technique"], ["progression", "Règle des 10 %"], ["coach", "Prendre un coach"]] },
+  { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Nutrition, calcul des glucides, temps de passage et sac de la veille", couleur: "t-lime",
+    rubriques: [["nutrition", "Nutrition"], ["glucides", "Calcul glucides"], ["passage", "Temps de passage"], ["sac", "Sac de la veille"]] },
   { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Le kit, un programme de 0 à 30 minutes et les règles d'or pour te lancer", couleur: "t-yellow",
     rubriques: [["starter", "Les essentiels"], ["glossaire", "Le glossaire"]] },
   { id: "paris", emoji: "📍", nom: "Bouger à Paris", texte: "Mes cours de sport préférés, les fontaines et les toilettes", couleur: "t-sky",

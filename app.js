@@ -655,8 +655,10 @@ renderPredict();
 $("#nutri-regles").innerHTML = NUTRITION_REGLES.map((t) => `
   <div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p></div></div>`).join("");
 $("#nutri-dist").innerHTML = NUTRITION_DISTANCES.map((d) => `<div class="dist-tab"><b>${esc(d.dist)}</b><p>${esc(d.texte)}</p></div>`).join("");
-$("#nutri-ratz").innerHTML = NUTRITION_RATZ.map((f) => `
+const ratzHtml = NUTRITION_RATZ.map((f) => `
   <div class="food"><span class="em">${f.emoji}</span><div><b>${esc(f.nom)}</b><span class="carb">${esc(f.glucides)}</span><p>${esc(f.astuce)}</p></div></div>`).join("");
+$("#nutri-ratz").innerHTML = ratzHtml;
+$("#nutri-ratz-bis").innerHTML = ratzHtml; // même liste, aussi sous le comparateur
 
 /* ---------- Jour J : sac (les cases cochées restent en mémoire dans le navigateur) ---------- */
 (() => {
@@ -1052,6 +1054,25 @@ $("#starter-paris").innerHTML = PARIS_PRATIQUE.map((p) => `
       ${link(p.lien, "Ouvrir dans Spotify")}` : ""}
     </article>`;
   }).join("");
+})();
+
+/* ---------- Principes, échauffement, technique ---------- */
+(() => {
+  const tips = (arr) => arr.map((t) => `
+  <div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p>${t.lien ? `<a class="card-link" href="#${t.lien[0]}">${esc(t.lien[1])}</a>` : ""}</div></div>`).join("");
+  const remplir = (id, arr) => { const el = document.getElementById(id); if (el && typeof arr !== "undefined") el.innerHTML = tips(arr); };
+  if (typeof PRINCIPES !== "undefined") remplir("principes-list", PRINCIPES);
+  if (typeof ZONES !== "undefined") $("#zones").innerHTML = ZONES.map((z) => `
+    <div class="zone t-${z.couleur}">
+      <div class="pace-head"><b>${z.emoji} ${esc(z.nom)}</b><span class="pct">${esc(z.pct)}</span></div>
+      <p class="zone-parole">🗣️ ${esc(z.parole)}</p>
+      <p>${esc(z.usage)}</p>
+    </div>`).join("");
+  if (typeof ECHAUFFEMENT_ETAPES !== "undefined") $("#echauffement-etapes").innerHTML = ECHAUFFEMENT_ETAPES.map((e) => `
+    <li><div><b>${esc(e.titre)}</b><span class="warmup-duree">${esc(e.duree)}</span></div><p>${esc(e.texte)}</p></li>`).join("");
+  if (typeof GAMMES !== "undefined") remplir("gammes", GAMMES);
+  if (typeof ECHAUFFEMENT_SITUATIONS !== "undefined") remplir("echauffement-situations", ECHAUFFEMENT_SITUATIONS);
+  if (typeof TECHNIQUE !== "undefined") remplir("technique-list", TECHNIQUE);
 })();
 
 /* ---------- Liens rapides (LIENS_RAPIDES dans content.js) ---------- */

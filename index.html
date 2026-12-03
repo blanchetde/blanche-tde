@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=75">
+  <link rel="stylesheet" href="styles.css?v=89">
 </head>
 <body>
 
@@ -70,7 +70,7 @@
       <h2>Tu veux te mettre à courir ?</h2>
       <p>Tout ce qu'il te faut pour débuter sans te ruiner : le kit, un programme de 8 semaines et les erreurs que j'aurais aimé éviter.</p>
     </div>
-    <h3 class="sub">🛍️ Le kit Master Ratz</h3>
+    <h3 class="sub">🛍️ Les essentiels</h3>
     <div class="ratz-food" id="starter-kit"></div>
     <div class="starter-budget" id="starter-budget"></div>
 
@@ -97,12 +97,25 @@
   <section id="glossaire" class="section">
     <div class="section-head">
       <span class="tag t-lilac">📖 Glossaire</span>
-      <h2>Le running, en VF</h2>
+      <h2>Dictionnaire</h2>
       <p>VMA, fractionné, PR, négatif split... Les mots qu'on entend tout le temps entre coureurs, expliqués simplement.</p>
     </div>
     <input type="search" id="glossaire-search" class="glossaire-search" placeholder="🔎 Chercher un mot" aria-label="Chercher un mot du glossaire" autocomplete="off">
     <div class="tips" id="glossaire-list"></div>
     <p class="disclaimer" id="glossaire-vide" hidden>Aucun mot trouvé 🐭 Essaie avec un autre.</p>
+  </section>
+
+  <!-- GRANDS PRINCIPES -->
+  <section id="principes" class="section">
+    <div class="section-head">
+      <span class="tag t-mint">🧠 Les bases</span>
+      <h2>Les grands principes</h2>
+      <p>Avant les plans et les séances, les quelques règles qui expliquent pourquoi on s'entraîne comme ça. Comprends-les et tu sauras lire n'importe quel plan.</p>
+    </div>
+    <div class="tips" id="principes-list"></div>
+    <h3 class="sub">🌡️ Les 3 zones d'intensité</h3>
+    <p class="zones-intro">Pas besoin de montre pour savoir à quelle intensité tu cours : le test de la parole suffit.</p>
+    <div class="zones" id="zones"></div>
   </section>
 
   <!-- PLANS GRATUITS -->
@@ -270,6 +283,7 @@
       <div class="pred-results" id="pred-results"></div>
       <div class="pred-vma" id="pred-vma"></div>
       <p class="disclaimer">💡 Calcul avec la formule de Riegel, la plus utilisée pour ce genre d'estimation. C'est une projection « si tu es aussi bien préparée sur la nouvelle distance » : pour le marathon, elle est souvent optimiste si tu manques de sorties longues.</p>
+      <p class="disclaimer">⏱️ Et le jour J ? Prépare ton allure course par course dans <a href="#passage">les temps de passage</a> (page « Jour de course »).</p>
     </div>
   </section>
 
@@ -300,36 +314,31 @@
     <p class="disclaimer">💡 Séances classiques inspirées des méthodes de Véronique Billat (30/30), Georges Gacon (45/15) et Jack Daniels (seuil et allures). Les allures sont des repères : par forte chaleur, dans le vent ou si tu es fatiguée, ralentis un peu.</p>
   </section>
 
-  <!-- TEMPS DE PASSAGE -->
-  <section id="passage" class="section">
+  <!-- ÉCHAUFFEMENT -->
+  <section id="echauffement" class="section">
     <div class="section-head">
-      <span class="tag t-yellow">⏱️ Jour J</span>
-      <h2>Tes temps de passage</h2>
-      <p>Choisis ta course et ton objectif : je te donne l'heure de passage à chaque repère, pour savoir en direct si tu es dans les temps.</p>
+      <span class="tag t-orange">🔥 Échauffement</span>
+      <h2>Bien s'échauffer</h2>
+      <p>10 à 25 minutes qui changent tout : tu cours mieux, plus vite, et tu limites les blessures. Voici la routine complète, et comment l'adapter.</p>
     </div>
-    <div class="predict-form">
-      <span class="ctrl-label">Ma course</span>
-      <div class="seg" id="pas-dist">
-        <button data-d="5">5 km</button>
-        <button data-d="10" class="on">10 km</button>
-        <button data-d="21.0975">Semi</button>
-        <button data-d="42.195">Marathon</button>
-      </div>
-      <span class="ctrl-label">Mon objectif</span>
-      <div class="time-row">
-        <label><input type="number" id="pas-h" inputmode="numeric" min="0" max="9" value="0" aria-label="Heures"><span>h</span></label>
-        <label><input type="number" id="pas-m" inputmode="numeric" min="0" max="59" value="45" aria-label="Minutes"><span>min</span></label>
-        <label><input type="number" id="pas-s" inputmode="numeric" min="0" max="59" value="0" aria-label="Secondes"><span>s</span></label>
-      </div>
-      <span class="ctrl-label">Ma stratégie</span>
-      <div class="seg" id="pas-strat">
-        <button data-s="0" class="on">Allure régulière</button>
-        <button data-s="1">Départ prudent</button>
-      </div>
+    <h3 class="sub">📋 La routine complète</h3>
+    <ol class="warmup" id="echauffement-etapes"></ol>
+    <h3 class="sub">🦵 Les gammes, une par une</h3>
+    <div class="tips" id="gammes"></div>
+    <h3 class="sub">🤔 J'adapte selon ma séance</h3>
+    <div class="tips" id="echauffement-situations"></div>
+  </section>
+
+  <!-- TECHNIQUE -->
+  <section id="technique" class="section">
+    <div class="section-head">
+      <span class="tag t-sky">🏃‍♀️ Technique</span>
+      <h2>La technique de course</h2>
+      <p>Il n'y a pas une seule « bonne » foulée, mais quelques repères simples pour courir plus relâchée, plus efficace et avec moins de chocs.</p>
     </div>
-    <div class="pas-summary" id="pas-summary"></div>
-    <div class="pas-table-wrap"><table class="pas-table" id="pas-table"></table></div>
-    <p class="disclaimer" id="pas-note">💡 Les temps sont des repères : adapte-les au dénivelé et aux sensations du jour.</p>
+    <h3 class="sub">✅ Les repères, de la tête aux pieds</h3>
+    <div class="tips" id="technique-list"></div>
+    <p class="disclaimer">💡 Une douleur qui revient toujours au même endroit ? Ça peut venir de la foulée : un bilan chez un kiné ou un podologue du sport vaut le coup.</p>
   </section>
 
   <!-- RÈGLE DES 10 % -->
@@ -361,9 +370,16 @@
   <section id="jourj" class="section">
     <div class="section-head">
       <span class="tag t-lilac">🎒 Jour J</span>
-      <h2>Glucides, nutrition & sac de course</h2>
-      <p>Calcule ce qu'il te faut, mange bien pendant la course sans te ruiner, et n'oublie rien la veille.</p>
+      <h2>Nutrition, glucides, temps de passage & sac de course</h2>
+      <p>Mange bien pendant la course sans te ruiner, calcule ce qu'il te faut, prépare tes temps de passage et n'oublie rien la veille.</p>
     </div>
+    <h3 class="sub" id="nutrition">🍌 Combien manger pendant la course ?</h3>
+    <div class="tips" id="nutri-regles"></div>
+    <div class="dist-tabs" id="nutri-dist"></div>
+    <h3 class="sub">🐭 Les alternatives aux gels</h3>
+    <div class="ratz-food" id="nutri-ratz"></div>
+    <p class="disclaimer">💡 Les quantités de glucides sont des ordres de grandeur. Pour comparer les gels du commerce, file au <a href="#gels">comparateur</a> !</p>
+
     <h3 class="sub" id="glucides">🧮 Calcule tes besoins en glucides</h3>
     <div class="predict-form carb-form">
       <span class="ctrl-label">Ma course</span>
@@ -394,12 +410,31 @@
     <div id="carb-result"></div>
     <p class="disclaimer">💡 Repères des recommandations sportives : rien sous 1 h, 30 à 60 g par heure jusqu'à 2 h 30, et jusqu'à 90 g par heure au-delà pour un estomac entraîné (avec un mélange glucose-fructose). Teste toujours ton plan à l'entraînement, jamais pour la première fois le jour J !</p>
 
-    <h3 class="sub" id="nutrition">🍌 Combien manger pendant la course ?</h3>
-    <div class="tips" id="nutri-regles"></div>
-    <div class="dist-tabs" id="nutri-dist"></div>
-    <h3 class="sub">🐭 Les alternatives Master Ratz aux gels</h3>
-    <div class="ratz-food" id="nutri-ratz"></div>
-    <p class="disclaimer">💡 Les quantités de glucides sont des ordres de grandeur. Pour comparer les gels du commerce, file au <a href="#gels">comparateur</a> !</p>
+    <h3 class="sub" id="passage">⏱️ Tes temps de passage</h3>
+    <p class="predict-intro">Choisis ta course et ton objectif : je te donne l'heure de passage à chaque repère, pour savoir en direct si tu es dans les temps.</p>
+    <div class="predict-form">
+      <span class="ctrl-label">Ma course</span>
+      <div class="seg" id="pas-dist">
+        <button data-d="5">5 km</button>
+        <button data-d="10" class="on">10 km</button>
+        <button data-d="21.0975">Semi</button>
+        <button data-d="42.195">Marathon</button>
+      </div>
+      <span class="ctrl-label">Mon objectif</span>
+      <div class="time-row">
+        <label><input type="number" id="pas-h" inputmode="numeric" min="0" max="9" value="0" aria-label="Heures"><span>h</span></label>
+        <label><input type="number" id="pas-m" inputmode="numeric" min="0" max="59" value="45" aria-label="Minutes"><span>min</span></label>
+        <label><input type="number" id="pas-s" inputmode="numeric" min="0" max="59" value="0" aria-label="Secondes"><span>s</span></label>
+      </div>
+      <span class="ctrl-label">Ma stratégie</span>
+      <div class="seg" id="pas-strat">
+        <button data-s="0" class="on">Allure régulière</button>
+        <button data-s="1">Départ prudent</button>
+      </div>
+    </div>
+    <div class="pas-summary" id="pas-summary"></div>
+    <div class="pas-table-wrap"><table class="pas-table" id="pas-table"></table></div>
+    <p class="disclaimer" id="pas-note">💡 Les temps sont des repères : adapte-les au dénivelé et aux sensations du jour.</p>
 
     <h3 class="sub" id="sac">🎒 Mon sac de la veille</h3>
     <div class="bag">
@@ -446,6 +481,10 @@
       <p>C'est un repère pour comparer, pas une vérité absolue : le meilleur gel reste celui que ton ventre supporte !</p>
     </details>
     <p class="disclaimer" id="gel-note">💡 Prix indicatifs relevés en ligne : ils changent selon les sites et les promos.</p>
+
+    <h3 class="sub">🐭 Les alternatives aux gels</h3>
+    <div class="ratz-food" id="nutri-ratz-bis"></div>
+    <p class="disclaimer">💡 Les quantités de glucides sont des ordres de grandeur. Pour savoir combien en prendre pendant ta course, va au <a href="#glucides">calcul des glucides</a> !</p>
   </section>
 
   <!-- MATOS -->
@@ -532,14 +571,13 @@
 <footer class="footer">
   <p>On se retrouve sur Insta ?</p>
   <a class="btn" id="insta-bottom" target="_blank" rel="noopener">📸 @blanche.tde</a>
-  <small>Fait avec 🧀 par une Master Ratz</small>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <button class="to-top" id="to-top" aria-label="Remonter en haut de la page" hidden>↑</button>
 
-<script src="content.js?v=75"></script>
-<script src="app.js?v=75"></script>
+<script src="content.js?v=89"></script>
+<script src="app.js?v=89"></script>
 </body>
 </html>

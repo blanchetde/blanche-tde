@@ -858,3 +858,19 @@ html:has(body.in-u) { scroll-padding-top: 124px; }
 .seances-cotes .sub { margin-top: 0; }
 .seances-plus { display: flex; justify-content: center; margin-top: 14px; }
 .seances-plus[hidden] { display: none; }
+
+/* ---------- Principes, échauffement ---------- */
+.zones-intro { color: var(--muted); margin-bottom: 10px; }
+.zones { display: grid; gap: 10px; }
+.zone { border: var(--border); border-radius: 16px; padding: 12px 14px; box-shadow: 3px 3px 0 var(--ink); }
+.zone .pct { font-size: 12px; font-weight: 700; background: var(--paper); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 8px; }
+.zone p { font-size: 14px; }
+.zone .zone-parole { font-weight: 700; font-size: 15px; margin: 4px 0 2px; }
+.warmup { list-style: none; counter-reset: wu; display: grid; gap: 10px; }
+.warmup li { counter-increment: wu; position: relative; background: var(--paper); border: var(--border); border-radius: 16px; padding: 12px 14px 12px 56px; }
+.warmup li::before { content: counter(wu); position: absolute; left: 12px; top: 12px; width: 32px; height: 32px; border-radius: 50%; background: var(--orange); border: 2px solid var(--ink); display: grid; place-items: center; font-family: var(--font-title); font-weight: 800; }
+.warmup li > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.warmup li b { font-family: var(--font-title); font-size: 17px; }
+.warmup-duree { font-size: 12px; font-weight: 700; border: 2px solid var(--ink); border-radius: 999px; padding: 1px 8px; background: var(--cream); }
+.warmup li p { font-size: 14px; color: var(--muted); margin-top: 2px; }
+@media (min-width: 720px) { .zones { grid-template-columns: repeat(3, 1fr); } }
