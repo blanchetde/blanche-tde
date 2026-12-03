@@ -58,13 +58,13 @@ const CODES_PROMO = [
 ];
 
 const ASTUCES_REDUC = [
-  { emoji: "🐭", titre: "Viser les soldes", texte: "Les soldes d'hiver commencent début janvier et ceux d'été fin juin. C'est le moment pour les chaussures de l'an dernier." },
-  { emoji: "🐭", titre: "Prendre l'ancien modèle", texte: "Quand une nouvelle version sort, la précédente baisse souvent de 30 à 40 %. Et elle est quasi identique." },
-  { emoji: "🐭", titre: "La seconde main", texte: "Vinted et les rayons « seconde vie » des magasins de sport, parfaits pour le textile et le vélo." },
-  { emoji: "🐭", titre: "Les cartes de fidélité", texte: "Gratuites dans la plupart des enseignes sport : points, offres d'anniversaire, ventes privées." },
-  { emoji: "🐭", titre: "Les cours d'essai", texte: "Presque toutes les salles offrent un premier cours gratuit ou à prix réduit." },
-  { emoji: "🐭", titre: "Ton CE (ou CSE)", texte: "Regarde la plateforme de ton comité d'entreprise : réductions sur les marques de sport, billets, abonnements de salle et parfois même les dossards." },
-  { emoji: "🐭", titre: "Si t'es étudiant·e", texte: "Inscris-toi sur Student Beans et UNiDAYS : beaucoup de marques de running y ont des codes étudiants.", liens: [["Student Beans", "https://www.studentbeans.com/fr"], ["UNiDAYS", "https://www.myunidays.com/FR/fr-FR"]] },
+  { emoji: "🏢", titre: "Ton CE (ou CSE)", texte: "Regarde la plateforme de ton comité d'entreprise : réductions sur les marques de sport, billets, abonnements de salle et parfois même les dossards." },
+  { emoji: "🎓", titre: "Si t'es étudiant·e", texte: "Inscris-toi sur Student Beans et UNiDAYS : beaucoup de marques de running y ont des codes étudiants.", liens: [["Student Beans", "https://www.studentbeans.com/fr"], ["UNiDAYS", "https://www.myunidays.com/FR/fr-FR"]] },
+  { emoji: "🎟️", titre: "Les cours d'essai", texte: "Presque toutes les salles offrent un premier cours gratuit ou à prix réduit." },
+  { emoji: "💳", titre: "Les cartes de fidélité et les newsletters", texte: "Gratuites dans la plupart des enseignes sport : points, offres d'anniversaire, ventes privées. Et en t'inscrivant à la newsletter, tu as souvent une réduction sur ta première commande." },
+  { emoji: "👟", titre: "Prendre l'ancien modèle", texte: "Quand une nouvelle version sort, la précédente baisse souvent de 30 à 40 %. Et elle est quasi identique." },
+  { emoji: "♻️", titre: "La seconde main", texte: "Vinted et les rayons « seconde vie » des magasins de sport, parfaits pour le textile et le vélo." },
+  { emoji: "🔎", titre: "Joko ou Coupert pour les codes promo", texte: "Des applis et extensions gratuites qui cherchent les codes promo pour toi au moment de payer, et te reversent un peu de cashback.", liens: [["Joko", "https://www.joko.com/"], ["Coupert", "https://www.coupert.com/"]] },
 ];
 
 /* ---------- Mes cours préférés à Paris ---------- */
