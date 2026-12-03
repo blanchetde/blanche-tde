@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=110">
+  <link rel="stylesheet" href="styles.css?v=112">
 </head>
 <body>
 
@@ -621,11 +621,15 @@
       <span class="tag t-sky">👟 Matos</span>
       <h2>Mes favoris</h2>
     </div>
-    <div class="cards" id="matos-list"></div>
-    <p class="budget-legend">Prix de l'article : <b>€</b> moins de 30 € · <b>€€</b> de 30 à 100 € · <b>€€€</b> plus de 100 €</p>
-    <h3 class="sub">🍋 Ma nutrition préférée</h3>
-    <div class="cards" id="nutri-fav"></div>
-    <p class="budget-legend">Prix par portion : <b>€</b> moins de 1,50 € · <b>€€</b> de 1,50 à 3 € · <b>€€€</b> plus de 3 €</p>
+    <div class="filters" id="matos-filters"></div>
+    <div id="matos-panel">
+      <div class="cards" id="matos-list"></div>
+      <p class="budget-legend">Prix de l'article : <b>€</b> moins de 30 € · <b>€€</b> de 30 à 100 € · <b>€€€</b> plus de 100 €</p>
+    </div>
+    <div id="nutri-panel" hidden>
+      <div class="cards" id="nutri-fav"></div>
+      <p class="budget-legend">Prix par portion : <b>€</b> moins de 1,50 € · <b>€€</b> de 1,50 à 3 € · <b>€€€</b> plus de 3 €</p>
+    </div>
   </section>
 
   <!-- PLAYLISTS -->
@@ -723,7 +727,7 @@
 <!-- Statistiques de visite sans cookies : tableau de bord sur https://masteratz.goatcounter.com -->
 <script>window.goatcounter = { no_onload: true };</script>
 <script data-goatcounter="https://masteratz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="content.js?v=110"></script>
-<script src="app.js?v=110"></script>
+<script src="content.js?v=112"></script>
+<script src="app.js?v=112"></script>
 </body>
 </html>

@@ -204,8 +204,8 @@ renderWeek();
 
 /* ---------- Matos ---------- */
 const budgetTag = (x) => x.budget ? `<span class="budget" title="${esc(x.budgetNote || "")}">${esc(x.budget)}</span>` : "";
-const matosEmoji = (cat) => { const c = cat.toLowerCase(); return c.includes("short") ? "🩳" : c.includes("brassi") ? "🎽" : c.includes("lunette") ? "🕶️" : "👟"; };
-$("#matos-list").innerHTML = MATOS.map((m) => {
+const matosEmoji = (cat) => { const c = cat.toLowerCase(); return c.includes("short") ? "🩳" : c.includes("brassi") ? "🎽" : c.includes("lunette") ? "🕶️" : c.includes("écouteur") ? "🎧" : "👟"; };
+const matosCarte = (m) => {
   const fav = /short|préféré/i.test(m.cat);
   return `
   <article class="card ${fav ? "fav" : ""}">
@@ -217,7 +217,28 @@ $("#matos-list").innerHTML = MATOS.map((m) => {
     ${m.prix ? `<p class="price">💶 ${esc(m.prix)}</p>` : ""}
     ${link(m.lien, "Voir le produit")}
   </article>`;
-}).join("");
+};
+
+/* ---------- Mes favoris : des onglets (chaussures, vêtements, accessoires, nutrition) ---------- */
+(() => {
+  const groupes = [...new Set(MATOS.map((m) => m.groupe || "Autres")), "Nutrition"];
+  let actif = groupes[0];
+  const afficher = () => {
+    $("#matos-filters").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.textContent === actif));
+    const nutri = actif === "Nutrition";
+    $("#matos-panel").hidden = nutri;
+    $("#nutri-panel").hidden = !nutri;
+    if (!nutri) $("#matos-list").innerHTML = MATOS.filter((m) => (m.groupe || "Autres") === actif).map(matosCarte).join("");
+  };
+  $("#matos-filters").innerHTML = groupes.map((g) => `<button>${esc(g)}</button>`).join("");
+  $("#matos-filters").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    actif = b.textContent;
+    afficher();
+  });
+  afficher();
+})();
 
 /* ---------- Ma nutrition préférée ---------- */
 $("#nutri-fav").innerHTML = NUTRITION_FAV.map((n) => `

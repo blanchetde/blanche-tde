@@ -190,14 +190,18 @@ const COURS_BONS_PLANS = [
 
 /* ---------- Mon matos ----------
    budget : le symbole prix de l'article. "€" moins de 30 €, "€€" de 30 à 100 €, "€€€" plus de 100 €.
-   budgetNote : le prix approximatif, affiché au survol (facultatif). */
+   budgetNote : le prix approximatif, affiché au survol (facultatif).
+   groupe : l'onglet où l'article s'affiche ("Chaussures", "Vêtements" ou "Accessoires"). Un nouveau nom crée un nouvel onglet. */
 const MATOS = [
-  { cat: "Chaussures", nom: "ASICS Superblast 3", usage: "Sorties longues", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Plus de 100 €", photo: "photos/asicssuperblast3.webp", lien: "#" },
-  { cat: "Chaussures", nom: "Saucony Endorphin Azura", usage: "Fractionné et seuil", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Environ 160 €", photo: "photos/sauconyazura.jpeg", lien: "#" },
-  { cat: "Chaussures", nom: "adidas Adizero Adios Pro 4", usage: "Les jours de course", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Environ 250 € (souvent moins cher en promo)", photo: "photos/adidasadiospro4.jpg", lien: "#" },
-  { cat: "Mon short préféré", nom: "On Performance Tights Shorts", usage: "", pourquoi: "", prix: "", budget: "€€", budgetNote: "Environ 70 €", photo: "photos/onshorts.avif", lien: "#" },
-  { cat: "Ma brassière préférée", nom: "Brassière Hoka Race Day", usage: "", pourquoi: "", prix: "", budget: "€€", budgetNote: "Entre 30 et 100 €", photo: "photos/hokabrassiere.jpg", lien: "#" },
-  { cat: "Mes lunettes préférées", nom: "Blazt Vision™ lunettes de vitesse", usage: "", pourquoi: "", prix: "", budget: "€€", budgetNote: "59,99 €", photo: "", lien: "https://www.blazt.fr/products/vision%E2%84%A2-lunettes-de-vitesse?variant=54651426832725" },
+  { cat: "Chaussures", groupe: "Chaussures", nom: "ASICS Superblast 3", usage: "Sorties longues", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Plus de 100 €", photo: "photos/asicssuperblast3.webp", lien: "#" },
+  { cat: "Chaussures", groupe: "Chaussures", nom: "Saucony Endorphin Azura", usage: "Fractionné et seuil", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Environ 160 €", photo: "photos/sauconyazura.jpeg", lien: "#" },
+  { cat: "Chaussures", groupe: "Chaussures", nom: "adidas Adizero Adios Pro 4", usage: "Les jours de course", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Environ 250 € (souvent moins cher en promo)", photo: "photos/adidasadiospro4.jpg", lien: "#" },
+  { cat: "Mon short préféré", groupe: "Vêtements", nom: "On Performance Tights Shorts", usage: "", pourquoi: "", prix: "", budget: "€€", budgetNote: "Environ 70 €", photo: "photos/onshorts.avif", lien: "#" },
+  { cat: "Ma brassière préférée", groupe: "Vêtements", nom: "Brassière Hoka Race Day", usage: "", pourquoi: "", prix: "", budget: "€€", budgetNote: "Entre 30 et 100 €", photo: "photos/hokabrassiere.jpg", lien: "#" },
+  { cat: "Mes lunettes préférées", groupe: "Accessoires", nom: "Blazt Vision™ lunettes de vitesse", usage: "", pourquoi: "", prix: "", budget: "€€", budgetNote: "59,99 €", photo: "", lien: "https://www.blazt.fr/products/vision%E2%84%A2-lunettes-de-vitesse?variant=54651426832725" },
+  { cat: "Mes lunettes préférées", groupe: "Accessoires", nom: "Oakley EVZero™ Blades", usage: "", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Environ 197 €", photo: "", lien: "https://www.oakley.com/fr-fr/product/W0OO9454?variant=888392454805" },
+  { cat: "Mes écouteurs préférés", groupe: "Accessoires", nom: "Shokz OpenDots 2", usage: "", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Environ 159 €", photo: "", lien: "https://fr.shokz.com/products/opendots-2" },
+  { cat: "Mes écouteurs préférés", groupe: "Accessoires", nom: "Naenka Runner Pro 2", usage: "", pourquoi: "Ils vont dans l'eau et ne sont pas très chers par rapport aux Shokz.", prix: "", budget: "€€", budgetNote: "Environ 70 €", photo: "", lien: "https://naenka.com/fr/products/runner-pro2-running-headphones" },
 ];
 
 /* ---------- Ma nutrition préférée ----------
