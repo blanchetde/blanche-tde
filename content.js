@@ -31,7 +31,7 @@ const PLANS_GRATUITS = [
 /* ---------- Les applis de plans d'entraînement ----------
    prix : ce qu'on affiche dans l'étiquette (ex. "Gratuit", "Payant"). avis : ton avis (facultatif). */
 const APPLIS_PLANS = [
-  { nom: "Kotcha", prix: "1 mois gratuit avec mon code blanchou", texte: "Appli française de coaching, cofondée par Kilian Jornet et Eliud Kipchoge : un plan du 10 km au marathon et au trail, qui se réajuste si tu rates une séance.", url: "https://www.kotcha.com/fr", avis: "" },
+  { nom: "Kotcha", prix: "1 mois gratuit avec mon code BLANCHOU", texte: "Appli française de coaching, cofondée par Kilian Jornet et Eliud Kipchoge : un plan du 10 km au marathon et au trail, qui se réajuste si tu rates une séance.", url: "https://www.kotcha.com/fr", avis: "" },
   { nom: "Garmin Coach", prix: "Gratuit avec une Garmin", texte: "Des plans du 5 km au semi qui s'ajustent à tes séances, directement dans Garmin Connect et sur ta montre.", url: "https://www.garmin.com/fr-FR/garmin-coach/", avis: "" },
   { nom: "COROS", prix: "Gratuit avec une COROS", texte: "Des plans tout faits à charger dans l'appli COROS, qui envoie chaque séance sur ta montre.", url: "https://www.coros.com/", avis: "" },
   { nom: "Polar", prix: "Gratuit avec une Polar", texte: "Le programme de course de Polar Flow construit un plan selon ton objectif et ta date de course.", url: "https://www.polar.com/fr/", avis: "" },
@@ -56,7 +56,6 @@ const COACH_OPTIONS = [
    { marque: "Nom de la marque", code: "BLANCHE10", reduc: "-10 %", desc: "Sur toute la boutique", lien: "https://..." },
    Tant que la liste est vide, seules les astuces s'affichent. */
 const CODES_PROMO = [
-  { marque: "Kotcha", code: "blanchou", reduc: "1 mois offert", desc: "Pour tester l'appli de coaching", lien: "https://www.kotcha.com/fr" },
 ];
 
 const ASTUCES_REDUC = [
@@ -575,10 +574,10 @@ const PARIS_PRATIQUE = [
    rubriques : [id de la rubrique ou du sous-titre, nom de l'onglet], dans l'ordre d'affichage.
    Les rubriques qui ne sont dans aucun univers restent sur l'accueil (objectifs, chronos, histoire). */
 const UNIVERS = [
-  { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Les essentiels pour te lancer et tes premiers plannings", couleur: "t-yellow",
-    rubriques: [["starter", "Les essentiels"], ["plannings", "Plannings"]] },
-  { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Plans et applis, allures VMA, prédicteur, règle des 10 % et coach", couleur: "t-coral",
-    rubriques: [["plans", "Plans & applis"], ["vma", "Allures VMA"], ["predict", "Prédicteur"], ["progression", "Règle des 10 %"], ["coach", "Prendre un coach"]] },
+  { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Le kit, un programme de 0 à 30 minutes et les règles d'or pour te lancer", couleur: "t-yellow",
+    rubriques: [["starter", "Les essentiels"]] },
+  { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Plans et applis, semaine type, allures VMA, prédicteur, règle des 10 % et coach", couleur: "t-coral",
+    rubriques: [["plans", "Plans & applis"], ["plannings", "Semaine type"], ["vma", "Allures VMA"], ["predict", "Prédicteur"], ["progression", "Règle des 10 %"], ["coach", "Prendre un coach"]] },
   { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Nutrition, calcul des glucides et sac de la veille", couleur: "t-lime",
     rubriques: [["jourj", "Nutrition"], ["glucides", "Calcul glucides"], ["sac", "Sac de la veille"]] },
   { id: "sante", emoji: "🩹", nom: "Santé & science", texte: "SOS blessure et la science de la perf", couleur: "t-mint",

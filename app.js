@@ -79,6 +79,7 @@ $("#coach-options").innerHTML = tipsCoach(COACH_OPTIONS);
 
 /* ---------- Codes promo ---------- */
 $("#codes-list").hidden = CODES_PROMO.length === 0;
+if (!CODES_PROMO.length) $("#reducs-intro").textContent = "Mes astuces pour ne jamais payer plein pot.";
 $("#codes-list").innerHTML = CODES_PROMO.map((c, i) => `
   <button class="code" data-i="${i}" aria-label="Copier le code ${esc(c.code)}">
     <span class="reduc">${esc(c.reduc)}</span>
