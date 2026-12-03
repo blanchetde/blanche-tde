@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=37">
+  <link rel="stylesheet" href="styles.css?v=43">
 </head>
 <body>
 
@@ -65,22 +65,36 @@
     <h3 class="sub">🙈 Les erreurs de débutant</h3>
     <div class="tips" id="starter-erreurs"></div>
 
-    <h3 class="sub">🚰 Courir dans Paris : eau et toilettes</h3>
-    <div class="tips" id="starter-paris"></div>
-
     <h3 class="sub">📱 Les applis gratuites</h3>
     <div class="tips" id="starter-applis"></div>
-    <p class="disclaimer">💡 Une fois les 30 minutes atteintes, pioche un plan gratuit dans les <a href="#plans">plans gratuits</a> ou dans mes <a href="#plannings">plannings</a>. Les prix du kit sont des ordres de grandeur.</p>
+    <p class="disclaimer">💡 Une fois les 30 minutes atteintes, pioche un plan dans mes <a href="#plannings">plannings</a> ou dans les <a href="#plans">plans et applis</a>. Pour boire ou faire pipi en route : <a href="#paris-pratique">les cartes des fontaines et des toilettes</a>. Les prix du kit sont des ordres de grandeur.</p>
   </section>
 
   <!-- PLANS GRATUITS -->
   <section id="plans" class="section">
     <div class="section-head">
-      <span class="tag t-lime">🆓 Plans gratuits</span>
-      <h2>Des plans d'entraînement gratuits</h2>
-      <p>Pas besoin de payer un coach pour commencer. Voici les sites et applis que je recommande.</p>
+      <span class="tag t-lime">🗓️ Plans & applis</span>
+      <h2>Des plans d'entraînement</h2>
+      <p>Pas besoin de payer un coach pour commencer. Voici les sites gratuits et les applis que je recommande.</p>
     </div>
+    <h3 class="sub">🆓 Les plans gratuits</h3>
     <div class="cards" id="plans-list"></div>
+    <h3 class="sub">📱 Les applis de plans</h3>
+    <div class="tips" id="applis-plans"></div>
+    <p class="disclaimer">💡 Tu as une montre ? Regarde d'abord les plans de sa marque : ils sont souvent gratuits et s'envoient direct sur ton poignet.</p>
+  </section>
+
+  <!-- COACH -->
+  <section id="coach" class="section">
+    <div class="section-head">
+      <span class="tag t-pink">🚀 Next step</span>
+      <h2>Prendre un coach</h2>
+      <p>Les plans tout faits, c'est top pour démarrer. Mais à un moment, un vrai coach peut tout changer.</p>
+    </div>
+    <h3 class="sub">🤔 C'est le moment si…</h3>
+    <div class="tips" id="coach-quand"></div>
+    <h3 class="sub">🧭 Quel type de coach ?</h3>
+    <div class="tips" id="coach-options"></div>
   </section>
 
   <!-- REDUCS -->
@@ -104,6 +118,16 @@
     </div>
     <div class="filters" id="cours-filters"></div>
     <div class="cards" id="cours-list"></div>
+  </section>
+
+  <!-- EAU & TOILETTES -->
+  <section id="paris-pratique" class="section">
+    <div class="section-head">
+      <span class="tag t-sky">🚰 Eau & toilettes</span>
+      <h2>Courir dans Paris sans galérer</h2>
+      <p>Les cartes officielles de la Ville pour trouver une fontaine ou des toilettes gratuites sur ton parcours.</p>
+    </div>
+    <div class="tips" id="starter-paris"></div>
   </section>
 
   <!-- PLANNINGS -->
@@ -145,10 +169,10 @@
     <div class="vma-input">
       <span class="ctrl-label">Ma VMA</span>
       <div class="vma-row">
-        <button class="vma-step" data-d="-0.5" aria-label="Baisser la VMA">−</button>
+        <button class="vma-step" data-d="-0.1" aria-label="Baisser la VMA">−</button>
         <output id="vma-value" class="vma-value">14</output>
         <span class="vma-unit">km/h</span>
-        <button class="vma-step" data-d="0.5" aria-label="Augmenter la VMA">+</button>
+        <button class="vma-step" data-d="0.1" aria-label="Augmenter la VMA">+</button>
       </div>
       <input type="range" id="vma-range" min="9" max="22" step="0.1" value="14" aria-label="Ma VMA en km/h">
       <p class="vma-hint">Tu ne connais pas ta VMA ? Fais le test juste en dessous 👇</p>
@@ -206,19 +230,29 @@
     </div>
   </section>
 
-  <!-- PRÉPA MARATHON -->
-  <section id="prepa" class="section">
+  <!-- RÈGLE DES 10 % -->
+  <section id="progression" class="section">
     <div class="section-head">
-      <span class="tag t-lime">📈 En direct</span>
-      <h2>Suis ma prépa marathon</h2>
-      <p id="prepa-intro"></p>
+      <span class="tag t-lime">📈 Règle des 10 %</span>
+      <h2>Augmenter son kilométrage sans se blesser</h2>
+      <p>Le repère classique : pas plus de 10 % de kilomètres en plus d'une semaine à l'autre, en moyenne. Entre tes chiffres et regarde ta progression.</p>
     </div>
-    <div class="prepa-stats" id="prepa-stats"></div>
+    <div class="prog-form">
+      <label>Mes km cette semaine
+        <input type="number" id="prog-depart" min="5" max="200" step="1" value="25" inputmode="numeric">
+      </label>
+      <label>Mon objectif (km/semaine)
+        <input type="number" id="prog-but" min="5" max="250" step="1" value="40" inputmode="numeric">
+      </label>
+      <label class="prog-check"><input type="checkbox" id="prog-allege" checked> Une semaine allégée toutes les 4 semaines</label>
+    </div>
+    <div class="prepa-stats" id="prog-stats"></div>
     <div class="prepa-chart-wrap">
-      <div class="prepa-chart" id="prepa-chart" role="img"></div>
-      <div class="prepa-legend"><span><i class="lg-done"></i>Fait</span><span><i class="lg-now"></i>Cette semaine</span><span><i class="lg-todo"></i>À venir</span><span>🏁 Course</span></div>
+      <div class="prepa-chart" id="prog-chart" role="img"></div>
+      <div class="prepa-legend"><span><i class="lg-done"></i>On monte (+10 %)</span><span><i class="lg-light"></i>Semaine allégée</span><span><i class="lg-now"></i>Objectif atteint</span></div>
     </div>
-    <div class="prepa-notes" id="prepa-notes"></div>
+    <h3 class="sub">🐭 À savoir</h3>
+    <div class="tips" id="prog-tips"></div>
   </section>
 
   <!-- JOUR J -->
@@ -316,7 +350,7 @@
     <div class="section-head">
       <span class="tag t-sky">👟 Matos</span>
       <h2>Ce que je porte vraiment</h2>
-      <p>Mes chaussures et mon short préféré, testés et usés jusqu'au bout.</p>
+      <p>Mes chaussures, mon short et ma brassière préférés, testés et usés jusqu'au bout.</p>
     </div>
     <div class="cards" id="matos-list"></div>
   </section>
@@ -407,7 +441,7 @@
   <button class="palette-toggle" id="palette-toggle" aria-label="Changer la palette de couleurs" aria-expanded="false">🎨</button>
 </div>
 
-<script src="content.js?v=37"></script>
-<script src="app.js?v=37"></script>
+<script src="content.js?v=43"></script>
+<script src="app.js?v=43"></script>
 </body>
 </html>

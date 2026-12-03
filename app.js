@@ -70,6 +70,13 @@ $("#plans-list").innerHTML = PLANS_GRATUITS.map((p) => `
     ${link(p.lien, "Voir le site")}
   </article>`).join("");
 
+/* ---------- Applis de plans & coach ---------- */
+$("#applis-plans").innerHTML = APPLIS_PLANS.map((a) => `
+  <div class="tip"><span class="em">📲</span><div><b>${esc(a.nom)}</b> <span class="mini-tag">${esc(a.prix)}</span><p>${esc(a.texte)}</p>${a.avis ? `<p class="quote">${esc(a.avis)}</p>` : ""}${link(a.url, "Découvrir")}</div></div>`).join("");
+const tipsCoach = (l) => l.map((t) => `<div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p>${t.url ? link(t.url, "Trouver un club") : ""}</div></div>`).join("");
+$("#coach-quand").innerHTML = tipsCoach(COACH_QUAND);
+$("#coach-options").innerHTML = tipsCoach(COACH_OPTIONS);
+
 /* ---------- Codes promo ---------- */
 $("#codes-list").hidden = CODES_PROMO.length === 0;
 $("#codes-list").innerHTML = CODES_PROMO.map((c, i) => `
@@ -161,9 +168,9 @@ function renderWeek() {
 renderWeek();
 
 /* ---------- Matos ---------- */
-const matosEmoji = (cat) => (cat.toLowerCase().includes("short") ? "🩳" : "👟");
+const matosEmoji = (cat) => { const c = cat.toLowerCase(); return c.includes("short") ? "🩳" : c.includes("brassi") ? "🎽" : "👟"; };
 $("#matos-list").innerHTML = MATOS.map((m) => {
-  const fav = m.cat.toLowerCase().includes("short");
+  const fav = /short|préféré/i.test(m.cat);
   return `
   <article class="card ${fav ? "fav" : ""}">
     <div class="matos-photo">${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.nom)}" loading="lazy">` : matosEmoji(m.cat)}</div>
@@ -394,46 +401,36 @@ if (recRaccourcis.length) {
 }
 renderPredict();
 
-/* ---------- Suis ma prépa marathon ---------- */
+/* ---------- Règle des 10 % ---------- */
 (() => {
-  const P = PREPA_MARATHON;
-  const SEMAINE = 7 * 86400000;
-  const nbSemaines = Math.ceil((jour(P.date) - jour(P.debut)) / SEMAINE);
-  const idxNow = Math.floor((new Date() - jour(P.debut)) / SEMAINE);
-  const faites = P.semaines.filter((s) => s && s.km);
-  const maxKm = Math.max(60, ...faites.map((s) => s.km));
-  const totalKm = faites.reduce((t, s) => t + s.km, 0);
-  const plusLongue = Math.max(0, ...faites.map((s) => s.sortieLongue || 0));
-
-  $("#prepa-intro").textContent = `Objectif : ${P.course} le ${dateFr(P.date)}. Je mets à jour mes kilomètres chaque semaine, reviens voir où j'en suis 👀`;
-  const avantDebut = idxNow < 0;
-  $("#prepa-stats").innerHTML = [
-    avantDebut ? ["Début de la prépa", `J-${joursAvant(P.debut)}`] : ["Semaine", `${Math.min(idxNow + 1, nbSemaines)}/${nbSemaines}`],
-    ["Km au total", `${Math.round(totalKm)} km`],
-    ["Plus longue sortie", plusLongue ? `${plusLongue} km` : "–"],
-    ["Avant le jour J", `J-${Math.max(0, joursAvant(P.date))}`],
-  ].map(([l, v]) => `<div class="pstat"><small>${l}</small><b>${v}</b></div>`).join("");
-
-  const cols = [];
-  for (let i = 0; i < nbSemaines; i++) {
-    const debutS = new Date(jour(P.debut).getTime() + i * SEMAINE);
-    const finS = new Date(debutS.getTime() + SEMAINE);
-    const course = OBJECTIFS.some((o) => o.date && jour(o.date) >= debutS && jour(o.date) < finS);
-    const s = P.semaines[i];
-    const km = s && s.km ? s.km : 0;
-    const cls = [km ? "done" : "todo", i === idxNow ? "now" : ""].join(" ");
-    const h = km ? Math.max(8, Math.round((km / maxKm) * 120)) : 14;
-    const titre = `Semaine ${i + 1} (${debutS.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })})${km ? ` : ${km} km` : ""}${course ? " · course" : ""}`;
-    cols.push(`<div class="pw ${cls}" title="${titre}"><span class="flag">${course ? "🏁" : ""}</span><span class="km">${km || ""}</span><span class="bar" style="height:${h}px"></span><span class="lbl">${i + 1}</span></div>`);
+  const depart = $("#prog-depart"), but = $("#prog-but"), allege = $("#prog-allege");
+  const kmTxt = (k) => String(Math.round(k * 10) / 10).replace(".", ",");
+  function render() {
+    const d = Math.max(5, Number(depart.value) || 0), b = Math.max(5, Number(but.value) || 0);
+    // Semaine 0 = cette semaine, puis +10 % par semaine (ou semaine allégée à -25 %)
+    const semaines = [{ km: d, type: "now0" }];
+    let pic = d;
+    for (let i = 1; pic < b && i <= 40; i++) {
+      if (allege.checked && i % 4 === 0) semaines.push({ km: pic * 0.75, type: "light" });
+      else { pic = Math.min(b, pic * 1.1); semaines.push({ km: pic, type: pic >= b ? "goal" : "up" }); }
+    }
+    const nb = semaines.length - 1;
+    const maxKm = Math.max(...semaines.map((s) => s.km));
+    $("#prog-stats").innerHTML = [
+      ["Max la semaine pro", `${kmTxt(Math.min(Math.max(b, d), d * 1.1))} km`],
+      [b <= d ? "Objectif" : "Objectif atteint en", b <= d ? "Atteint 🎉" : `${nb} sem.`],
+    ].map(([l, v]) => `<div class="pstat"><small>${l}</small><b>${v}</b></div>`).join("");
+    $("#prog-chart").innerHTML = semaines.map((s, i) => {
+      const cls = s.type === "light" ? "light" : s.type === "goal" ? "now" : "done";
+      const h = Math.max(8, Math.round((s.km / maxKm) * 120));
+      return `<div class="pw ${cls}" title="${i === 0 ? "Cette semaine" : `Semaine ${i}`} : ${kmTxt(s.km)} km"><span class="km">${Math.round(s.km)}</span><span class="bar" style="height:${h}px"></span><span class="lbl">${i === 0 ? "auj." : i}</span></div>`;
+    }).join("");
+    $("#prog-chart").setAttribute("aria-label", `De ${kmTxt(d)} à ${kmTxt(b)} km par semaine en ${nb} semaines.`);
   }
-  $("#prepa-chart").innerHTML = cols.join("");
-  $("#prepa-chart").classList.toggle("empty", !faites.length);
-  $("#prepa-chart").setAttribute("aria-label", `Kilomètres par semaine sur ${nbSemaines} semaines de prépa. ${Math.round(totalKm)} km au total pour l'instant.`);
-
-  const notes = P.semaines.map((s, i) => ({ ...s, i })).filter((s) => s.note).slice(-3).reverse();
-  $("#prepa-notes").innerHTML = notes.length
-    ? notes.map((s) => `<p class="pnote"><b>Semaine ${s.i + 1}${s.km ? ` · ${s.km} km` : ""}</b> : ${esc(s.note)}</p>`).join("")
-    : `<p class="pnote">${avantDebut ? `🚀 La prépa commence le ${dateFr(P.debut)} : premières barres très bientôt !` : "📝 Les notes de la semaine arrivent bientôt."}</p>`;
+  [depart, but, allege].forEach((el) => el.addEventListener("input", render));
+  render();
+  $("#prog-tips").innerHTML = PROGRESSION_TIPS.map((t) => `
+    <div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p></div></div>`).join("");
 })();
 
 /* ---------- Jour J : nutrition ---------- */
@@ -726,7 +723,7 @@ $("#starter-paris").innerHTML = PARIS_PRATIQUE.map((p) => `
 
   // Tuiles de l'accueil
   hub.innerHTML = UNIVERS.map((u, i) => `
-    <a href="#${u.id}" class="tile ${u.couleur}${i === 0 ? " t-wide" : ""}">
+    <a href="#${u.id}" class="tile ${u.couleur}${i === 0 || (UNIVERS.length % 2 === 0 && i === UNIVERS.length - 1) ? " t-wide" : ""}">
       <b>${u.emoji}</b><span>${esc(u.nom)}<small>${esc(u.texte)}</small></span></a>`).join("");
 
   // Une page par univers : on y déplace ses rubriques, dans l'ordre

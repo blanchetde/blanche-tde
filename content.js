@@ -28,6 +28,29 @@ const PLANS_GRATUITS = [
   },
 ];
 
+/* ---------- Les applis de plans d'entraînement ----------
+   prix : ce qu'on affiche dans l'étiquette (ex. "Gratuit", "Payant"). avis : ton avis (facultatif). */
+const APPLIS_PLANS = [
+  { nom: "Kotcha", prix: "7 jours gratuits, puis payant", texte: "L'appli de coaching cofondée par Kilian Jornet et Eliud Kipchoge : un plan du 10 km au marathon et au trail, qui se réajuste si tu rates une séance.", url: "https://www.kotcha.com/fr", avis: "" },
+  { nom: "Garmin Coach", prix: "Gratuit avec une Garmin", texte: "Des plans du 5 km au semi qui s'ajustent à tes séances, directement dans Garmin Connect et sur ta montre.", url: "https://www.garmin.com/fr-FR/garmin-coach/", avis: "" },
+  { nom: "COROS", prix: "Gratuit avec une COROS", texte: "Des plans tout faits à charger dans l'appli COROS, qui envoie chaque séance sur ta montre.", url: "https://www.coros.com/", avis: "" },
+  { nom: "Polar", prix: "Gratuit avec une Polar", texte: "Le programme de course de Polar Flow construit un plan selon ton objectif et ta date de course.", url: "https://www.polar.com/fr/", avis: "" },
+  { nom: "Campus Coach", prix: "Payant", texte: "Appli française : un plan personnalisé qui s'adapte à tes résultats, avec des séances guidées.", url: "https://www.campus.coach/", avis: "" },
+];
+
+/* ---------- Next step : prendre un coach ---------- */
+const COACH_QUAND = [
+  { emoji: "📉", titre: "Tu stagnes", texte: "Ça fait des mois que tes chronos ne bougent plus malgré les plans." },
+  { emoji: "🎯", titre: "Tu vises un chrono précis", texte: "Un sub 4h au marathon, un sub 50 au 10 km : un coach calibre chaque séance pour y arriver." },
+  { emoji: "🤕", titre: "Tu te blesses souvent", texte: "Un coach dose la charge et adapte le plan dès qu'une douleur apparaît." },
+  { emoji: "😴", titre: "Tu manques de régularité", texte: "Avoir quelqu'un qui attend tes séances, ça motive à sortir même quand il pleut." },
+];
+const COACH_OPTIONS = [
+  { emoji: "🏟️", titre: "Le club d'athlé", texte: "Le plus Master Ratz : une licence à l'année, des séances encadrées sur piste et des copains pour courir. Cherche un club près de chez toi sur le site de la Fédération.", url: "https://www.athle.fr/" },
+  { emoji: "💻", titre: "Le coach en ligne", texte: "Un plan perso ajusté chaque semaine selon tes données de montre et tes retours. Pratique si tes horaires changent tout le temps." },
+  { emoji: "🤝", titre: "Le coach en vrai", texte: "Des séances en face à face pour travailler ta technique et tes allures. Le plus cher, mais le plus précis." },
+];
+
 /* ---------- Réductions ----------
    Ajoute tes codes partenaires ici, sur le modèle :
    { marque: "Nom de la marque", code: "BLANCHE10", reduc: "-10 %", desc: "Sur toute la boutique", lien: "https://..." },
@@ -69,10 +92,11 @@ const COURS_PARIS = [
 
 /* ---------- Mon matos ----------*/
 const MATOS = [
-  { cat: "Chaussures", nom: "ASICS Superblast 3", usage: "Sorties longues", pourquoi: "", prix: "", photo: "", lien: "#" },
-  { cat: "Chaussures", nom: "Saucony Endorphin Azura", usage: "Fractionné et seuil", pourquoi: "", prix: "", photo: "", lien: "#" },
-  { cat: "Chaussures", nom: "adidas Adizero Adios Pro 4", usage: "Les jours de course", pourquoi: "", prix: "", photo: "", lien: "#" },
-  { cat: "Mon short préféré", nom: "On Performance Tights", usage: "", pourquoi: "", prix: "", photo: "", lien: "#" },
+  { cat: "Chaussures", nom: "ASICS Superblast 3", usage: "Sorties longues", pourquoi: "", prix: "", photo: "photos/asicssuperblast3.webp", lien: "#" },
+  { cat: "Chaussures", nom: "Saucony Endorphin Azura", usage: "Fractionné et seuil", pourquoi: "", prix: "", photo: "photos/sauconyazura.jpeg", lien: "#" },
+  { cat: "Chaussures", nom: "adidas Adizero Adios Pro 4", usage: "Les jours de course", pourquoi: "", prix: "", photo: "photos/adidasadiospro4", lien: "#" },
+  { cat: "Mon short préféré", nom: "On Performance Tights", usage: "", pourquoi: "", prix: "", photo: "photos/onshorts.avif", lien: "#" },
+  { cat: "Ma brassière préférée", nom: "Brassière Hoka", usage: "", pourquoi: "", prix: "", photo: "photos/hokabrassiere.webp", lien: "#" },
 ];
 
 /* ---------- Compètes & chronos ----------
@@ -249,18 +273,13 @@ const SCIENCE = [
   },
 ];
 
-/* ---------- Suis ma prépa marathon ----------
-   Chaque semaine, ajoute une ligne dans "semaines" (la 1re = semaine du 7 décembre).
-   km : kilomètres de la semaine · sortieLongue : ta plus longue sortie (km) · note : un mot sur ta semaine (facultatif) */
-const PREPA_MARATHON = {
-  course: "Marathon de Paris",
-  debut: "2026-12-07",
-  date: "2027-04-04",
-  semaines: [
-    // { km: 45, sortieLongue: 16, note: "Bonnes sensations !" },
-  ],
-};
-
+/* ---------- Règle des 10 % : les conseils sous le calculateur ---------- */
+const PROGRESSION_TIPS = [
+  { emoji: "📊", titre: "Une moyenne, pas une loi", texte: "C'est un repère prudent : l'important est de ne pas faire de gros bond d'une semaine à l'autre." },
+  { emoji: "🛋️", titre: "La semaine allégée", texte: "Toutes les 3 ou 4 semaines, baisse d'environ un quart pour laisser ton corps encaisser." },
+  { emoji: "🤕", titre: "Après une pause ou une blessure", texte: "Reprends plus bas que ton ancien volume et remonte doucement, même si tu te sens en forme." },
+  { emoji: "⚡", titre: "Pas tout en même temps", texte: "Quand tu ajoutes des km, n'ajoute pas en plus du fractionné ou du dénivelé la même semaine." },
+];
 /* ---------- Nutrition de course ---------- */
 const NUTRITION_REGLES = [
   { emoji: "⏱️", titre: "Moins d'1 heure", texte: "Pas besoin de manger pendant la course : un bon repas la veille et de l'eau suffisent." },
@@ -545,14 +564,16 @@ const PARIS_PRATIQUE = [
    rubriques : [id de la rubrique ou du sous-titre, nom de l'onglet], dans l'ordre d'affichage.
    Les rubriques qui ne sont dans aucun univers restent sur l'accueil (objectifs, chronos, histoire). */
 const UNIVERS = [
-  { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Les essentiels, plans gratuits et plannings", couleur: "t-yellow",
-    rubriques: [["starter", "Les essentiels"], ["plans", "Plans gratuits"], ["plannings", "Plannings"]] },
-  { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Allures VMA, prédicteur, prépa marathon et cours à Paris", couleur: "t-coral",
-    rubriques: [["vma", "Allures VMA"], ["predict", "Prédicteur"], ["prepa", "Prépa marathon"], ["cours", "Cours à Paris"]] },
+  { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Les essentiels pour te lancer et tes premiers plannings", couleur: "t-yellow",
+    rubriques: [["starter", "Les essentiels"], ["plannings", "Plannings"]] },
+  { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Plans et applis, allures VMA, prédicteur, règle des 10 % et coach", couleur: "t-coral",
+    rubriques: [["plans", "Plans & applis"], ["vma", "Allures VMA"], ["predict", "Prédicteur"], ["progression", "Règle des 10 %"], ["coach", "Prendre un coach"]] },
   { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Nutrition, calcul des glucides et sac de la veille", couleur: "t-lime",
     rubriques: [["jourj", "Nutrition"], ["glucides", "Calcul glucides"], ["sac", "Sac de la veille"]] },
   { id: "sante", emoji: "🩹", nom: "Santé & science", texte: "SOS blessure et la science de la perf", couleur: "t-mint",
     rubriques: [["sos", "SOS blessure"], ["science", "La science"]] },
+  { id: "paris", emoji: "🗼", nom: "Bouger à Paris", texte: "Mes cours de sport préférés, les fontaines et les toilettes", couleur: "t-sky",
+    rubriques: [["cours", "Cours de sport"], ["paris-pratique", "Eau & toilettes"]] },
   { id: "bons-plans", emoji: "🐭", nom: "Matos & bons plans", texte: "Mon matos, le comparateur de gels et électrolytes, et les réductions", couleur: "t-lilac",
     rubriques: [["matos", "Mon matos"], ["gels", "Comparateur gels"], ["reducs", "Réductions"]] },
 ];
