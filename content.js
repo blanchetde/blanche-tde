@@ -58,13 +58,13 @@ const CODES_PROMO = [
 ];
 
 const ASTUCES_REDUC = [
-  { emoji: "📅", titre: "Viser les soldes", texte: "Les soldes d'hiver commencent début janvier et ceux d'été fin juin. C'est le moment pour les chaussures de l'an dernier." },
-  { emoji: "👟", titre: "Prendre l'ancien modèle", texte: "Quand une nouvelle version sort, la précédente baisse souvent de 30 à 40 %. Et elle est quasi identique." },
-  { emoji: "♻️", titre: "La seconde main", texte: "Vinted et les rayons « seconde vie » des magasins de sport, parfaits pour le textile et le vélo." },
-  { emoji: "💳", titre: "Les cartes de fidélité", texte: "Gratuites dans la plupart des enseignes sport : points, offres d'anniversaire, ventes privées." },
-  { emoji: "🎟️", titre: "Les cours d'essai", texte: "Presque toutes les salles offrent un premier cours gratuit ou à prix réduit." },
-  { emoji: "🏢", titre: "Ton CE (ou CSE)", texte: "Regarde la plateforme de ton comité d'entreprise : réductions sur les marques de sport, billets, abonnements de salle et parfois même les dossards." },
-  { emoji: "🎓", titre: "Si t'es étudiant·e", texte: "Inscris-toi sur Student Beans et UNiDAYS : beaucoup de marques de running y ont des codes étudiants.", liens: [["Student Beans", "https://www.studentbeans.com/fr"], ["UNiDAYS", "https://www.myunidays.com/FR/fr-FR"]] },
+  { emoji: "🐭", titre: "Viser les soldes", texte: "Les soldes d'hiver commencent début janvier et ceux d'été fin juin. C'est le moment pour les chaussures de l'an dernier." },
+  { emoji: "🐭", titre: "Prendre l'ancien modèle", texte: "Quand une nouvelle version sort, la précédente baisse souvent de 30 à 40 %. Et elle est quasi identique." },
+  { emoji: "🐭", titre: "La seconde main", texte: "Vinted et les rayons « seconde vie » des magasins de sport, parfaits pour le textile et le vélo." },
+  { emoji: "🐭", titre: "Les cartes de fidélité", texte: "Gratuites dans la plupart des enseignes sport : points, offres d'anniversaire, ventes privées." },
+  { emoji: "🐭", titre: "Les cours d'essai", texte: "Presque toutes les salles offrent un premier cours gratuit ou à prix réduit." },
+  { emoji: "🐭", titre: "Ton CE (ou CSE)", texte: "Regarde la plateforme de ton comité d'entreprise : réductions sur les marques de sport, billets, abonnements de salle et parfois même les dossards." },
+  { emoji: "🐭", titre: "Si t'es étudiant·e", texte: "Inscris-toi sur Student Beans et UNiDAYS : beaucoup de marques de running y ont des codes étudiants.", liens: [["Student Beans", "https://www.studentbeans.com/fr"], ["UNiDAYS", "https://www.myunidays.com/FR/fr-FR"]] },
 ];
 
 /* ---------- Mes cours préférés à Paris ---------- */
@@ -265,7 +265,7 @@ const SCIENCE = [
   {
     nom: "Bottes de pressothérapie", emoji: "🥾", categorie: "Récup", verdict: "non",
     resume: "C'est agréable et ça peut un peu diminuer la sensation de courbatures, mais rien de solide ne montre que ça améliore la performance. Pour plusieurs centaines d'euros, ça fait cher la sensation.",
-    conseil: "Les études sur la récup trouvent des effets proches avec un massage ou des vêtements de compression, bien moins chers. Et le sommeil reste n°1.",
+    conseil: "🐭 Les études sur la récup trouvent des effets proches avec un massage ou des vêtements de compression, bien moins chers. Et le sommeil reste n°1.",
     etudes: [{ titre: "An Evidence-Based Approach for Choosing Post-exercise Recovery Techniques to Reduce Markers of Muscle Damage, Soreness, Fatigue, and Inflammation: A Systematic Review With Meta-Analysis", ref: "Dupuy et al., 2018, Frontiers in Physiology" }],
   },
   {
@@ -305,7 +305,7 @@ const NUTRITION_DISTANCES = [
 
 // Les alternatives pas chères aux gels. Valeurs approximatives.
 const NUTRITION_RATZ = [
-  { emoji: "🍎", nom: "Pompote", glucides: "environ 12 à 15 g la gourde", astuce: "Le classique Master Ratz : se trouve partout, se boit facilement, et coûte bien moins cher qu'un gel." },
+  { emoji: "🍎", nom: "Pompote", glucides: "environ 12 à 15 g la gourde", astuce: "🐭 Le classique Master Ratz : se trouve partout, se boit facilement, et coûte bien moins cher qu'un gel." },
   { emoji: "🌴", nom: "Dattes", glucides: "environ 15 à 18 g la grosse datte", astuce: "Parfaites pour les sorties longues à allure tranquille, moins pratiques à fond." },
   { emoji: "🍬", nom: "Pâtes de fruits", glucides: "environ 10 à 15 g le morceau", astuce: "Faciles à mâcher et à doser, à garder dans une poche." },
 ];
@@ -372,7 +372,7 @@ const GELS = [
   { marque: "Bio Village (E.Leclerc)", pays: "🇫🇷", paysNom: "France", nom: "Gourde pomme bio", cache: true, melange: false, sources: "purée de pomme (surtout du fructose)", type: "alternative", format: "gourde 90 g", glucides: 11.4, sodium: 0, cafeine: 0, kcal: 55, prix: 0.48,
     prixNote: "pack de 4 à 1,91 € chez E.Leclerc, déc. 2026 (prix unitaire calculé)",
     url: "https://www.e.leclerc/fp/3564707159296",
-    note: "La compote à boire de supermarché : moins de glucides par prise, mais imbattable sur le prix. Très Master Ratz 🐭" },
+    note: "🐭 La compote à boire de supermarché : moins de glucides par prise, mais imbattable sur le prix. Très Master Ratz !" },
   // ---------- Électrolytes ----------
   { marque: "Precision Fuel & Hydration", pays: "🇬🇧", paysNom: "Royaume-Uni", nom: "PH 1500 pastilles", sucres: 1, potassium: 125, magnesium: 12, type: "electrolyte", format: "pastille pour 500 ml", glucides: null, sodium: 750, cafeine: 0, kcal: null, prix: 0.99,
     prixNote: "tube de 10 à 9,90 € chez Hardloop (9,99 € sur precisionhydration.com), déc. 2026",
@@ -512,21 +512,21 @@ const PLANNINGS = {
    Le total du budget est calculé tout seul avec les éléments indispensables. */
 const STARTER_KIT = [
   { emoji: "👟", nom: "Une paire de chaussures de running", prixMin: 40, prixMax: 90, indispensable: true,
-    astuce: "Le seul vrai investissement. Prends le modèle de l'an dernier en promo, essaie-les en fin de journée et garde un doigt de marge devant les orteils." },
+    astuce: "🐭 Le seul vrai investissement. Prends le modèle de l'an dernier en promo, essaie-les en fin de journée et garde un doigt de marge devant les orteils." },
   { emoji: "🧦", nom: "Des chaussettes de running", prixMin: 5, prixMax: 10, indispensable: true,
     astuce: "Évite le coton, c'est lui qui donne les ampoules." },
   { emoji: "👙", nom: "Une brassière de sport", prixMin: 15, prixMax: 30, indispensable: true,
     astuce: "Choisis un maintien fort : la course secoue beaucoup plus que le yoga." },
   { emoji: "👕", nom: "Un t-shirt technique", prixMin: 5, prixMax: 15, indispensable: true,
-    astuce: "Il sèche vite et ne colle pas. Les t-shirts offerts aux courses font très bien l'affaire 🐭" },
+    astuce: "🐭 Il sèche vite et ne colle pas. Les t-shirts offerts aux courses font très bien l'affaire." },
   { emoji: "🩳", nom: "Un short ou un legging", prixMin: 10, prixMax: 25, indispensable: true,
     astuce: "Celui dans lequel tu te sens bien. Une poche pour les clés, c'est un gros plus." },
   { emoji: "📱", nom: "Une appli gratuite", prixMin: 0, prixMax: 0, indispensable: true,
-    astuce: "Pas besoin de montre GPS pour commencer : ton téléphone suffit pour mesurer tes sorties." },
+    astuce: "🐭 Pas besoin de montre GPS pour commencer : ton téléphone suffit pour mesurer tes sorties." },
   { emoji: "🧥", nom: "Un coupe-vent léger", prixMin: 15, prixMax: 30, indispensable: false,
     astuce: "Pour l'hiver et les jours de pluie. Bonus, pas obligatoire." },
   { emoji: "⌚", nom: "Une montre GPS", prixMin: 80, prixMax: 200, indispensable: false,
-    astuce: "Seulement si tu accroches ! Guette le Black Friday ou les anciens modèles." },
+    astuce: "🐭 Seulement si tu accroches ! Guette le Black Friday ou les anciens modèles." },
 ];
 
 // Programme course-marche : 3 séances par semaine, avec 5 min de marche avant et après
@@ -551,7 +551,7 @@ const STARTER_REGLES = [
 
 const STARTER_ERREURS = [
   { emoji: "🚀", titre: "Partir trop vite", texte: "L'erreur numéro 1. Tu dois finir la séance en te disant que tu aurais pu en faire un peu plus." },
-  { emoji: "💸", titre: "Acheter des chaussures carbone à 250 €", texte: "Elles sont faites pour les courses rapides, pas pour débuter. Garde tes sous 🐭" },
+  { emoji: "🐭", titre: "Acheter des chaussures carbone à 250 €", texte: "Elles sont faites pour les courses rapides, pas pour débuter. Garde tes sous !" },
   { emoji: "🩹", titre: "Courir avec une douleur qui empire", texte: "Une douleur qui augmente pendant la sortie, on s'arrête. Va voir la rubrique SOS." },
   { emoji: "📊", titre: "Se comparer aux autres sur Strava", texte: "Chacun son rythme. La seule personne à battre, c'est toi le mois dernier." },
   { emoji: "🏁", titre: "Viser un semi dans 6 semaines", texte: "Commence par un 5 ou un 10 km : c'est déjà une super fête, et ça laisse le temps au corps de s'habituer." },
