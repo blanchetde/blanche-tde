@@ -273,6 +273,33 @@
     </div>
   </section>
 
+  <!-- SÉANCES TYPES -->
+  <section id="seances" class="section">
+    <div class="section-head">
+      <span class="tag t-coral">📚 La bibliothèque</span>
+      <h2>Les séances types</h2>
+      <p>Les grands classiques du running, expliqués simplement. Les allures sont calculées avec ta VMA : tu n'as plus qu'à lacer tes chaussures.</p>
+    </div>
+    <div class="seance-vma" id="seance-vma">
+      <span class="seance-vma-label">⚡ Ma VMA</span>
+      <div class="seance-vma-row">
+        <button class="seance-step" data-d="-0.5" aria-label="Baisser la VMA">−</button>
+        <output id="seance-vma-val">14</output><small>km/h</small>
+        <button class="seance-step" data-d="0.5" aria-label="Augmenter la VMA">+</button>
+      </div>
+      <input type="range" id="seance-vma-range" min="9" max="22" step="0.1" value="14" aria-label="Ma VMA en km/h">
+      <p class="seance-vma-hint">Tu ne la connais pas ? Mets ta vitesse sur 10 km + 10 % (ex. 10 km en 50 min = 12 km/h → VMA ≈ 13,3). C'est la même que dans le calculateur.</p>
+    </div>
+    <h3 class="sub">🐭 Les règles du jeu</h3>
+    <div class="tips" id="seances-regles"></div>
+    <h3 class="sub">🗂️ Choisis ta séance</h3>
+    <div class="filters" id="seances-filters"></div>
+    <div class="seances-cotes" id="seances-cotes" hidden></div>
+    <div class="injuries" id="seances-list"></div>
+    <div class="seances-plus" id="seances-plus" hidden></div>
+    <p class="disclaimer">💡 Séances classiques inspirées des méthodes de Véronique Billat (30/30), Georges Gacon (45/15) et Jack Daniels (seuil et allures). Les allures sont des repères : par forte chaleur, dans le vent ou si tu es fatiguée, ralentis un peu.</p>
+  </section>
+
   <!-- TEMPS DE PASSAGE -->
   <section id="passage" class="section">
     <div class="section-head">

@@ -364,7 +364,86 @@ function renderPaces() {
       <p>${esc(a.usage)}</p>
     </div>`;
   }).join("");
+  renderSeances();
 }
+/* ---------- Bibliothèque de séances (allures calculées avec la VMA) ---------- */
+const kmh = (v) => v.toFixed(1).replace(".", ",");
+const distArrondie = (m) => (m >= 1000 ? `${(Math.round(m / 50) * 50 / 1000).toFixed(2).replace(".", ",").replace(/0$/, "")} km` : `${Math.round(m / 5) * 5} m`);
+const tempsRep = (m, v) => { const t = Math.round(m / (v / 3.6)); return t < 60 ? `${t} s` : tempsSur(m, v); };
+function blocAllure(b) {
+  if (b.pct == null) return "";
+  const [pMin, pMax] = Array.isArray(b.pct) ? b.pct : [b.pct, b.pct];
+  const vL = (vma * pMin) / 100, vR = (vma * pMax) / 100;
+  const pace = pMin === pMax ? allure(vR) : `${allure(vL)} → ${allure(vR)}`;
+  const pct = pMin === pMax ? `${pMin} %` : `${pMin}-${pMax} %`;
+  let cible = "";
+  if (b.m) cible = pMin === pMax ? `${tempsRep(b.m, vR)} par ${distArrondie(b.m)}` : `${tempsRep(b.m, vL)} → ${tempsRep(b.m, vR)} par ${distArrondie(b.m)}`;
+  else if (b.s) {
+    const duree = b.s >= 60 ? `${Math.round(b.s / 60)} min` : `${b.s} s`;
+    cible = pMin === pMax ? `≈ ${distArrondie((vR / 3.6) * b.s)} en ${duree}` : `≈ ${distArrondie((vL / 3.6) * b.s)} → ${distArrondie((vR / 3.6) * b.s)} en ${duree}`;
+  }
+  return `<span class="sb-pace">${pace}<small> /km</small></span><span class="sb-pct">${pct} VMA</span>${cible ? `<span class="sb-cible">🎯 ${cible}</span>` : ""}`;
+}
+var seanceFiltre = "Tout";
+var seancesToutes = false; // sur « Tout », on n'affiche que les premières séances tant qu'on n'a pas cliqué sur « Voir plus »
+const SEANCES_APERCU = 6;
+function renderSeances() {
+  const liste = $("#seances-list");
+  if (!liste || typeof SEANCES === "undefined") return;
+  $("#seance-vma-val").textContent = kmh(vma);
+  $("#seance-vma-range").value = vma;
+  const ouverts = new Set([...liste.querySelectorAll("details[open]")].map((d) => d.dataset.nom));
+  const cotes = $("#seances-cotes");
+  if (cotes && typeof SEANCES_COTES_TECHNIQUE !== "undefined") {
+    cotes.hidden = seanceFiltre !== "Côtes";
+    cotes.innerHTML = `<h3 class="sub">⛰️ Bien courir en côte</h3><div class="tips">${SEANCES_COTES_TECHNIQUE.map((t) => `
+    <div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p></div></div>`).join("")}</div>`;
+  }
+  const filtrees = seanceFiltre === "Tout" ? SEANCES : SEANCES.filter((x) => x.type === seanceFiltre);
+  const reduit = seanceFiltre === "Tout" && !seancesToutes && filtrees.length > SEANCES_APERCU;
+  const items = reduit ? filtrees.slice(0, SEANCES_APERCU) : filtrees;
+  const plus = $("#seances-plus");
+  plus.hidden = !reduit;
+  plus.innerHTML = reduit ? `<button class="btn" type="button">Voir plus de séances (+${filtrees.length - SEANCES_APERCU}) 👇</button>` : "";
+  liste.innerHTML = items.map((x) => `
+  <details class="injury seance" data-nom="${esc(x.nom)}"${ouverts.has(x.nom) ? " open" : ""}>
+    <summary><span class="em">${x.emoji}</span><span><b>${esc(x.nom)}</b><small>${esc(x.type)} · ${esc(x.niveau)} · ${esc(x.duree)}</small></span></summary>
+    <div class="injury-body">
+      <p>${esc(x.objectif)}</p>
+      <ol class="seance-steps">
+        <li><b>🔥 Échauffement</b><p>${esc(SEANCES_ECHAUFFEMENT)}</p></li>
+        <li><b>💥 Le corps de séance</b>
+          ${x.blocs.map((b) => `<div class="seance-bloc"><p>${esc(b.texte)}</p>${b.pct != null ? `<div class="sb-allure">${blocAllure(b)}</div>` : ""}${b.effort ? `<div class="sb-allure"><span class="sb-cible">💪 ${esc(b.effort)}</span></div>` : ""}</div>`).join("")}
+          <p class="seance-recup">⏸️ ${esc(x.recup)}</p>
+        </li>
+        <li><b>🧊 Retour au calme</b><p>${esc(SEANCES_RETOUR)}</p></li>
+      </ol>
+      <p class="advice">${esc(x.astuce)}</p>
+    </div>
+  </details>`).join("");
+}
+if (typeof SEANCES !== "undefined") {
+  $("#seances-regles").innerHTML = SEANCES_REGLES.map((t) => `
+  <div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p></div></div>`).join("");
+  $("#seance-vma-range").addEventListener("input", (e) => setVma(Number(e.target.value)));
+  document.querySelectorAll(".seance-step").forEach((b) => b.addEventListener("click", () => setVma(vma + Number(b.dataset.d))));
+  $("#seances-plus").addEventListener("click", (e) => {
+    if (!e.target.closest("button")) return;
+    seancesToutes = true;
+    renderSeances();
+  });
+  const typesSeance = ["Tout", ...new Set(SEANCES.map((x) => x.type))];
+  $("#seances-filters").innerHTML = typesSeance.map((t, i) => `<button class="${i ? "" : "on"}">${esc(t)}</button>`).join("");
+  $("#seances-filters").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    $("#seances-filters").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+    seanceFiltre = b.textContent;
+    seancesToutes = false;
+    renderSeances();
+  });
+}
+
 $("#vma-range").addEventListener("input", (e) => setVma(Number(e.target.value)));
 document.querySelectorAll(".vma-step").forEach((b) => b.addEventListener("click", () => setVma(vma + Number(b.dataset.d))));
 
@@ -987,6 +1066,7 @@ if (typeof LIENS_RAPIDES !== "undefined" && LIENS_RAPIDES.length) {
     ["plannings", "Ta semaine type"],
     ["vma", "Tes allures selon ta VMA"],
     ["predict", "Prédis ton chrono"],
+    ["seances", "Les séances types"],
     ["progression", "Augmenter son kilométrage sans se blesser"],
     ["glucides", "Calcule tes besoins en glucides"],
     ["gels", "Le comparateur de gels"],

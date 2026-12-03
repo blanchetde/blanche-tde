@@ -228,6 +228,139 @@ const ALLURES_VMA = [
   { nom: "SV1 · endurance", emoji: "🌿", min: 65, max: 75, couleur: "mint", usage: "Footings et sorties longues, tu peux parler" },
 ];
 
+/* ---------- La bibliothèque de séances ----------
+   Les séances classiques du running, inspirées des grands entraîneurs
+   (Véronique Billat pour le 30/30, Georges Gacon pour le 45/15, Jack Daniels pour le seuil et les allures).
+   Les allures se calculent toutes seules avec la VMA du calculateur.
+   type : sert pour les filtres. niveau : "Débutante", "Intermédiaire" ou "Confirmée".
+   blocs : le corps de séance. pct = % de VMA (un nombre, ou [min, max]).
+     m = distance d'une répétition en mètres (affiche le temps à viser)
+     s = durée d'une répétition en secondes (affiche la distance à viser)
+   Pour ajouter une séance, copie un bloc { ... } et change le texte. */
+const SEANCES_ECHAUFFEMENT = "20 min de footing facile, quelques gammes (montées de genoux, talons-fesses, pas chassés), puis 3 ou 4 lignes droites de 80 m en accélérant.";
+const SEANCES_RETOUR = "10 min de footing très facile pour faire redescendre le cardio.";
+const SEANCES_REGLES = [
+  { emoji: "⚖️", titre: "80 % facile, 20 % dur", texte: "La grande majorité de tes kilomètres se fait en endurance. Les séances dures, c'est 1 à 2 par semaine maximum." },
+  { emoji: "🔥", titre: "Toujours s'échauffer", texte: "Avant une séance rapide : 20 min de footing + gammes + lignes droites. Ça évite les blessures et tu cours mieux." },
+  { emoji: "🎯", titre: "Régulière, pas héroïque", texte: "La dernière répétition doit être aussi rapide que la première. Si tu craques avant la fin, tu es partie trop vite." },
+  { emoji: "😴", titre: "Jamais deux jours durs d'affilée", texte: "Après une séance intense, footing facile ou repos le lendemain. C'est pendant la récup que tu progresses." },
+];
+/* Les conseils qui s'affichent quand on choisit le filtre « Côtes » */
+const SEANCES_COTES_TECHNIQUE = [
+  { emoji: "⬆️", titre: "En montée", texte: "Petits pas rapides, genoux qui montent, bras qui poussent vers l'arrière. Penche-toi un peu vers l'avant depuis les chevilles (pas depuis la taille), regard 10 m devant." },
+  { emoji: "⬇️", titre: "En descente", texte: "Laisse-toi rouler avec des pas courts et rapides, pose le pied sous toi et pas loin devant (sinon tu freines et tu tapes dans les genoux). Bras un peu écartés pour l'équilibre." },
+  { emoji: "📏", titre: "La bonne pente", texte: "Douce (4-6 %) pour les côtes longues, moyenne (5-8 %) pour les courtes, raide (8-10 %) pour les sprints. Un repère : si tu dois marcher tout de suite, c'est trop raide." },
+  { emoji: "📍", titre: "Où en trouver à Paris ?", texte: "Montmartre, les Buttes-Chaumont, le parc de Belleville, les pentes du parc de Saint-Cloud ou de Meudon. Pas de côte ? Le tapis incliné à 6-8 % fait très bien l'affaire." },
+  { emoji: "🗓️", titre: "Quand en faire ?", texte: "Une séance de côtes par semaine en début de prépa ou l'hiver : c'est du renfo déguisé, qui prépare le terrain pour le fractionné sur le plat." },
+];
+const SEANCES = [
+  { emoji: "⏱️", nom: "Le 30/30", type: "VMA courte", niveau: "Débutante", duree: "≈ 50 min",
+    objectif: "La séance idéale pour découvrir le fractionné et développer ta VMA, sans te mettre dans le rouge trop longtemps.",
+    blocs: [{ texte: "2 séries de 8 à 10 × (30 s vite / 30 s trot)", s: 30, pct: 100 }],
+    recup: "30 s en trottinant entre chaque répétition, 3 min de marche ou trot entre les 2 séries.",
+    astuce: "Débute avec 2 × 6 répétitions et ajoute-en une par semaine. Sur une piste, repère la distance faite en 30 s et vise la même à chaque fois." },
+  { emoji: "⚡", nom: "Le 45/15", type: "VMA courte", niveau: "Intermédiaire", duree: "≈ 50 min",
+    objectif: "Plus exigeant que le 30/30 : la récup très courte garde le cardio tout en haut. Excellent pour la VO2max.",
+    blocs: [{ texte: "2 séries de 8 × (45 s vite / 15 s trot)", s: 45, pct: 100 }],
+    recup: "15 s en trottinant (ou même en marchant) entre chaque répétition, 3 à 4 min entre les séries.",
+    astuce: "Si tu n'arrives plus à tenir l'allure au bout de 5 ou 6 répétitions, ralentis un peu : mieux vaut 97 % sur toute la séance que 100 % sur la moitié." },
+  { emoji: "🏟️", nom: "10 × 400 m", type: "VMA courte", niveau: "Intermédiaire", duree: "≈ 55 min",
+    objectif: "Le grand classique de la piste. Tu travailles ta VMA et ta capacité à courir vite en restant relâchée.",
+    blocs: [{ texte: "10 × 400 m", m: 400, pct: 100 }],
+    recup: "1 min 15 de trot (ou 200 m en trottinant) entre chaque 400 m.",
+    astuce: "Un tour de piste = 400 m. Regarde ton temps à chaque tour : l'écart entre le plus rapide et le plus lent ne doit pas dépasser 3 secondes." },
+  { emoji: "🔺", nom: "La pyramide", type: "VMA longue", niveau: "Intermédiaire", duree: "≈ 60 min",
+    objectif: "On monte puis on redescend en distance : la séance passe vite et travaille VMA et résistance.",
+    blocs: [
+      { texte: "200 m", m: 200, pct: 100 }, { texte: "400 m", m: 400, pct: 97 },
+      { texte: "600 m", m: 600, pct: 95 }, { texte: "800 m", m: 800, pct: 93 },
+      { texte: "600 m", m: 600, pct: 95 }, { texte: "400 m", m: 400, pct: 97 }, { texte: "200 m", m: 200, pct: 100 },
+    ],
+    recup: "Autant de temps de trot que la répétition que tu viens de faire (ex. 800 m en 3 min 30 → 3 min 30 de trot).",
+    astuce: "Le piège, c'est de partir trop vite sur le 200 m du début. Garde de la marge pour la redescente." },
+  { emoji: "🔥", nom: "5 × 1 000 m", type: "VMA longue", niveau: "Confirmée", duree: "≈ 60 min",
+    objectif: "Le fractionné long de référence pour le 5 et le 10 km : tu apprends à tenir une allure rapide plus longtemps.",
+    blocs: [{ texte: "5 × 1 000 m", m: 1000, pct: [92, 95] }],
+    recup: "2 min de trot entre chaque 1 000 m.",
+    astuce: "Débute avec 4 répétitions. Quand tu les fais toutes dans la même seconde, passe à 5, puis à 6." },
+  { emoji: "🎯", nom: "3 × 10 min au seuil", type: "Seuil", niveau: "Intermédiaire", duree: "≈ 65 min",
+    objectif: "Le seuil, c'est l'allure « confortablement dure ». Le travailler repousse le moment où tu te mets dans le rouge. Indispensable du 10 km au marathon.",
+    blocs: [{ texte: "3 × 10 min", s: 600, pct: [85, 88] }],
+    recup: "2 min de trot entre chaque bloc.",
+    astuce: "Tu dois pouvoir dire quelques mots, pas une phrase. Si tu es à fond à la fin, c'était trop vite." },
+  { emoji: "🚂", nom: "Le tempo", type: "Seuil", niveau: "Intermédiaire", duree: "≈ 55 min",
+    objectif: "Un bloc continu un peu plus lent que le seuil : tu apprends à tenir un effort soutenu et à gérer ta tête.",
+    blocs: [{ texte: "20 à 30 min en continu", pct: [83, 86] }],
+    recup: "Pas de récup : c'est un seul bloc.",
+    astuce: "Choisis un parcours plat sans feux rouges. Commence par 20 min et ajoute 5 min toutes les deux semaines." },
+  { emoji: "💥", nom: "Les sprints en côte", type: "Côtes", niveau: "Débutante", duree: "≈ 45 min",
+    objectif: "Des efforts très courts à fond sur une pente raide : ça développe la force et la puissance de tes jambes, et ça renforce tendons et mollets. Presque aucune fatigue le lendemain.",
+    blocs: [{ texte: "6 à 10 sprints de 8 à 10 s en côte raide (8 à 10 %)", effort: "À fond, 10/10" }],
+    recup: "Récup complète : tu redescends en marchant et tu repars au bout de 1 min 30 à 2 min. Le but, c'est d'être fraîche à chaque sprint.",
+    astuce: "À placer à la fin d'un footing facile, une fois par semaine. Commence par 4 sprints et ajoute-en un par semaine." },
+  { emoji: "⛰️", nom: "Les côtes courtes", type: "Côtes", niveau: "Débutante", duree: "≈ 50 min",
+    objectif: "Du renfo en courant : la côte muscle tes mollets et tes fessiers, et travaille la VMA sans trop taper sur les articulations.",
+    blocs: [{ texte: "8 à 12 × 30 s de montée (pente de 5 à 8 %)", effort: "Fort, 8-9/10 (comme sur 5 km)" }],
+    recup: "Tu redescends en trottinant tranquillement, c'est ta récup.",
+    astuce: "On court à l'effort, pas au chrono : en côte, ton allure est forcément plus lente, c'est normal. Ce qui compte, c'est d'arriver en haut aussi vite à la dernière qu'à la première." },
+  { emoji: "🏔️", nom: "Les côtes longues", type: "Côtes", niveau: "Intermédiaire", duree: "≈ 60 min",
+    objectif: "Des montées plus longues sur une pente douce : tu travailles ta résistance et ta capacité à tenir un effort soutenu. Top en prépa semi, marathon ou trail.",
+    blocs: [{ texte: "5 à 6 × 2 à 3 min de montée (pente de 4 à 6 %)", effort: "Soutenu, 7-8/10 (comme au seuil)" }],
+    recup: "Tu redescends en trottinant, puis 30 s à 1 min de marche en bas si besoin.",
+    astuce: "Garde la même foulée du bas jusqu'en haut. Si tu dois marcher sur la fin, la pente est trop raide ou tu es partie trop vite." },
+  { emoji: "🔁", nom: "Le circuit vallonné", type: "Côtes", niveau: "Confirmée", duree: "≈ 55 min",
+    objectif: "La séance des Kényans : on tourne sur une boucle avec une montée, sans jamais s'arrêter. Tu apprends à relancer après la côte, comme en course.",
+    blocs: [{ texte: "20 à 30 min en continu sur une boucle de 400 à 800 m avec une côte", effort: "Montée 8/10, descente et plat en trot actif 5/10" }],
+    recup: "Pas d'arrêt : la descente et le plat servent de récup, mais en continuant à courir.",
+    astuce: "Appuie surtout dans les 50 derniers mètres de la côte et au sommet : c'est là qu'en course on perd du temps (ou qu'on double tout le monde 😎)." },
+  { emoji: "⚡", nom: "Allure 10 km", type: "Allure course", niveau: "Intermédiaire", duree: "≈ 60 min",
+    objectif: "Habituer ton corps et ta tête à l'allure que tu veux tenir le jour J.",
+    blocs: [{ texte: "3 × 2 000 m", m: 2000, pct: [88, 92] }],
+    recup: "2 min de trot entre chaque 2 000 m.",
+    astuce: "À faire dans les 6 dernières semaines avant ton 10 km. Le but : que l'allure course te paraisse « normale »." },
+  { emoji: "🏅", nom: "Allure semi", type: "Allure course", niveau: "Intermédiaire", duree: "≈ 70 min",
+    objectif: "Caler ton allure semi-marathon et apprendre à la tenir sans regarder ta montre toutes les 30 secondes.",
+    blocs: [{ texte: "3 × 3 km", m: 3000, pct: [83, 88] }],
+    recup: "2 min de trot entre chaque bloc.",
+    astuce: "Quand c'est facile, passe à 2 × 5 km. Teste ton gel et ta boisson pendant cette séance." },
+  { emoji: "🏃‍♀️", nom: "Sortie longue avec allure marathon", type: "Allure course", niveau: "Confirmée", duree: "1 h 45 à 2 h",
+    objectif: "LA séance clé de la prépa marathon : courir à allure course avec de la fatigue dans les jambes.",
+    blocs: [
+      { texte: "45 min en endurance", pct: [65, 75] },
+      { texte: "2 × 20 min à allure marathon (5 min facile entre les deux)", s: 1200, pct: [75, 80] },
+      { texte: "15 min en endurance pour finir", pct: [65, 75] },
+    ],
+    recup: "5 min de footing facile entre les deux blocs.",
+    astuce: "C'est la répétition générale : même petit-déj, mêmes gels, même tenue que le jour J." },
+  { emoji: "🌿", nom: "Le footing en endurance", type: "Endurance", niveau: "Débutante", duree: "40 à 60 min",
+    objectif: "La base de tout. Le footing facile développe ton cœur, tes muscles et ton endurance, sans fatigue.",
+    blocs: [{ texte: "40 à 60 min en endurance fondamentale", pct: [65, 75] }],
+    recup: "Pas de récup : c'est un seul bloc tout doux.",
+    astuce: "Test de la parole : si tu ne peux plus parler en phrases complètes, ralentis. Oui, même si ça te paraît lent !" },
+  { emoji: "🚀", nom: "Footing + lignes droites", type: "Endurance", niveau: "Débutante", duree: "≈ 45 min",
+    objectif: "Un footing facile avec quelques accélérations à la fin : ça réveille les jambes et améliore la foulée sans fatiguer.",
+    blocs: [
+      { texte: "35 min en endurance", pct: [65, 75] },
+      { texte: "6 à 8 lignes droites de 80 à 100 m en accélérant progressivement" },
+    ],
+    recup: "Retour en marchant entre chaque ligne droite.",
+    astuce: "Parfait la veille d'une course ou d'une séance de fractionné. Ce n'est pas un sprint : tu restes relâchée." },
+  { emoji: "🗺️", nom: "La sortie longue", type: "Endurance", niveau: "Intermédiaire", duree: "1 h 15 à 2 h",
+    objectif: "Apprendre à ton corps à durer : il brûle mieux les graisses, tes muscles et tendons s'habituent aux longues distances.",
+    blocs: [{ texte: "1 h 15 à 2 h en endurance", pct: [65, 75] }],
+    recup: "Pas de récup : c'est un seul bloc.",
+    astuce: "Elle ne doit pas dépasser environ 30 % de tes kilomètres de la semaine. Emporte à boire au-delà d'1 h et à manger au-delà d'1 h 30." },
+  { emoji: "📈", nom: "Le progressif", type: "Endurance", niveau: "Intermédiaire", duree: "≈ 45 min",
+    objectif: "On démarre doucement et on finit vite : tu apprends à accélérer quand la fatigue arrive. Super pour le mental.",
+    blocs: [
+      { texte: "15 min en endurance", pct: [65, 75] },
+      { texte: "15 min à allure marathon", pct: [75, 80] },
+      { texte: "15 min à allure semi", pct: [83, 88] },
+    ],
+    recup: "Pas de récup : on enchaîne les 3 blocs sans s'arrêter.",
+    astuce: "Pas besoin d'échauffement en plus : les 15 premières minutes en font office." },
+];
+
 /* ---------- SOS je crois que je suis blessée ----------
    Conseils généraux, à faire relire par ton kiné avant de publier.
    video : colle ici le lien YouTube ou Insta des exercices de renfo de ton kiné. */
@@ -535,7 +668,7 @@ const RENFO_SEMAINE = [
   { titre: "Renfo haut du corps + gainage", detail: "30 min : pompes, tirages, planche, gainage latéral.", genre: "renfo" },
   { titre: "Renfo full body", detail: "30 min : squats, fentes, pompes, planche et mobilité de hanches.", genre: "renfo" },
 ];
-const RENFO_POURQUOI = "Le renfo muscle les jambes, les hanches et le tronc : ton corps encaisse mieux les chocs de la course. C'est l'un des meilleurs moyens d'éviter les blessures, et ta foulée devient plus efficace. 1 à 2 séances de 20 à 30 min par semaine suffisent déjà !";
+const RENFO_POURQUOI = "Le renfo, c'est l'un des meilleurs moyens d'éviter les blessures, et ta foulée devient plus efficace. 1 à 2 séances de 20 à 30 min par semaine suffisent déjà !";
 
 /* ---------- Les essentiels coureur débutant ----------
    Le kit : prixMin / prixMax en euros (ordres de grandeur). indispensable: false = bonus.
@@ -620,8 +753,8 @@ const PARIS_PRATIQUE = [
 const UNIVERS = [
   { id: "bons-plans", emoji: "🐭", nom: "Matos & bons plans", texte: "Mes favoris, le comparateur de gels et électrolytes, et les réductions", couleur: "t-lilac",
     rubriques: [["matos", "Mes favoris"], ["gels", "Comparateur gels"], ["reducs", "Réductions"]] },
-  { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Plans et applis, semaine type, allures VMA, prédicteur, temps de passage, règle des 10 % et coach", couleur: "t-coral",
-    rubriques: [["plans", "Plans & applis"], ["plannings", "Semaine type"], ["vma", "Allures VMA"], ["predict", "Prédicteur"], ["passage", "Temps de passage"], ["progression", "Règle des 10 %"], ["coach", "Prendre un coach"]] },
+  { id: "entrainement", emoji: "⚡", nom: "Je m'entraîne", texte: "Plans et applis, semaine type, allures VMA, prédicteur, séances types, temps de passage, règle des 10 % et coach", couleur: "t-coral",
+    rubriques: [["plans", "Plans & applis"], ["plannings", "Semaine type"], ["vma", "Allures VMA"], ["predict", "Prédicteur"], ["seances", "Séances types"], ["passage", "Temps de passage"], ["progression", "Règle des 10 %"], ["coach", "Prendre un coach"]] },
   { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Calcul des glucides, nutrition et sac de la veille", couleur: "t-lime",
     rubriques: [["glucides", "Calcul glucides"], ["nutrition", "Nutrition"], ["sac", "Sac de la veille"]] },
   { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Le kit, un programme de 0 à 30 minutes et les règles d'or pour te lancer", couleur: "t-yellow",

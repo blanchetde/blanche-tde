@@ -831,3 +831,30 @@ html:has(body.in-u) { scroll-padding-top: 124px; }
 .elec-cols { display: grid; gap: 4px; }
 @media (min-width: 640px) { .elec-cols { grid-template-columns: 1fr 1fr; gap: 16px; } }
 .elec-note { margin-top: 12px; font-size: 13px; color: var(--muted); }
+
+/* ---------- Bibliothèque de séances ---------- */
+.seance-vma { display: grid; gap: 6px; background: var(--coral); border: var(--border); border-radius: 16px; padding: 12px 14px; box-shadow: 3px 3px 0 var(--ink); margin-bottom: 8px; }
+.seance-vma-label { font-family: var(--font-title); font-weight: 700; font-size: 16px; }
+.seance-vma-row { display: flex; align-items: center; gap: 10px; }
+.seance-vma-row output { font-family: var(--font-title); font-weight: 800; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; min-width: 2.6ch; text-align: center; }
+.seance-vma-row small { font-weight: 700; margin-left: -6px; }
+.seance-step { width: 38px; height: 38px; border-radius: 50%; border: var(--border); background: var(--paper); color: var(--ink); font-size: 20px; font-weight: 800; box-shadow: 2px 2px 0 var(--ink); cursor: pointer; }
+.seance-step:active { transform: translate(2px,2px); box-shadow: none; }
+#seance-vma-range { width: 100%; accent-color: var(--ink); height: 28px; }
+.seance-vma-hint { font-size: 13px; }
+.seance-steps { list-style: none; display: grid; gap: 12px; }
+.seance-steps > li > b { display: block; font-family: var(--font-title); font-size: 16px; margin-bottom: 4px; }
+.seance-steps > li > p { font-size: 14px; color: var(--muted); }
+.seance-bloc { background: var(--cream); border-radius: 12px; padding: 8px 12px; margin-bottom: 6px; }
+.seance-bloc p { font-weight: 600; font-size: 15px; }
+.sb-allure { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-top: 4px; }
+.sb-pace { font-family: var(--font-title); font-weight: 800; font-size: 22px; font-variant-numeric: tabular-nums; }
+.sb-pace small { font-size: 13px; font-weight: 700; }
+.sb-pct, .sb-cible { font-size: 12px; font-weight: 700; border: 2px solid var(--ink); border-radius: 999px; padding: 1px 8px; background: var(--paper); }
+.seance-recup { font-size: 14px; margin-top: 2px; }
+.seance .advice { background: var(--lime); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.seance .advice::before { content: "🐭 "; }
+.seances-cotes { margin-bottom: 18px; }
+.seances-cotes .sub { margin-top: 0; }
+.seances-plus { display: flex; justify-content: center; margin-top: 14px; }
+.seances-plus[hidden] { display: none; }
