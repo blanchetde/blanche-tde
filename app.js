@@ -1020,6 +1020,7 @@ $("#starter-paris").innerHTML = PARIS_PRATIQUE.map((p) => `
       ouVa[id] = u.id; ouVa[section.id] = u.id;
     });
     ouVa[u.id] = u.id;
+    (u.anciens || []).forEach((a) => { ouVa[a] ??= u.id; });
     pages[u.id] = page;
   });
   // Les pages se suivent juste après les tuiles
@@ -1048,7 +1049,7 @@ $("#starter-paris").innerHTML = PARIS_PRATIQUE.map((p) => `
 
     requestAnimationFrame(() => {
       const el = cible && document.getElementById(cible);
-      if (u && cible === u) window.scrollTo({ top: 0, behavior: "instant" });
+      if (u && (cible === u || !el)) window.scrollTo({ top: 0, behavior: "instant" });
       else if (el && el.offsetParent !== null) el.scrollIntoView({ behavior: changement ? "instant" : "smooth", block: "start" });
       else if (!u && changement) window.scrollTo({ top: 0, behavior: "instant" });
       majOnglet();

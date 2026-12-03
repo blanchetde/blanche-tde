@@ -198,10 +198,10 @@ const MATOS = [
   { cat: "Chaussures", groupe: "Chaussures", nom: "adidas Adizero Adios Pro 4", usage: "Les jours de course", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Environ 250 € (souvent moins cher en promo)", photo: "photos/adidasadiospro4.jpg", lien: "#" },
   { cat: "Mon short préféré", groupe: "Vêtements", nom: "On Performance Tights Shorts", usage: "", pourquoi: "", prix: "", budget: "€€", budgetNote: "Environ 70 €", photo: "photos/onshorts.avif", lien: "#" },
   { cat: "Ma brassière préférée", groupe: "Vêtements", nom: "Brassière Hoka Race Day", usage: "", pourquoi: "", prix: "", budget: "€€", budgetNote: "Entre 30 et 100 €", photo: "photos/hokabrassiere.jpg", lien: "#" },
-  { cat: "Mes lunettes préférées", groupe: "Accessoires", nom: "Blazt Vision™ lunettes de vitesse", usage: "", pourquoi: "", prix: "", budget: "€€", budgetNote: "59,99 €", photo: "", lien: "https://www.blazt.fr/products/vision%E2%84%A2-lunettes-de-vitesse?variant=54651426832725" },
-  { cat: "Mes lunettes préférées", groupe: "Accessoires", nom: "Oakley EVZero™ Blades", usage: "", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Environ 197 €", photo: "", lien: "https://www.oakley.com/fr-fr/product/W0OO9454?variant=888392454805" },
-  { cat: "Mes écouteurs préférés", groupe: "Accessoires", nom: "Shokz OpenDots 2", usage: "", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Environ 159 €", photo: "", lien: "https://fr.shokz.com/products/opendots-2" },
-  { cat: "Mes écouteurs préférés", groupe: "Accessoires", nom: "Naenka Runner Pro 2", usage: "", pourquoi: "Ils vont dans l'eau et ne sont pas très chers par rapport aux Shokz.", prix: "", budget: "€€", budgetNote: "Environ 70 €", photo: "", lien: "https://naenka.com/fr/products/runner-pro2-running-headphones" },
+  { cat: "Mes lunettes préférées", groupe: "Accessoires", nom: "Blazt Vision™ lunettes de vitesse", usage: "", pourquoi: "", prix: "", budget: "€€", budgetNote: "59,99 €", photo: "photos/blaztvision.jpg", lien: "https://www.blazt.fr/products/vision%E2%84%A2-lunettes-de-vitesse?variant=54651426832725" },
+  { cat: "Mes lunettes préférées", groupe: "Accessoires", nom: "Oakley EVZero™ Blades", usage: "", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Environ 197 €", photo: "photos/oakleyevzeroblades.png", lien: "https://www.oakley.com/fr-fr/product/W0OO9454?variant=888392454805" },
+  { cat: "Mes écouteurs préférés", groupe: "Accessoires", nom: "Shokz OpenDots 2", usage: "", pourquoi: "", prix: "", budget: "€€€", budgetNote: "Environ 159 €", photo: "photos/shokzopendots2.png", lien: "https://fr.shokz.com/products/opendots-2" },
+  { cat: "Mes écouteurs préférés", groupe: "Accessoires", nom: "Naenka Runner Pro 2", usage: "", pourquoi: "Ils vont dans l'eau et ne sont pas très chers par rapport aux Shokz.", prix: "", budget: "€€", budgetNote: "Environ 70 €", photo: "photos/naenkarunnerpro2.jpg", lien: "https://naenka.com/fr/products/runner-pro2-running-headphones" },
 ];
 
 /* ---------- Ma nutrition préférée ----------
@@ -1007,26 +1007,24 @@ const PISTE_PARIS = "À Paris, certains stades municipaux ont des créneaux en a
 /* ---------- Les univers du site ----------
    Chaque univers = une tuile sur l'accueil et une page à part.
    rubriques : [id de la rubrique ou du sous-titre, nom de l'onglet], dans l'ordre d'affichage.
-   Les rubriques qui ne sont dans aucun univers restent sur l'accueil (objectifs, chronos, histoire). */
+   Les rubriques qui ne sont dans aucun univers restent sur l'accueil (objectifs, chronos, histoire).
+   anciens (facultatif) : d'anciennes adresses (#allures…) qui redirigent vers cet univers. */
 const UNIVERS = [
-  { id: "bons-plans", emoji: "🐭", nom: "Matos & bons plans", texte: "Mes favoris, le comparateur de gels et électrolytes, et les réductions", couleur: "t-lilac",
-    rubriques: [["matos", "Mes favoris"], ["gels", "Comparateur gels"], ["reducs", "Réductions"]] },
-  { id: "entrainement", emoji: "🧭", nom: "Je planifie", texte: "Les grands principes, construire sa prépa, les plans, ta semaine type et la règle des 10 %", couleur: "t-coral",
-    rubriques: [["principes", "Les principes"], ["prepa", "Construire sa prépa"], ["plans", "Plans & applis"], ["plannings", "Semaine type"], ["progression", "Règle des 10 %"], ["coach", "Prendre un coach"]] },
-  { id: "allures", emoji: "⚡", nom: "Mes allures", texte: "Tes allures selon ta VMA, le prédicteur de chrono, tes zones cardio et ce que dit ta montre", couleur: "t-orange",
-    rubriques: [["vma", "Allures VMA"], ["predict", "Prédicteur"], ["cardio", "Zones cardio"], ["montre", "Ta montre"]] },
-  { id: "mes-seances", emoji: "🏃", nom: "Mes séances", texte: "Les séances types, l'échauffement et la technique de course", couleur: "t-pink",
-    rubriques: [["seances", "Séances types"], ["echauffement", "Échauffement"], ["technique", "Technique"]] },
-  { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Les temps de passage, la nutrition, le calcul des glucides, le mental et la stratégie, et le sac de la veille", couleur: "t-lime",
-    rubriques: [["passage", "Temps de passage"], ["nutrition", "Nutrition"], ["glucides", "Calcul glucides"], ["mental", "Mental & stratégie"], ["sac", "Sac de la veille"]] },
   { id: "debuter", emoji: "🌱", nom: "Je débute", texte: "Le kit, un programme de 0 à 30 minutes, les règles de la piste et le glossaire pour te lancer", couleur: "t-yellow",
     rubriques: [["starter", "Les essentiels"], ["piste", "La piste"], ["glossaire", "Le glossaire"]] },
+  { id: "entrainement", emoji: "🧭", nom: "Je planifie", texte: "Les grands principes, construire sa prépa, les plans, ta semaine type et la règle des 10 %", couleur: "t-coral",
+    rubriques: [["principes", "Les principes"], ["prepa", "Construire sa prépa"], ["plans", "Plans & applis"], ["plannings", "Semaine type"], ["progression", "Règle des 10 %"], ["coach", "Prendre un coach"]] },
+  // anciens : d'anciens liens (ex. partagés en story) qui mènent toujours ici
+  { id: "mes-seances", anciens: ["allures"], emoji: "⚡", nom: "Allures & séances", texte: "Tes allures VMA, les séances types, l'échauffement, la technique et tes zones cardio", couleur: "t-orange",
+    rubriques: [["vma", "Allures VMA"], ["predict", "Prédicteur"], ["seances", "Séances types"], ["echauffement", "Échauffement"], ["technique", "Technique"], ["cardio", "Zones cardio"], ["montre", "Ta montre"]] },
+  { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Les temps de passage, la nutrition, le calcul des glucides, le mental et la stratégie, et le sac de la veille", couleur: "t-lime",
+    rubriques: [["passage", "Temps de passage"], ["nutrition", "Nutrition"], ["glucides", "Calcul glucides"], ["mental", "Mental & stratégie"], ["sac", "Sac de la veille"]] },
+  { id: "sante", emoji: "🩹", nom: "Santé & récup", texte: "SOS blessure, la récup et ce qui marche vraiment, et les sports pour continuer sans courir", couleur: "t-mint",
+    rubriques: [["sos", "SOS blessure"], ["recup", "Récup & fatigue"], ["science-recup", "Ce qui marche"], ["alternatives", "Sans courir"]] },
+  { id: "bons-plans", emoji: "🐭", nom: "Matos & bons plans", texte: "Mes favoris, le comparateur de gels et électrolytes, les compléments utiles (ou pas) et les réductions", couleur: "t-lilac",
+    rubriques: [["matos", "Mes favoris"], ["gels", "Comparateur gels"], ["science", "Compléments"], ["reducs", "Réductions"]] },
   { id: "paris", emoji: "📍", nom: "Bouger à Paris", texte: "Mes cours de sport préférés, les fontaines et les toilettes", couleur: "t-sky",
     rubriques: [["cours", "Cours de sport"], ["paris-pratique", "Eau & toilettes"]] },
-  { id: "sante", emoji: "🩹", nom: "Santé & récup", texte: "SOS blessure, la récup et les sports pour continuer sans courir", couleur: "t-mint",
-    rubriques: [["sos", "SOS blessure"], ["recup", "Récup & fatigue"], ["alternatives", "Sans courir"]] },
-  { id: "science", emoji: "🔬", nom: "La science", texte: "Ce que disent vraiment les études sur la perf, les compléments et la récup", couleur: "t-lilac",
-    rubriques: [["science", "Compléments"], ["science-recup", "Récup"]] },
 ];
 
 /* ---------- Liens rapides (en haut de l'accueil) ----------
