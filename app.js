@@ -803,11 +803,11 @@ function noteNutri(g) {
     $("#gel-plus").innerHTML = reduit ? `<button class="btn" type="button">Voir les ${liste.length - APERCU} autres 👇</button>` : "";
     $("#gel-list").innerHTML = (reduit ? liste.slice(0, APERCU) : liste).map((g, i) => {
       const r = ratio(g), { note, raisons } = notes.get(g);
-      const stat = (l, v, u) => `<div><small>${l}</small><b>${v != null ? `${fmt(v)}${u}` : "–"}</b></div>`;
+      const stat = (l, v, u, cls = "") => `<div${cls ? ` class="${cls}"` : ""}><small>${l}</small><b>${v != null ? `${fmt(v)}${u}` : "–"}</b></div>`;
       const badges = [note === topNutri ? `<span class="best b-nutri">💪 Top nutrition</span>` : "", g === topPrix ? `<span class="best">🐭 Meilleur prix</span>` : "", g.favori ? `<span class="best b-fav">💖 Mon choix</span>` : ""].join("");
       const stats = g.type === "electrolyte"
-        ? stat("Prix", g.prix != null ? euro(g.prix) : null, "") + stat("Sodium", g.sodium, " mg") + stat("Potassium", g.potassium, " mg") + stat("Magnésium", g.magnesium, " mg")
-        : stat("Prix", g.prix != null ? euro(g.prix) : null, "") + stat("Glucides", g.glucides, " g") + stat("Sodium", g.sodium, " mg") + stat("Kcal", g.kcal, "");
+        ? stat("Prix", g.prix != null ? euro(g.prix) : null, "") + stat("Sodium", g.sodium, " mg", "key") + stat("Potassium", g.potassium, " mg") + stat("Magnésium", g.magnesium, " mg")
+        : stat("Prix", g.prix != null ? euro(g.prix) : null, "") + stat("Glucides", g.glucides, " g", "key") + stat("Sodium", g.sodium, " mg") + stat("Kcal", g.kcal, "");
       return `
       <article class="card gel">
         <div class="gel-badges"><span class="rang">${i + 1}</span>${badges}</div>
