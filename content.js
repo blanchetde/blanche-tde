@@ -15,7 +15,7 @@ const SITE = {
 const PLANS_GRATUITS = [
   {
     nom: "Decathlon Coach", type: "Appli + site", sport: "Course / multi",
-    desc: "100 % gratuit : des plans du 5 km au marathon, du débutant à l'expert, et aussi VMA, reprise, tapis ou trail.",
+    desc: "100 % gratuit : des plans du 5 km au marathon, du débutant à l'expert et aussi VMA, reprise, tapis ou trail.",
     auteur: "Philippe Propage", auteurBio: "10 ans en équipe de France de trail, de 2009 à 2019.",
     lien: "https://www.decathloncoach.com/fr/home/coaching/programs/sport", avis: "Je ne l'ai pas testé moi-même, mais plusieurs amis me l'ont recommandé.",
   },
@@ -75,7 +75,7 @@ const ASTUCES_REDUC = [
   { emoji: "🔍", titre: "Un comparateur de matos running", texte: "Compare les chaussures et les équipements de running, avec les promos du moment, avant d'acheter.", liens: [["The Running Collective", "https://app.therunningcollective.fr/"]] },
   { emoji: "🏢", titre: "Ton CE (ou CSE)", texte: "Regarde la plateforme de ton comité d'entreprise : réductions sur les marques de sport, billets, abonnements de salle et parfois même les dossards." },
   { emoji: "🎓", titre: "Si t'es étudiant·e", texte: "Inscris-toi sur Student Beans et UNiDAYS : beaucoup de marques de running y ont des codes étudiants.", liens: [["Student Beans", "https://www.studentbeans.com/fr"], ["UNiDAYS", "https://www.myunidays.com/FR/fr-FR"]] },
-  { emoji: "🔎", titre: "Joko ou Coupert pour les codes promo", texte: "Des applis et extensions gratuites qui cherchent les codes promo pour toi au moment de payer, et te reversent un peu de cashback.", liens: [["Joko", "https://www.joko.com/"], ["Coupert", "https://www.coupert.com/"]] },
+  { emoji: "🔎", titre: "Joko ou Coupert pour les codes promo", texte: "Des applis et extensions gratuites qui cherchent les codes promo pour toi au moment de payer et te reversent un peu de cashback.", liens: [["Joko", "https://www.joko.com/"], ["Coupert", "https://www.coupert.com/"]] },
   { emoji: "🎟️", titre: "Les cours d'essai", texte: "Presque toutes les salles offrent un premier cours gratuit ou à prix réduit." },
   { emoji: "💳", titre: "Les cartes de fidélité et les newsletters", texte: "Gratuites dans la plupart des enseignes sport : points, offres d'anniversaire, ventes privées. Et en t'inscrivant à la newsletter, tu as souvent une réduction sur ta première commande." },
   { emoji: "👟", titre: "Prendre l'ancien modèle", texte: "Quand une nouvelle version sort, la précédente baisse souvent de 30 à 40 %. Et elle est quasi identique." },
@@ -135,7 +135,7 @@ const GELS_INFO = {
     "Tu préfères une alternative (compote, dattes, pâtes de fruits) : le corps ne fait pas la différence",
   ],
   science: [
-    "Les repères habituels : 30 à 60 g de glucides par heure, et jusqu'à 90 g par heure dans les efforts très longs, avec un mélange glucose + fructose et un estomac entraîné.",
+    "Les repères habituels : 30 à 60 g de glucides par heure et jusqu'à 90 g par heure dans les efforts très longs, avec un mélange glucose + fructose et un estomac entraîné.",
     "Un gel n'a rien de magique : du sucre en compote ou en bonbon marche aussi. Ce que tu paies, c'est surtout le côté pratique, la texture et le dosage.",
     "Avec un gel classique, bois quelques gorgées d'eau pour mieux le digérer. Et teste toujours tes gels à l'entraînement : l'estomac s'habitue, rien de nouveau le jour J !",
   ],
@@ -148,7 +148,7 @@ const ELECTROLYTES_INFO = {
   pourquoi: "Quand tu transpires, tu perds de l'eau mais aussi des sels minéraux, surtout du sodium (en moyenne 400 à 1 100 mg par litre de sueur, avec de très grandes différences d'une personne à l'autre). Le sodium aide ton corps à garder l'eau que tu bois et à rester bien hydratée.",
   besoin: [
     "Tu cours plus de 2 h, surtout un marathon, un trail ou un ultra",
-    "Il fait chaud et humide, et tu transpires beaucoup",
+    "Il fait chaud et humide et tu transpires beaucoup",
     "Tu transpires « salé » : traces blanches sur tes vêtements, yeux qui piquent, goût de sel sur la peau",
     "Tu enchaînes plusieurs séances dans la journée ou sur des jours rapprochés",
   ],
@@ -211,7 +211,7 @@ const ROTATION_INFO = {
     "Tu veux juste « faire comme les autres » : 4 paires, ce n'est pas un passage obligé",
   ],
   science: [
-    "Une étude norvégienne (Malisoux, 2015) a trouvé environ 39 % de risque de blessure en moins chez les coureurs qui alternaient plusieurs paires. C'est une seule étude, et ceux qui alternent font souvent aussi d'autres sports : à prendre comme une piste, pas une preuve.",
+    "Une étude norvégienne (Malisoux, 2015) a trouvé environ 39 % de risque de blessure en moins chez les coureurs qui alternaient plusieurs paires. C'est une seule étude et ceux qui alternent font souvent aussi d'autres sports : à prendre comme une piste, pas une preuve.",
     "L'idée : chaque paire sollicite ton corps un peu différemment, ça varie les contraintes sur tes muscles et tes tendons.",
     "« La mousse doit récupérer 48 h » est souvent exagéré : les mousses modernes reprennent vite leur forme. L'intérêt, c'est surtout de faire durer tes paires et de les laisser sécher.",
     "Bonus : 2 paires qui alternent durent à peu près deux fois plus longtemps. Ça coûte plus cher au départ, pas forcément sur l'année.",
@@ -228,8 +228,8 @@ const MATOS = [
   { cat: "Chaussures", groupe: "Chaussures", nom: "Saucony Endorphin Azura", usage: "Fractionné et seuil", pourquoi: "Mon gros coup de cœur : légère, dynamique et hyper confortable.", prix: "", budget: "€€€", budgetNote: "Environ 160 €", photo: "photos/sauconyazura.jpeg", lien: "https://www.saucony.com/FR/fr_FR/endorphin-azura/60808W.html" },
   { cat: "Chaussures", groupe: "Chaussures", nom: "adidas Adizero Adios Pro 4", usage: "Les jours de course", pourquoi: "Juste incroyable : je me sens tellement bien dedans.", prix: "", budget: "€€€", budgetNote: "Environ 250 € (souvent moins cher en promo)", photo: "photos/adidasadiospro4.jpg", lien: "" },
   { cat: "Mon short préféré", groupe: "Vêtements", nom: "On Performance Tights Shorts", usage: "", pourquoi: "Il ne bouge pas d'un millimètre, il a une poche pour le téléphone et des poches à l'arrière que j'adore. Je le prends en taille M.", prix: "", budget: "€€", budgetNote: "Environ 70 €", photo: "photos/onshorts.avif", lien: "https://www.on.com/fr-fr/products/performance-tights-short-w-1wf3021/womens/black-apparel-1WF30210553" },
-  { cat: "Ma brassière préférée", groupe: "Vêtements", nom: "Brassière Hoka Race Day", usage: "", pourquoi: "Elle slay, et elle a des poches pour glisser tes gels.", prix: "", budget: "€€", budgetNote: "Entre 30 et 100 €", photo: "photos/hokabrassiere.jpg", lien: "https://www.hoka.com/fr/fr/women-tops/brassi%C3%A8re-race%C2%A0day/1166630.html" },
-  { cat: "Mes lunettes préférées", groupe: "Accessoires", nom: "Blazt Vision™ lunettes de vitesse", usage: "", pourquoi: "Légères, et bien moins chères que la plupart des lunettes de sport du marché.", prix: "", budget: "€€", budgetNote: "59,99 €", photo: "photos/blaztvision.jpg", lien: "https://www.blazt.fr/products/vision%E2%84%A2-lunettes-de-vitesse?variant=54651426832725" },
+  { cat: "Ma brassière préférée", groupe: "Vêtements", nom: "Brassière Hoka Race Day", usage: "", pourquoi: "Elle slay et elle a des poches pour glisser tes gels.", prix: "", budget: "€€", budgetNote: "Entre 30 et 100 €", photo: "photos/hokabrassiere.jpg", lien: "https://www.hoka.com/fr/fr/women-tops/brassi%C3%A8re-race%C2%A0day/1166630.html" },
+  { cat: "Mes lunettes préférées", groupe: "Accessoires", nom: "Blazt Vision™ lunettes de vitesse", usage: "", pourquoi: "Légères et bien moins chères que la plupart des lunettes de sport du marché.", prix: "", budget: "€€", budgetNote: "59,99 €", photo: "photos/blaztvision.jpg", lien: "https://www.blazt.fr/products/vision%E2%84%A2-lunettes-de-vitesse?variant=54651426832725" },
   { cat: "Mes lunettes préférées", groupe: "Accessoires", nom: "Oakley EVZero™ Blades", usage: "", pourquoi: "Le prix fait mal, mais je les ai eues en méga promo au Black Friday 🐭", prix: "", budget: "€€€", budgetNote: "Environ 197 €", photo: "photos/oakleyevzeroblades.png", lien: "https://www.oakley.com/fr-fr/product/W0OO9454?variant=888392454805" },
   { cat: "Mes écouteurs préférés", groupe: "Accessoires", nom: "Shokz OpenDots 2", usage: "", pourquoi: "Trop beaux en accessoire, avec un son dingue. Parfaits en ville : tu continues d'entendre ce qui se passe autour de toi.", prix: "", budget: "€€€", budgetNote: "Environ 159 €", photo: "photos/shokzopendots2.png", lien: "https://fr.shokz.com/products/opendots-2" },
   { cat: "Mes écouteurs préférés", groupe: "Accessoires", nom: "Naenka Runner Pro 2", usage: "", pourquoi: "Ils vont dans l'eau et ne sont pas très chers par rapport aux Shokz.", prix: "", budget: "€€", budgetNote: "Environ 70 €", photo: "photos/naenkarunnerpro2.jpg", lien: "https://naenka.com/fr/products/runner-pro2-running-headphones" },
@@ -293,7 +293,7 @@ const ALLURES_VMA = [
    Les règles de base, valables du 5 km au marathon.
    PRINCIPES : les cartes. ZONES : les 3 intensités (pct = % de VMA, juste pour info). */
 const PRINCIPES = [
-  { emoji: "📈", titre: "La surcompensation", texte: "L'entraînement fatigue, et c'est pendant le repos que ton corps se reconstruit un peu plus fort qu'avant. Sans récup, pas de progrès : juste de la fatigue." },
+  { emoji: "📈", titre: "La surcompensation", texte: "L'entraînement fatigue et c'est pendant le repos que ton corps se reconstruit un peu plus fort qu'avant. Sans récup, pas de progrès : juste de la fatigue." },
   { emoji: "🐢", titre: "La progressivité", texte: "On augmente petit à petit : le volume d'abord, l'intensité ensuite, jamais les deux en même temps. Le repère : pas plus de 10 % de kilomètres en plus par semaine.", lien: ["progression", "Voir le calculateur de la règle des 10 %"] },
   { emoji: "⚖️", titre: "Le 80/20", texte: "Environ 80 % de ton temps de course en endurance facile, 20 % en séances dures. Les coureurs élites font comme ça. Le piège classique : courir tout le temps « moyen »." },
   { emoji: "🔁", titre: "La régularité", texte: "3 sorties par semaine toute l'année valent mieux que 6 pendant un mois puis plus rien. Ce qui paie, ce sont les mois et les années d'entraînement." },
@@ -462,12 +462,12 @@ const SEANCES = [
     recup: "Pas de récup : c'est un seul bloc.",
     astuce: "Choisis un parcours plat sans feux rouges. Commence par 20 min et ajoute 5 min toutes les deux semaines." },
   { emoji: "💥", nom: "Les sprints en côte", type: "Côtes", niveau: "Débutante", duree: "≈ 45 min",
-    objectif: "Des efforts très courts à fond sur une pente raide : ça développe la force et la puissance de tes jambes, et ça renforce tendons et mollets. Presque aucune fatigue le lendemain.",
+    objectif: "Des efforts très courts à fond sur une pente raide : ça développe la force et la puissance de tes jambes et ça renforce tendons et mollets. Presque aucune fatigue le lendemain.",
     blocs: [{ texte: "6 à 10 sprints de 8 à 10 s en côte raide (8 à 10 %)", effort: "À fond, 10/10" }],
     recup: "Récup complète : tu redescends en marchant et tu repars au bout de 1 min 30 à 2 min. Le but, c'est d'être fraîche à chaque sprint.",
     astuce: "À placer à la fin d'un footing facile, une fois par semaine. Commence par 4 sprints et ajoute-en un par semaine." },
   { emoji: "⛰️", nom: "Les côtes courtes", type: "Côtes", niveau: "Débutante", duree: "≈ 50 min",
-    objectif: "Du renfo en courant : la côte muscle tes mollets et tes fessiers, et travaille la VMA sans trop taper sur les articulations.",
+    objectif: "Du renfo en courant : la côte muscle tes mollets et tes fessiers et travaille la VMA sans trop taper sur les articulations.",
     blocs: [{ texte: "8 à 12 × 30 s de montée (pente de 5 à 8 %)", effort: "Fort, 8-9/10 (comme sur 5 km)" }],
     recup: "Tu redescends en trottinant tranquillement, c'est ta récup.",
     astuce: "On court à l'effort, pas au chrono : en côte, ton allure est forcément plus lente, c'est normal. Ce qui compte, c'est d'arriver en haut aussi vite à la dernière qu'à la première." },
@@ -617,7 +617,7 @@ const SCIENCE = [
   {
     nom: "Fer et vitamine D", emoji: "🩸", categorie: "Compléments", verdict: "bof",
     resume: "Très utile en cas de carence, fréquente chez les coureuses, mais inutile (voire à éviter pour le fer) si tes taux sont bons.",
-    conseil: "Fais une prise de sang avant de te supplémenter, et parles-en à ton médecin.",
+    conseil: "Fais une prise de sang avant de te supplémenter et parles-en à ton médecin.",
     etudes: [{ titre: "IOC consensus statement: dietary supplements and the high-performance athlete", ref: "Maughan et al., 2018, BJSM" }],
   },
   {
@@ -629,7 +629,7 @@ const SCIENCE = [
   {
     nom: "Oméga-3", emoji: "🐟", categorie: "Compléments", verdict: "bof",
     resume: "Les oméga-3 (EPA et DHA, présents dans les poissons gras) sont bons pour la santé en général, mais leur effet sur la performance est limité et les études donnent des résultats mélangés. Ils pourraient aider un peu contre les courbatures après des efforts qui abîment les muscles.",
-    conseil: "Mange du poisson gras (saumon, maquereau, sardines) 1 à 2 fois par semaine : c'est la meilleure source. Une capsule n'a de sens que si tu n'en manges jamais, et demande l'avis de ton médecin avant, surtout si tu as un traitement.",
+    conseil: "Mange du poisson gras (saumon, maquereau, sardines) 1 à 2 fois par semaine : c'est la meilleure source. Une capsule n'a de sens que si tu n'en manges jamais et demande l'avis de ton médecin avant, surtout si tu as un traitement.",
     etudes: [{ titre: "Applications of omega-3 polyunsaturated fatty acid supplementation for sport performance", ref: "Philpott et al., 2019, Research in Sports Medicine"}],
   },
   {
@@ -646,8 +646,8 @@ const SCIENCE = [
   },
   {
     nom: "Magnésium", emoji: "🔋", categorie: "Compléments", verdict: "bof",
-    resume: "Souvent pris contre les crampes, mais les preuves manquent : la revue Cochrane n'a trouvé aucune étude solide sur les crampes liées au sport, et le magnésium semble peu efficace chez les personnes âgées. Il ne sert surtout que si ton alimentation en manque.",
-    conseil: "Privilégie les aliments riches en magnésium (oléagineux, légumes verts, légumineuses, chocolat noir). Une cure ne fait pas disparaître des crampes d'effort, et elle peut donner la diarrhée.",
+    resume: "Souvent pris contre les crampes, mais les preuves manquent : la revue Cochrane n'a trouvé aucune étude solide sur les crampes liées au sport et le magnésium semble peu efficace chez les personnes âgées. Il ne sert surtout que si ton alimentation en manque.",
+    conseil: "Privilégie les aliments riches en magnésium (oléagineux, légumes verts, légumineuses, chocolat noir). Une cure ne fait pas disparaître des crampes d'effort et elle peut donner la diarrhée.",
     etudes: [{ titre: "Magnesium for skeletal muscle cramps", ref: "Garrison et al., 2020, Cochrane" }],
   },
   {
@@ -676,8 +676,8 @@ const SCIENCE = [
   },
   {
     nom: "Le sommeil", emoji: "😴", categorie: "Récup", verdict: "oui",
-    resume: "Le meilleur outil de récup, et il est gratuit ! Mal dormir diminue la performance et augmente le risque de blessure.",
-    conseil: "On entend souvent 7 à 9 h, mais le bon chiffre dépend de chacun. Garde des horaires réguliers, et une sieste courte peut aider les jours chargés.",
+    resume: "Le meilleur outil de récup et il est gratuit ! Mal dormir diminue la performance et augmente le risque de blessure.",
+    conseil: "On entend souvent 7 à 9 h, mais le bon chiffre dépend de chacun. Garde des horaires réguliers et une sieste courte peut aider les jours chargés.",
     etudes: [{ titre: "Sleep and the athlete: narrative review and 2021 expert consensus recommendations", ref: "Walsh et al., 2021, BJSM" }],
   },
 ];
@@ -698,14 +698,14 @@ const NUTRITION_REGLES = [
 ];
 
 const NUTRITION_DISTANCES = [
-  { dist: "10 km", texte: "Rien à manger pendant. Un petit-déjeuner léger 2 à 3 h avant, et c'est parti." },
+  { dist: "10 km", texte: "Rien à manger pendant. Un petit-déjeuner léger 2 à 3 h avant et c'est parti." },
   { dist: "Semi", texte: "Un gel ou une compote vers la mi-course si tu cours plus d'1 h 30, plus quelques gorgées aux ravitos." },
   { dist: "Marathon", texte: "Une prise toutes les 30 à 40 min dès la 30e-45e minute, avec de l'eau à chaque ravito." },
 ];
 
 // Les alternatives pas chères aux gels. Valeurs approximatives.
 const NUTRITION_RATZ = [
-  { emoji: "🍎", nom: "Pompote", glucides: "environ 12 à 15 g la gourde", astuce: "🐭 Le classique Master Ratz : se trouve partout, se boit facilement, et coûte bien moins cher qu'un gel." },
+  { emoji: "🍎", nom: "Pompote", glucides: "environ 12 à 15 g la gourde", astuce: "🐭 Le classique Master Ratz : se trouve partout, se boit facilement et coûte bien moins cher qu'un gel." },
   { emoji: "🌴", nom: "Dattes", glucides: "environ 15 à 18 g la grosse datte", astuce: "Parfaites pour les sorties longues à allure tranquille, moins pratiques à fond." },
   { emoji: "🐻", nom: "Haribo (petit sachet d'Ours d'or)", glucides: "environ 31 g le sachet de 40 g", astuce: "🐭 Imbattable sur le prix : moins d'1 € le sachet." },
   { emoji: "🍬", nom: "Pâtes de fruits", glucides: "environ 10 à 15 g le morceau", astuce: "Faciles à mâcher et à doser, à garder dans une poche." },
@@ -826,7 +826,7 @@ const GELS = [
 
 /* ---------- À propos ---------- */
 /* Idées pour plus tard : comment tu as commencé à courir, pourquoi l'Hyrox et le cycling,
-   ce que le sport t'apporte, ton prochain objectif, et pourquoi « Master Ratz ».
+   ce que le sport t'apporte, ton prochain objectif et pourquoi « Master Ratz ».
    Un paragraphe par ligne entre guillemets. */
 const A_PROPOS = [
   "J’ai commencé à courir au lycée, à raison de deux petites sorties par semaine. Puis j’ai fait une grosse pause, repris un peu le sport à la maison, retenté la course… avant de devoir m’arrêter à nouveau à cause de mes genoux. Bref, les débuts n’ont pas été très linéaires, mais j’ai toujours eu besoin de faire du sport !",
@@ -869,7 +869,7 @@ const RENFO_SEMAINE = [
   { titre: "Renfo haut du corps + gainage", detail: "30 min : pompes, tirages, planche, gainage latéral.", genre: "renfo" },
   { titre: "Renfo full body", detail: "30 min : squats, fentes, pompes, planche et mobilité de hanches.", genre: "renfo" },
 ];
-const RENFO_POURQUOI = "Le renfo, c'est l'un des meilleurs moyens d'éviter les blessures, et ta foulée devient plus efficace. 1 à 2 séances de 20 à 30 min par semaine suffisent déjà !";
+const RENFO_POURQUOI = "Le renfo, c'est l'un des meilleurs moyens d'éviter les blessures et ta foulée devient plus efficace. 1 à 2 séances de 20 à 30 min par semaine suffisent déjà !";
 
 /* ---------- Les essentiels coureur débutant ----------
    Le kit : prixMin / prixMax en euros (ordres de grandeur). indispensable: false = bonus.
@@ -939,7 +939,7 @@ const STARTER_STRESS = [
   { emoji: "🍝", titre: "Rien de nouveau le jour J", texte: "Pas de nouvelles chaussures, pas de nouveau gel, pas de nouveau petit-déj. Teste tout à l'entraînement avant." },
   { emoji: "⏰", titre: "Arrive en avance", texte: "Prévois 1 h à 1 h 30 avant le départ : retrait du dossard, consigne, toilettes (il y a souvent la queue), échauffement tranquille." },
   { emoji: "🌬️", titre: "Respire et fais redescendre la pression", texte: "Quelques grandes respirations lentes avant le départ, des épaules relâchées, un petit sourire : ça marche vraiment pour calmer le stress." },
-  { emoji: "👯‍♀️", titre: "Cours avec une copine", texte: "S'inscrire à deux, c'est motivant, rassurant, et ça rend la ligne d'arrivée encore plus belle. Si tu es seule, tu verras : l'ambiance fait tout." },
+  { emoji: "👯‍♀️", titre: "Cours avec une copine", texte: "S'inscrire à deux, c'est motivant, rassurant et ça rend la ligne d'arrivée encore plus belle. Si tu es seule, tu verras : l'ambiance fait tout." },
   { emoji: "🎉", titre: "Profite du moment", texte: "Souris aux supporters, tape dans les mains des enfants, regarde autour de toi. Tu ne feras ta première course qu'une fois !" },
 ];
 
@@ -949,7 +949,7 @@ const STARTER_ERREURS = [
   { emoji: "🔄", titre: "Croire qu'il te faut plusieurs paires", texte: "Tout le monde sur Insta a 4 paires en rotation… mais si tu cours 2 ou 3 fois par semaine, une seule bonne paire suffit largement.", lien: ["rotation-info", "La rotation, à partir de quand ?"] },
   { emoji: "🩹", titre: "Courir avec une douleur qui empire", texte: "Une douleur qui augmente pendant la sortie, on s'arrête. Va voir la rubrique SOS." },
   { emoji: "📊", titre: "Se comparer aux autres sur Strava", texte: "Chacun son rythme. La seule personne à battre, c'est toi le mois dernier." },
-  { emoji: "🏁", titre: "Viser un semi dans 6 semaines", texte: "Commence par un 5 ou un 10 km : c'est déjà top, et ça laisse le temps au corps de s'habituer." },
+  { emoji: "🏁", titre: "Viser un semi dans 6 semaines", texte: "Commence par un 5 ou un 10 km : c'est déjà top et ça laisse le temps au corps de s'habituer." },
 ];
 
 const STARTER_APPLIS = [
@@ -967,7 +967,7 @@ const PARIS_PRATIQUE = [
    RECUP_PILIERS : ce qui fait vraiment récupérer. FATIGUE_SIGNES : les signaux pour lever le pied.
    FATIGUE_QUOI_FAIRE : la marche à suivre. */
 const RECUP_PILIERS = [
-  { emoji: "😴", titre: "Le sommeil", texte: "La récup n°1, loin devant tout le reste. Vise 7 à 9 h par nuit, et encore un peu plus en grosse période d'entraînement. Une sieste de 20 min compte aussi !" },
+  { emoji: "😴", titre: "Le sommeil", texte: "La récup n°1, loin devant tout le reste. Vise 7 à 9 h par nuit et encore un peu plus en grosse période d'entraînement. Une sieste de 20 min compte aussi !" },
   { emoji: "🍝", titre: "Manger assez", texte: "Dans les 1 à 2 h après une séance dure ou une sortie longue : des glucides pour refaire les réserves et des protéines pour réparer les muscles. Un vrai repas suffit, pas besoin de shaker." },
   { emoji: "💧", titre: "Boire", texte: "Recharge en eau après la séance, avec un peu de sel si tu as beaucoup transpiré. Le repère : des urines claires." },
   { emoji: "🛋️", titre: "Le jour off", texte: "Au moins un jour sans course par semaine. Ce n'est pas de la paresse : c'est le jour où tu progresses vraiment." },
@@ -983,11 +983,11 @@ const FATIGUE_SIGNES = [
   { emoji: "🤧", titre: "Malade tout le temps", texte: "Les rhumes qui s'enchaînent, les petites blessures qui ne guérissent pas : ton corps est à court de ressources." },
 ];
 const FATIGUE_QUOI_FAIRE = [
-  { emoji: "1️⃣", titre: "Un ou deux signes ?", texte: "Remplace la prochaine séance dure par un footing facile ou un jour off, et dors plus. Souvent, 2 ou 3 jours suffisent." },
+  { emoji: "1️⃣", titre: "Un ou deux signes ?", texte: "Remplace la prochaine séance dure par un footing facile ou un jour off et dors plus. Souvent, 2 ou 3 jours suffisent." },
   { emoji: "2️⃣", titre: "Ça dure plus d'une semaine ?", texte: "Fais une vraie semaine allégée : moitié moins de volume, aucune séance intense. Puis reprends doucement." },
   { emoji: "3️⃣", titre: "Plusieurs semaines sans amélioration ?", texte: "Arrête les séances dures et va voir un médecin. Un bilan sanguin (fer, ferritine, vitamine D…) peut expliquer beaucoup de choses." },
 ];
-const RED_S = "Tes règles deviennent irrégulières ou disparaissent ? Ce n'est jamais « normal pour une sportive ». C'est souvent le signe que tu ne manges pas assez pour ce que tu dépenses (on appelle ça le RED-S). Ça fragilise les os (fractures de fatigue) et ça bloque la progression. Parle-en à ton médecin ou à un·e gynéco, et pense à manger plus, surtout autour des séances.";
+const RED_S = "Tes règles deviennent irrégulières ou disparaissent ? Ce n'est jamais « normal pour une sportive ». C'est souvent le signe que tu ne manges pas assez pour ce que tu dépenses (on appelle ça le RED-S). Ça fragilise les os (fractures de fatigue) et ça bloque la progression. Parle-en à ton médecin ou à un·e gynéco et pense à manger plus, surtout autour des séances.";
 
 /* ---------- Construire sa prépa ----------
    PREPA_PHASES : les blocs d'une prépa, dans l'ordre. PREPA_DUREES : combien de semaines selon la course.
@@ -1001,13 +1001,13 @@ const PREPA_PHASES = [
 const PREPA_DUREES = [
   { emoji: "⚡", nom: "5 et 10 km", couleur: "coral", semaines: "8 à 10 semaines", texte: "Avec une base de 3 sorties par semaine et 30 à 40 min de course facile." },
   { emoji: "🏅", nom: "Semi-marathon", couleur: "yellow", semaines: "10 à 12 semaines", texte: "Avec une base de 3 à 4 sorties par semaine et une sortie longue d'au moins 1 h." },
-  { emoji: "🏃‍♀️", nom: "Marathon", couleur: "mint", semaines: "12 à 16 semaines", texte: "Avec au moins 6 mois à 1 an de course régulière derrière toi, et un semi déjà couru idéalement." },
+  { emoji: "🏃‍♀️", nom: "Marathon", couleur: "mint", semaines: "12 à 16 semaines", texte: "Avec au moins 6 mois à 1 an de course régulière derrière toi et un semi déjà couru idéalement." },
 ];
 const PREPA_IMPREVUS = [
   { emoji: "🙈", titre: "J'ai raté une séance", texte: "On ne la rattrape pas ! Tu reprends le plan là où il en est. Ne colle jamais deux séances dures l'une après l'autre pour « compenser »." },
   { emoji: "🤒", titre: "Je suis malade", texte: "La règle du cou : un petit rhume au-dessus du cou, un footing léger est possible si tu te sens bien. Fièvre, courbatures, toux grasse ou mal de ventre : repos total, sans discussion." },
   { emoji: "📉", titre: "Le plan est trop dur", texte: "Si tu n'arrives pas à tenir les allures plusieurs séances de suite, ce n'est pas toi le problème, c'est le plan (ou ta VMA de référence). Baisse les allures ou recule d'une semaine." },
-  { emoji: "🗓️", titre: "La vie prend toute la place", texte: "Une semaine sans pouvoir courir ? Garde juste la sortie longue et une séance de qualité. C'est mieux que rien, et ça suffit à garder la forme." },
+  { emoji: "🗓️", titre: "La vie prend toute la place", texte: "Une semaine sans pouvoir courir ? Garde juste la sortie longue et une séance de qualité. C'est mieux que rien et ça suffit à garder la forme." },
 ];
 
 /* ---------- Les sports complémentaires (quand on est blessée) ----------
@@ -1032,10 +1032,10 @@ const ALTERNATIVES = [
     ok: "Reprise après une périostite ou une fracture de fatigue", attention: "Tendinite d'Achille et mollets (la pente les étire beaucoup)" },
 ];
 const ALTERNATIVES_REGLES = [
-  { emoji: "🚦", titre: "La règle d'or", texte: "Aucune douleur pendant, et rien de pire le lendemain. Si ça fait mal, ce n'est pas le bon sport pour cette blessure, change." },
+  { emoji: "🚦", titre: "La règle d'or", texte: "Aucune douleur pendant et rien de pire le lendemain. Si ça fait mal, ce n'est pas le bon sport pour cette blessure, change." },
   { emoji: "🩺", titre: "Demande à ton kiné", texte: "C'est lui ou ton médecin qui sait ce que ta blessure supporte." },
   { emoji: "🎯", titre: "Garde ta semaine", texte: "Remplace séance par séance : ton fractionné devient un fractionné sur vélo, ta sortie longue une longue sortie à vélo. Tu gardes le rythme et le moral." },
-  { emoji: "🧘‍♀️", titre: "Et le renfo continue", texte: "Tout ce qui ne fait pas mal reste permis : gainage, haut du corps, et souvent même le renfo de la zone blessée (c'est même lui qui la soigne)." },
+  { emoji: "🧘‍♀️", titre: "Et le renfo continue", texte: "Tout ce qui ne fait pas mal reste permis : gainage, haut du corps et souvent même le renfo de la zone blessée (c'est même lui qui la soigne)." },
 ];
 
 /* ---------- La piste d'athlé (onglet Je débute) ---------- */
@@ -1066,7 +1066,7 @@ const UNIVERS = [
   // anciens : d'anciens liens (ex. partagés en story) qui mènent toujours ici
   { id: "mes-seances", anciens: ["allures"], emoji: "⚡", nom: "Allures & séances", texte: "Tes allures VMA, les séances types, l'échauffement, la technique et tes zones cardio", couleur: "t-orange",
     rubriques: [["vma", "Calculateur d'allures"], ["predict", "Prédicteur"], ["seances", "Séances types"], ["echauffement", "Échauffement"], ["technique", "Technique"], ["cardio", "Zones cardio"], ["montre", "Ta montre"]] },
-  { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Les temps de passage, la nutrition, le calcul des glucides, le mental et la stratégie, et le sac de la veille", couleur: "t-lime",
+  { id: "course", emoji: "🏁", nom: "Jour de course", texte: "Les temps de passage, la nutrition, le calcul des glucides, le mental et la stratégie et le sac de la veille", couleur: "t-lime",
     rubriques: [["passage", "Temps de passage"], ["nutrition", "Nutrition"], ["glucides", "Calcul glucides"], ["mental", "Mental & stratégie"], ["sac", "Sac de la veille"]] },
   { id: "sante", emoji: "🩹", nom: "Santé & récup", texte: "SOS blessure, la récup et ce qui marche vraiment, les compléments utiles (ou pas) et les sports pour continuer sans courir", couleur: "t-mint",
     rubriques: [["sos", "SOS blessure"], ["recup", "Récup & fatigue"], ["science-recup", "Ce qui marche"], ["science", "Compléments"], ["alternatives", "Sans courir"]] },
