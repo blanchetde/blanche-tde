@@ -530,7 +530,7 @@ const BLESSURES = [
     quoiFaire: ["Réduire le volume et l'intensité", "Privilégier les terrains souples, éviter le bitume et les descentes", "Vérifier l'usure de tes chaussures", "Garder le cardio en vélo ou en natation"],
     renfo: ["Montées sur pointes de pieds, lentes", "Renfo du pied (serrer une serviette avec les orteils)", "Marche sur la pointe des pieds et sur les talons"],
     attention: "Si la douleur est sur un point très précis de l'os, consulte : il faut écarter une fracture de fatigue.",
-    video: "#",
+    video: "https://www.youtube.com/watch?v=TwZzbkO6fuA",
   },
   {
     nom: "Syndrome de l'essuie-glace", aka: "bandelette ilio-tibiale", emoji: "🦿",
@@ -538,7 +538,7 @@ const BLESSURES = [
     quoiFaire: ["Réduire les sorties longues et les descentes", "Raccourcir un peu ta foulée", "Le rouleau peut soulager, mais il ne « détend » pas la bandelette"],
     renfo: ["Abductions de hanche couchée sur le côté", "Pont fessier sur une jambe", "Marche latérale avec élastique (monster walk)"],
     attention: "",
-    video: "#",
+    video: "https://www.youtube.com/watch?v=EHD44803gEc",
   },
   {
     nom: "Tendinite d'Achille", aka: "tendinopathie achilléenne", emoji: "🦶",
@@ -546,7 +546,7 @@ const BLESSURES = [
     quoiFaire: ["Diminuer le fractionné, les côtes et la vitesse", "Éviter les chaussures trop plates pendant la phase douloureuse", "Ne pas tout arrêter : le tendon a besoin d'être chargé progressivement"],
     renfo: ["Montées sur pointes lentes (3 secondes en montée, 3 en descente)", "Descentes sur une marche, talon dans le vide", "Progressivement avec du poids"],
     attention: "Douleur brutale avec un « clac » dans le mollet ou le tendon : consulte rapidement.",
-    video: "#",
+    video: "https://www.youtube.com/watch?v=w55aBmuu5aQ",
   },
   {
     nom: "Aponévrosite plantaire", aka: "douleur sous le talon", emoji: "👣",
@@ -554,7 +554,7 @@ const BLESSURES = [
     quoiFaire: ["Limiter la marche pieds nus sur sol dur", "Rouler une balle sous la voûte plantaire", "Vérifier tes chaussures"],
     renfo: ["Montées sur pointes avec les orteils relevés sur une serviette roulée", "Renfo des muscles du pied", "Étirements des mollets"],
     attention: "",
-    video: "#",
+    video: "https://www.youtube.com/watch?v=0mhGsu3icLg",
   },
   {
     nom: "Syndrome rotulien", aka: "douleur devant le genou", emoji: "🔩",
@@ -562,7 +562,7 @@ const BLESSURES = [
     quoiFaire: ["Éviter temporairement les descentes et les squats profonds", "Réduire le volume plutôt que tout arrêter"],
     renfo: ["Chaise contre le mur (isométrie)", "Renfo des fessiers (pont, abductions)", "Squats partiels, de plus en plus profonds"],
     attention: "",
-    video: "#",
+    video: "https://www.youtube.com/watch?v=MMoVUpsAggU",
   },
 ];
 
@@ -869,16 +869,34 @@ const STARTER_KIT = [
     astuce: "🐭 Seulement si tu accroches ! Guette le Black Friday ou les anciens modèles." },
 ];
 
-// Programme course-marche : 3 séances par semaine, avec 5 min de marche avant et après
-const STARTER_PROGRAMME = [
-  { semaine: 1, seance: "8 × (1 min de course + 2 min de marche)" },
-  { semaine: 2, seance: "6 × (2 min de course + 2 min de marche)" },
-  { semaine: 3, seance: "5 × (3 min de course + 2 min de marche)" },
-  { semaine: 4, seance: "4 × (5 min de course + 2 min de marche)" },
-  { semaine: 5, seance: "3 × (8 min de course + 2 min de marche)" },
-  { semaine: 6, seance: "2 × (12 min de course + 2 min de marche)" },
-  { semaine: 7, seance: "2 × (15 min de course + 1 min de marche)" },
-  { semaine: 8, seance: "30 min de course sans t'arrêter 🎉" },
+// Programme course-marche, en deux profils (onglets). 3 séances par semaine, avec 5 min de marche avant et après.
+// titre / intro : s'affichent au-dessus du programme.
+// seances : une entrée par semaine, qui contient les 3 séances de la semaine (toutes différentes pour ne pas s'ennuyer).
+const STARTER_PROGRAMMES = [
+  { id: "debutante", emoji: "🌱", onglet: "Je ne fais pas trop de sport",
+    titre: "De 0 à 30 minutes en 8 semaines",
+    intro: "3 séances par semaine, toutes différentes pour ne pas t'ennuyer, avec 5 min de marche avant et après. Une semaine trop dure ? Refais-la, ce n'est pas une course 😉",
+    seances: [
+      ["8 × (1 min de course + 2 min de marche)", "4 × (2 min de course + 3 min de marche)", "Plaisir : 8 min de course au total, comme tu le sens"],
+      ["6 × (2 min de course + 2 min de marche)", "4 × (3 min de course + 2 min de marche)", "Plaisir : 12 min de course au total, comme tu le sens"],
+      ["5 × (3 min de course + 2 min de marche)", "3 × (5 min de course + 2 min de marche)", "Plaisir : 15 min de course au total, comme tu le sens"],
+      ["4 × (5 min de course + 2 min de marche)", "2 × (10 min de course + 3 min de marche)", "Plaisir : 20 min de course au total, comme tu le sens"],
+      ["3 × (8 min de course + 2 min de marche)", "2 × (12 min de course + 3 min de marche)", "Plaisir : 24 min de course au total, comme tu le sens"],
+      ["2 × (12 min de course + 2 min de marche)", "3 × (8 min de course + 1 min de marche)", "Plaisir : 24 min de course au total, comme tu le sens"],
+      ["2 × (15 min de course + 1 min de marche)", "3 × (10 min de course + 1 min de marche)", "Plaisir : 30 min, avec 1 pause de marche maximum de course au total, comme tu le sens"],
+      ["20 min de course sans t'arrêter", "25 min de course sans t'arrêter", "30 min de course sans t'arrêter 🎉"],
+    ] },
+  { id: "sportive", emoji: "💪", onglet: "Je fais déjà un autre sport",
+    titre: "De 0 à 40 minutes en 6 semaines",
+    intro: "Ton cardio est déjà là, mais tes tendons et tes os, eux, ne sont pas habitués aux impacts : c'est eux qu'il faut ménager. 3 séances différentes par semaine à allure « conversation », avec 5 min de marche avant et après. Garde ton sport habituel, mais évite une grosse séance de jambes la veille d'une sortie. Si tout va bien, tu peux sauter une semaine ; si ça tire, refais-la.",
+    seances: [
+      ["4 × (5 min de course + 1 min de marche)", "6 × (3 min de course + 1 min de marche)", "Plaisir : 20 min de course au total, comme tu le sens"],
+      ["3 × (8 min de course + 1 min de marche)", "4 × (6 min de course + 1 min de marche)", "Plaisir : 24 min de course au total, comme tu le sens"],
+      ["2 × (12 min de course + 1 min de marche)", "3 × (8 min de course + 1 min de marche)", "Plaisir : 25 min de course au total, comme tu le sens"],
+      ["25 min de course sans t'arrêter", "2 × (15 min de course + 1 min de marche)", "Plaisir : 25 min de course au total, comme tu le sens"],
+      ["30 min de course sans t'arrêter", "3 × (10 min de course + 1 min de marche)", "Plaisir : 30 min de course au total, comme tu le sens"],
+      ["35 min de course sans t'arrêter", "30 min de course sans t'arrêter", "40 min de course sans t'arrêter 🎉"],
+    ] },
 ];
 
 const STARTER_REGLES = [

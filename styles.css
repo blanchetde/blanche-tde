@@ -665,6 +665,8 @@ h2 {
 .starter-budget b { font-family: var(--font-title); font-size: 24px; }
 .starter-budget small { color: var(--ink); opacity: .7; }
 .starter-intro { font-size: 14px; color: var(--muted); }
+.dist-tab > div p + p { margin-top: 6px; }
+.dist-tab .seance-l { display: inline-block; width: 20px; height: 20px; line-height: 16px; font-size: 12px; padding: 0; background: var(--lilac, var(--paper)); vertical-align: 1px; }
 #starter-prog .dist-tab:last-child { background: var(--lime); }
 #starter .tip .card-link { display: inline-block; margin-top: 4px; }
 

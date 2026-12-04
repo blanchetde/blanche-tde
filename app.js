@@ -913,7 +913,16 @@ document.querySelectorAll("a[href^='http']").forEach((a) => { a.target = "_blank
   const ess = STARTER_KIT.filter((k) => k.indispensable);
   const min = ess.reduce((t, k) => t + k.prixMin, 0), max = ess.reduce((t, k) => t + k.prixMax, 0);
   $("#starter-budget").innerHTML = `<span>🐭 Budget pour démarrer</span><b>${min} à ${max} €</b><small>(seulement l'indispensable)</small>`;
-  $("#starter-prog").innerHTML = STARTER_PROGRAMME.map((s) => `<div class="dist-tab"><b>Sem. ${s.semaine}</b><p>${esc(s.seance)}</p></div>`).join("");
+  const progTabs = $("#starter-prog-tabs");
+  const showProg = (id) => {
+    const p = STARTER_PROGRAMMES.find((x) => x.id === id) || STARTER_PROGRAMMES[0];
+    progTabs.innerHTML = STARTER_PROGRAMMES.map((x) => `<button role="tab" data-id="${x.id}" aria-selected="${x === p}" class="${x === p ? "on" : ""}">${x.emoji} ${esc(x.onglet)}</button>`).join("");
+    $("#starter-prog-titre").textContent = `🗓️ ${p.titre}`;
+    $("#starter-prog-intro").textContent = p.intro;
+    $("#starter-prog").innerHTML = p.seances.map((s, i) => `<div class="dist-tab"><b>Sem. ${i + 1}</b><div>${s.map((x, k) => `<p><b class="seance-l">${"ABC"[k]}</b> ${esc(x)}</p>`).join("")}</div></div>`).join("");
+  };
+  progTabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showProg(b.dataset.id); });
+  showProg(STARTER_PROGRAMMES[0].id);
   const tips = (l) => l.map((t) => `<div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p></div></div>`).join("");
   $("#starter-regles").innerHTML = tips(STARTER_REGLES);
   $("#starter-erreurs").innerHTML = tips(STARTER_ERREURS).replace("la rubrique SOS", `la rubrique <a href="#sos">SOS</a>`);
