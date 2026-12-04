@@ -221,6 +221,22 @@ const matosCarte = (m) => {
   </article>`;
 };
 
+/* ---------- Encadrés « pourquoi ? » (gels, électrolytes, rotation de chaussures) : repliés, on les lit avec le + ---------- */
+const encadre = (sel, info) => {
+  const ul = (l) => `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  $(sel).innerHTML = `
+    <summary>${esc(info.titre)}</summary>
+    <div class="elec-body">
+      <p>${esc(info.pourquoi)}</p>
+      <div class="elec-cols">
+        <div class="elec-yes"><b>✅ Ça vaut le coup si…</b>${ul(info.besoin)}</div>
+        <div class="elec-no"><b>🙅‍♀️ Pas besoin si…</b>${ul(info.pasBesoin)}</div>
+      </div>
+      <b>🔬 Ce que dit la science</b>${ul(info.science)}
+      <p class="elec-note">${esc(info.note)}</p>
+    </div>`;
+};
+
 /* ---------- Mes favoris : des onglets (chaussures, vêtements, accessoires, nutrition) ---------- */
 (() => {
   const groupes = [...new Set(MATOS.map((m) => m.groupe || "Autres")), "Nutrition"];
@@ -230,8 +246,18 @@ const matosCarte = (m) => {
     const nutri = actif === "Nutrition";
     $("#matos-panel").hidden = nutri;
     $("#nutri-panel").hidden = !nutri;
+    $("#rotation-info").hidden = actif !== "Chaussures";
     if (!nutri) $("#matos-list").innerHTML = MATOS.filter((m) => (m.groupe || "Autres") === actif).map(matosCarte).join("");
   };
+  encadre("#rotation-info", ROTATION_INFO);
+  // Un lien vers #rotation-info (ex. depuis la page débutant) ouvre l'onglet Chaussures et déplie l'encadré
+  const ouvrirRotation = () => {
+    if (location.hash !== "#rotation-info") return;
+    actif = "Chaussures";
+    afficher();
+    $("#rotation-info").open = true;
+  };
+  window.addEventListener("hashchange", ouvrirRotation);
   $("#matos-filters").innerHTML = groupes.map((g) => `<button>${esc(g)}</button>`).join("");
   $("#matos-filters").addEventListener("click", (e) => {
     const b = e.target.closest("button");
@@ -240,6 +266,7 @@ const matosCarte = (m) => {
     afficher();
   });
   afficher();
+  ouvrirRotation();
 })();
 
 /* ---------- Ma nutrition préférée ---------- */
@@ -758,21 +785,6 @@ function noteNutri(g) {
   let filtre = "gels", tri = "nutri", tous = false;
   const APERCU = 3; // le podium, puis « Voir les autres »
 
-  // encadrés « pourquoi ? » (gels, électrolytes) : repliés, on les lit avec le +
-  const encadre = (sel, info) => {
-    const ul = (l) => `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
-    $(sel).innerHTML = `
-      <summary>${esc(info.titre)}</summary>
-      <div class="elec-body">
-        <p>${esc(info.pourquoi)}</p>
-        <div class="elec-cols">
-          <div class="elec-yes"><b>✅ Ça vaut le coup si…</b>${ul(info.besoin)}</div>
-          <div class="elec-no"><b>🙅‍♀️ Pas besoin si…</b>${ul(info.pasBesoin)}</div>
-        </div>
-        <b>🔬 Ce que dit la science</b>${ul(info.science)}
-        <p class="elec-note">${esc(info.note)}</p>
-      </div>`;
-  };
   encadre("#gel-info", GELS_INFO);
   encadre("#elec-info", ELECTROLYTES_INFO);
   const render = () => {
@@ -923,7 +935,7 @@ document.querySelectorAll("a[href^='http']").forEach((a) => { a.target = "_blank
   };
   progTabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showProg(b.dataset.id); });
   showProg(STARTER_PROGRAMMES[0].id);
-  const tips = (l) => l.map((t) => `<div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p></div></div>`).join("");
+  const tips = (l) => l.map((t) => `<div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p>${t.lien ? `<a class="card-link" href="#${t.lien[0]}">${esc(t.lien[1])}</a>` : ""}</div></div>`).join("");
   $("#starter-regles").innerHTML = tips(STARTER_REGLES);
   $("#starter-erreurs").innerHTML = tips(STARTER_ERREURS).replace("la rubrique SOS", `la rubrique <a href="#sos">SOS</a>`);
   $("#starter-stress").innerHTML = STARTER_STRESS.map((t) => `<div class="tip"><span class="em">${t.emoji}</span><div><b>${esc(t.titre)}</b><p>${esc(t.texte)}</p>${t.lien ? `<a class="card-link" href="#${t.lien[0]}">${esc(t.lien[1])}</a>` : ""}</div></div>`).join("");

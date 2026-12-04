@@ -195,6 +195,30 @@ const COURS_BONS_PLANS = [
   { emoji: "🏢", titre: "Wellpass avec le taf", texte: "C'est beaucoup moins cher que les abonnements pris directement avec les salles. Si ton entreprise ne le propose pas, demande à des potes de te parrainer !", liens: [["Wellpass", "https://wellpass.fr/"]] },
 ];
 
+/* ---------- Encadré « rotation de chaussures » (onglet Chaussures de Mes favoris) ---------- */
+const ROTATION_INFO = {
+  titre: "🔄 La rotation de chaussures : t'en as vraiment besoin ?",
+  pourquoi: "Faire une rotation, c'est alterner entre 2 paires ou plus au lieu de courir toujours avec la même. Ce n'est pas obligatoire pour bien courir : si tu cours 2 ou 3 fois par semaine, une bonne paire suffit largement. Ça devient intéressant quand tu cours plus souvent, ou quand tes séances sont très différentes les unes des autres.",
+  besoin: [
+    "Tu cours 4 fois par semaine ou plus : 2 paires qui alternent, c'est un bon début",
+    "Tu fais des séances variées (fractionné, sorties longues, trail) : une paire adaptée à chaque usage",
+    "Tu cours souvent deux jours de suite : la mousse a le temps de bien sécher entre deux sorties",
+    "Tu prépares une course : ta paire du jour J s'use moins si tu la gardes pour les séances clés",
+  ],
+  pasBesoin: [
+    "Tu cours 1 à 3 fois par semaine : une seule paire polyvalente, c'est parfait",
+    "Tu débutes : garde tes sous, tu verras plus tard ce que tu aimes",
+    "Tu veux juste « faire comme les autres » : 4 paires, ce n'est pas un passage obligé",
+  ],
+  science: [
+    "Une étude norvégienne (Malisoux, 2015) a trouvé environ 39 % de risque de blessure en moins chez les coureurs qui alternaient plusieurs paires. C'est une seule étude, et ceux qui alternent font souvent aussi d'autres sports : à prendre comme une piste, pas une preuve.",
+    "L'idée : chaque paire sollicite ton corps un peu différemment, ça varie les contraintes sur tes muscles et tes tendons.",
+    "« La mousse doit récupérer 48 h » est souvent exagéré : les mousses modernes reprennent vite leur forme. L'intérêt, c'est surtout de faire durer tes paires et de les laisser sécher.",
+    "Bonus : 2 paires qui alternent durent à peu près deux fois plus longtemps. Ça coûte plus cher au départ, pas forcément sur l'année.",
+  ],
+  note: "Repères généraux : si une paire te fait mal ou te convient parfaitement, écoute ton corps avant les règles.",
+};
+
 /* ---------- Mon matos ----------
    budget : le symbole prix de l'article. "€" moins de 30 €, "€€" de 30 à 100 €, "€€€" plus de 100 €.
    budgetNote : le prix approximatif, affiché au survol (facultatif).
@@ -852,13 +876,13 @@ const RENFO_POURQUOI = "Le renfo, c'est l'un des meilleurs moyens d'éviter les 
    Le total du budget est calculé tout seul avec les éléments indispensables. */
 const STARTER_KIT = [
   { emoji: "👟", nom: "Une paire de chaussures de running", prixMin: 40, prixMax: 90, indispensable: true,
-    astuce: "🐭 Le seul vrai investissement. Prends le modèle de l'an dernier en promo, essaie-les en fin de journée et garde un doigt de marge devant les orteils." },
+    astuce: "🐭 Le seul vrai investissement. Prends le modèle de l'an dernier en promo, essaie-les en magasin : souvent tu peux courir sur tapis ou dehors pour voir le ressenti." },
   { emoji: "🧦", nom: "Des chaussettes de running", prixMin: 5, prixMax: 10, indispensable: true,
     astuce: "Évite le coton, c'est lui qui donne les ampoules." },
   { emoji: "👙", nom: "Une brassière de sport", prixMin: 15, prixMax: 30, indispensable: true,
     astuce: "Choisis un maintien fort : la course secoue beaucoup plus que le yoga." },
   { emoji: "👕", nom: "Un t-shirt technique", prixMin: 5, prixMax: 15, indispensable: true,
-    astuce: "🐭 Il sèche vite et ne colle pas. Les t-shirts offerts aux courses font très bien l'affaire." },
+    astuce: "🐭 Un t-shirt basique Decathlon, c'est parfait." },
   { emoji: "🩳", nom: "Un short ou un legging", prixMin: 10, prixMax: 25, indispensable: true,
     astuce: "Celui dans lequel tu te sens bien. Une poche pour les clés, c'est un gros plus." },
   { emoji: "📱", nom: "Une appli gratuite", prixMin: 0, prixMax: 0, indispensable: true,
@@ -922,6 +946,7 @@ const STARTER_STRESS = [
 const STARTER_ERREURS = [
   { emoji: "🚀", titre: "Partir trop vite", texte: "L'erreur numéro 1. Tu dois finir la séance en te disant que tu aurais pu en faire un peu plus." },
   { emoji: "🐭", titre: "Acheter des chaussures carbone à 250 €", texte: "Elles sont faites pour les courses rapides, pas pour débuter. Garde tes sous !" },
+  { emoji: "🔄", titre: "Croire qu'il te faut plusieurs paires", texte: "Tout le monde sur Insta a 4 paires en rotation… mais si tu cours 2 ou 3 fois par semaine, une seule bonne paire suffit largement.", lien: ["rotation-info", "La rotation, à partir de quand ?"] },
   { emoji: "🩹", titre: "Courir avec une douleur qui empire", texte: "Une douleur qui augmente pendant la sortie, on s'arrête. Va voir la rubrique SOS." },
   { emoji: "📊", titre: "Se comparer aux autres sur Strava", texte: "Chacun son rythme. La seule personne à battre, c'est toi le mois dernier." },
   { emoji: "🏁", titre: "Viser un semi dans 6 semaines", texte: "Commence par un 5 ou un 10 km : c'est déjà top, et ça laisse le temps au corps de s'habituer." },
