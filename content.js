@@ -1082,11 +1082,11 @@ const UNIVERS = [
    Pour retirer un lien, supprime sa ligne. */
 const LIENS_RAPIDES = [
   { emoji: "⚡", nom: "Calculateur d'allures", ancre: "vma" },
+  { emoji: "🧮", nom: "Calcul des glucides", ancre: "glucides" },
+  { emoji: "⏱️", nom: "Calcul des temps de passage", ancre: "passage" },
   { emoji: "🧪", nom: "Comparateur de gels et électrolytes", ancre: "gels" },
   { emoji: "👟", nom: "Mes favoris", ancre: "matos" },
-  { emoji: "🧮", nom: "Calcul des glucides", ancre: "glucides" },
   { emoji: "🗓️", nom: "Plans d'entraînement", ancre: "plans" },
-  { emoji: "💸", nom: "Réductions", ancre: "reducs" },
 ];
 
 /* ---------- Mes playlists Spotify ----------
