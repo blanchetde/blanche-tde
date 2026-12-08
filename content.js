@@ -777,6 +777,11 @@ const GELS = [
     prixNote: "2,50 € l'unité chez i-run (2,90 € chez Hardloop), déc. 2026",
     url: "https://www.i-run.fr/dietetique/Gels_c1079/Ta-Energy_m372/Ta-Energy-Energie-Gel-Citron-Citron-Vert_Ta-Energy_fiche_129606.html",
     note: "Gel liquide avec BCAA et électrolytes. Existe en version cola avec 50 mg de caféine." },
+  { marque: "PowerBar", pays: "🇩🇪", paysNom: "Allemagne", nom: "PowerGel Original fraise-banane", type: "gel", format: "gel 41 g", glucides: 26, sodium: 206, cafeine: 0, kcal: 107, prix: 2.41,
+    ratioGF: "2:1", sources: "maltodextrine, fructose", potassium: null, magnesium: null,
+    prixNote: "2,41 € le gel par lot de 3 chez Mantel (2,10 € par 30), déc. 2026",
+    url: "https://www.mantel.com/fr/powergel-powerbar-fraise-banane",
+    note: "Un classique des ravitos, bien dosé en sodium. Texture assez épaisse : prévois quelques gorgées d'eau. Certains parfums (cassis, pomme verte) contiennent environ 50 mg de caféine." },
   // ---------- Alternatives pas chères ----------
   { marque: "Bio Village (E.Leclerc)", pays: "🇫🇷", paysNom: "France", nom: "Gourde pomme bio", cache: true, melange: false, sources: "purée de pomme (surtout du fructose)", type: "alternative", format: "gourde 90 g", glucides: 11.4, sodium: 0, cafeine: 0, kcal: 55, prix: 0.48,
     prixNote: "pack de 4 à 1,91 € chez E.Leclerc, déc. 2026 (prix unitaire calculé)",
@@ -822,6 +827,16 @@ const GELS = [
     prixNote: "tube de 12 à 9,90 € chez i-run, déc. 2026",
     url: "https://www.i-run.fr/dietetique/Boissons_c1078/Ta-Energy_m372/Ta-Energy-Electrolytes-Tabs-Citron_Ta-Energy_fiche_115292.html",
     note: "Pastille effervescente sans sucre (édulcorée)." },
+  { marque: "Nutripure", pays: "🇫🇷", paysNom: "France", nom: "Pure Electrolytes citron", sucres: 6.3, type: "electrolyte", format: "sachet de 10 g pour 500 à 800 ml", glucides: 6.4, sodium: 307, cafeine: 0, kcal: 26, prix: 0.99,
+    potassium: 403, magnesium: 102,
+    prixNote: "étui de 15 sachets à 14,90 € sur nutripure.fr, déc. 2026",
+    url: "https://www.nutripure.fr/fr/endurance/78-electrolytes.html",
+    note: "Marque française, fabriqué en France. Poudre au sucre de canne avec 5 minéraux (dont calcium et zinc) et des vitamines B1, B2 et C. Existe aussi en fruits rouges." },
+  { marque: "Nutripure", pays: "🇫🇷", paysNom: "France", nom: "Hydrapure pastilles citron", sucres: 1.3, type: "electrolyte", format: "2 pastilles pour 500 ml", glucides: 2.7, sodium: 307, cafeine: 0, kcal: 20, prix: 0.93,
+    potassium: 403, magnesium: 102,
+    prixNote: "étui de 30 pastilles (15 doses de 2) à 13,90 € sur nutripure.fr, déc. 2026",
+    url: "https://www.nutripure.fr/fr/sante/340-hydrapure-citron.html",
+    note: "La version effervescente de Pure Electrolytes : mêmes minéraux, moins de sucre (un peu de stévia en plus). Existe aussi en fruits rouges et fruits exotiques." },
 ];
 
 /* ---------- À propos ---------- */
