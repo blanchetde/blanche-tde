@@ -755,6 +755,35 @@ html:has(body.in-u) { scroll-padding-top: 124px; }
 .gel-sugar { background: var(--orange); border: 2px solid var(--ink); border-radius: 12px; padding: 6px 10px; font-size: 13px; }
 .gel-nosugar { font-size: 13px; font-weight: 700; color: var(--muted); }
 
+/* Nuage de points prix / quantité */
+.gel-chart { position: relative; margin: 16px 0 0; background: var(--paper); border: var(--border); border-radius: 16px; padding: 12px 14px; }
+.gel-chart h3 { font-family: var(--font-title); font-size: 18px; }
+.gel-chart .chart-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.gel-chart svg { display: block; width: 100%; max-width: 480px; height: auto; margin: 8px auto 0; overflow: visible; }
+.gel-chart .grid line { stroke: var(--ink); stroke-opacity: .12; stroke-width: 1; }
+.gel-chart .axis text, .gel-chart .axis-title { fill: var(--muted); font-size: 10px; font-family: var(--font-body); }
+.gel-chart .axis-title { font-weight: 700; }
+.gel-chart .ref { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+.gel-chart .ref-label { fill: var(--muted); font-size: 10px; font-weight: 700; font-family: var(--font-body); }
+.gel-chart .good { fill: var(--lime); fill-opacity: .35; }
+.gel-chart .good-label { fill: var(--ink); fill-opacity: .55; font-size: 10px; font-weight: 700; font-family: var(--font-body); }
+.gel-chart .pt circle.dot { fill: var(--accent); stroke: var(--paper); stroke-width: 2; }
+.gel-chart circle.dot.solo { fill: var(--paper); stroke: var(--muted); stroke-width: 2; }
+.gel-chart .pt .trait { stroke: var(--muted); stroke-width: 1; }
+.gel-chart .tip-box hr { border: 0; border-top: 1px solid var(--muted); margin: 5px 0; }
+.gel-chart .pt.solo text { fill: var(--muted); }
+.gel-chart .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--ink); }
+.gel-chart .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.gel-chart .lg-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.gel-chart .lg-dot.solo { background: var(--paper); border: 2px solid var(--muted); width: 8px; height: 8px; }
+.gel-chart .pt circle.hit { fill: transparent; cursor: pointer; }
+.gel-chart .pt:focus { outline: none; }
+.gel-chart .pt:hover circle.dot, .gel-chart .pt.on circle.dot, .gel-chart .pt:focus-visible circle.dot { stroke: var(--ink); }
+.gel-chart .pt text { fill: var(--ink); font-size: 10px; font-weight: 700; font-family: var(--font-body); pointer-events: none; }
+.gel-chart .tip-box { position: absolute; z-index: 2; pointer-events: none; background: var(--ink); color: var(--cream); border-radius: 10px; padding: 6px 10px; font-size: 12px; line-height: 1.35; max-width: 220px; box-shadow: 2px 2px 0 var(--accent); }
+.gel-chart .tip-box b { display: block; }
+.gel-chart .chart-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
 /* ---------- Playlists ---------- */
 .playlists { display: grid; gap: 12px; }
 @media (min-width: 640px) { .playlists { grid-template-columns: 1fr 1fr; } }

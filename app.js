@@ -771,6 +771,102 @@ function noteNutri(g) {
   }
   return { note: Math.round(n * 2) / 2, raisons };
 }
+/* Nuage de points : quantité utile par dose (x) contre prix par dose (y).
+   Ligne pointillée = 1 € pour 10 g de glucides (gels) ou pour 500 mg de sodium (électrolytes) :
+   les produits sous la ligne sont de bonnes affaires. */
+function nuagePrix(el, liste, filtre) {
+  const elec = filtre === "electrolytes";
+  const cle = elec ? "sodium" : "glucides", unite = elec ? "mg" : "g", base = elec ? 500 : 10;
+  const pts = liste.filter((g) => g.prix != null && g[cle]);
+  const mixte = (g) => !!(g.ratioGF || g.melange); // glucose + fructose, même règle que la note
+  if (pts.length < 3) { el.hidden = true; return; }
+  el.hidden = false;
+  const W = 340, H = elec ? 250 : 290, m = { l: 34, r: 14, t: 10, b: 34 };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  // Électrolytes : axes depuis 0. Gels : tout est entre 15 et 40 g, on zoome pour écarter les points.
+  const pasX = elec ? 200 : 5, pasY = 0.5;
+  // Petite marge pour qu'aucun point ne tombe pile sur un bord du cadre.
+  const minX = elec ? 0 : Math.floor((Math.min(...pts.map((g) => g[cle])) - 1) / pasX) * pasX;
+  const minY = elec ? 0 : Math.floor((Math.min(...pts.map((g) => g.prix)) - 0.2) / pasY) * pasY;
+  const maxX = Math.ceil((Math.max(...pts.map((g) => g[cle])) * 1.03) / pasX) * pasX;
+  const maxY = Math.ceil((Math.max(...pts.map((g) => g.prix)) + 0.05) / pasY) * pasY;
+  const sx = (v) => m.l + ((v - minX) / (maxX - minX)) * pw, sy = (v) => m.t + ph - ((v - minY) / (maxY - minY)) * ph;
+  const f = (n) => String(n).replace(".", ",");
+  const euro = (n) => `${n.toFixed(2).replace(".", ",")} €`;
+  // Ligne de référence y = x / base (1 € par « base » unités), coupée au cadre
+  const xDeb = Math.max(minX, minY * base), xFin = Math.min(maxX, maxY * base);
+  const zone = [[xDeb, minY], [xDeb, xDeb / base], [xFin, xFin / base], [maxX, Math.min(maxY, maxX / base)], [maxX, minY]];
+  const ticksX = Array.from({ length: Math.round((maxX - minX) / pasX) + 1 }, (_, i) => minX + i * pasX);
+  const ticksY = Array.from({ length: Math.round((maxY - minY) / pasY) + 1 }, (_, i) => minY + i * pasY);
+  // Les points presque superposés forment un groupe : un seul nom, et le détail les liste tous.
+  const groupes = [];
+  pts.forEach((g) => {
+    const x = sx(g[cle]), y = sy(g.prix);
+    const gr = groupes.find((o) => Math.abs(o.x - x) < 7 && Math.abs(o.y - y) < 7);
+    if (gr) gr.items.push(g); else groupes.push({ x, y, items: [g] });
+  });
+  // Étiquettes : 8 positions autour du point, puis 8 plus loin avec un petit trait ; sinon, le détail au toucher suffit.
+  const boites = pts.map((g) => ({ x: sx(g[cle]) - 6, y: sy(g.prix) - 6, w: 12, h: 12 }));
+  boites.push({ x: sx(xFin) - 4 - 80, y: sy(xFin / base) + 2, w: 80, h: 12 }); // étiquette de la ligne pointillée
+  boites.push({ x: sx(maxX) - 4 - 95, y: sy(minY) - 17, w: 95, h: 13 }); // « bonnes affaires »
+  const chevauche = (b) => b.x < 2 || b.x + b.w > W || b.y < 0 || b.y + b.h > m.t + ph || boites.some((o) => b.x < o.x + o.w && o.x < b.x + b.w && b.y < o.y + o.h && o.y < b.y + b.h);
+  const court = (g) => (g.marque.length > 14 ? g.marque.split(" ")[0] : g.marque); // « Precision Fuel & Hydration » → « Precision »
+  const ordre = [...groupes].sort((a, b) => (b.items.some((g) => g.favori) ? 1 : 0) - (a.items.some((g) => g.favori) ? 1 : 0) || a.x - b.x);
+  ordre.forEach((gr) => {
+    const t = [...new Set(gr.items.map(court))].join(" · ") + (gr.items.some((g) => g.favori) ? " 💖" : "");
+    const w = t.length * 5.6, h = 12, { x, y } = gr;
+    for (const d of [8, 18]) {
+      const essais = [[d, 0], [-d, 0], [0, -d], [0, d], [d * .7, -d * .7], [d * .7, d * .7], [-d * .7, -d * .7], [-d * .7, d * .7]];
+      for (const [dx, dy] of essais) {
+        const ancre = dx > 0 ? "start" : dx < 0 ? "end" : "middle";
+        const bx = ancre === "start" ? x + dx : ancre === "end" ? x + dx - w : x - w / 2;
+        const by = dy < 0 ? y + dy - h : dy > 0 ? y + dy : y - h / 2;
+        const b = { x: bx, y: by, w, h };
+        if (chevauche(b)) continue;
+        boites.push(b);
+        gr.label = { x: ancre === "start" ? bx : ancre === "end" ? bx + w : bx + w / 2, y: by + h - 2, ancre, t, trait: d > 8 ? [x + Math.sign(dx) * 6, y + Math.sign(dy) * 6, x + dx * .8, y + (dy < 0 ? dy * .8 : dy > 0 ? dy * .8 : 0)] : null };
+        return;
+      }
+    }
+  });
+  el.innerHTML = `
+    <h3>📈 ${elec ? "Sodium" : "Glucides"} contre prix</h3>
+    <p class="chart-sub">Chaque point est un produit. Plus il est <b>à droite</b>, plus il apporte de ${elec ? "sodium" : "glucides"} par dose ; plus il est <b>bas</b>, moins il coûte.</p>
+    ${elec ? "" : `<div class="chart-legend"><span><i class="lg-dot"></i>Glucose + fructose</span><span><i class="lg-dot solo"></i>Un seul sucre</span></div>`}
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Nuage de points : ${elec ? "sodium" : "glucides"} par dose en abscisse, prix par dose en ordonnée">
+      <polygon class="good" points="${zone.map(([a, b]) => `${sx(a)},${sy(b)}`).join(" ")}"/>
+      <g class="grid">${ticksY.map((v) => `<line x1="${m.l}" x2="${m.l + pw}" y1="${sy(v)}" y2="${sy(v)}"/>`).join("")}${ticksX.map((v) => `<line y1="${m.t}" y2="${m.t + ph}" x1="${sx(v)}" x2="${sx(v)}"/>`).join("")}</g>
+      <g class="axis">${ticksX.map((v) => `<text x="${sx(v)}" y="${m.t + ph + 13}" text-anchor="middle">${f(v)}</text>`).join("")}${ticksY.map((v) => `<text x="${m.l - 5}" y="${sy(v) + 3}" text-anchor="end">${f(v.toFixed(1))} €</text>`).join("")}</g>
+      <text class="axis-title" x="${m.l + pw / 2}" y="${H - 4}" text-anchor="middle">${elec ? "Sodium" : "Glucides"} par dose (${unite})</text>
+      <text class="good-label" x="${sx(maxX) - 4}" y="${sy(minY) - 6}" text-anchor="end">🐭 bonnes affaires</text>
+      <line class="ref" x1="${sx(xDeb)}" y1="${sy(xDeb / base)}" x2="${sx(xFin)}" y2="${sy(xFin / base)}"/>
+      <text class="ref-label" x="${sx(xFin) - 4}" y="${sy(xFin / base) + 12}" text-anchor="end">1 € pour ${base} ${unite}</text>
+      ${groupes.map((gr, i) => { const l = gr.label, solo = !elec && gr.items.every((g) => !mixte(g)); return `<g class="pt${solo ? " solo" : ""}" data-i="${i}" tabindex="0" role="button" aria-label="${gr.items.map((g) => `${esc(g.marque)} ${esc(g.nom)} : ${f(g[cle])} ${unite}, ${euro(g.prix)}`).join(" ; ")}">
+        <circle class="hit" cx="${gr.x}" cy="${gr.y}" r="13"/>${gr.items.map((g) => `<circle class="dot${!elec && !mixte(g) ? " solo" : ""}" cx="${sx(g[cle])}" cy="${sy(g.prix)}" r="5"/>`).join("")}
+        ${l && l.trait ? `<line class="trait" x1="${l.trait[0]}" y1="${l.trait[1]}" x2="${l.trait[2]}" y2="${l.trait[3]}"/>` : ""}
+        ${l ? `<text x="${l.x}" y="${l.y}" text-anchor="${l.ancre}">${esc(l.t)}</text>` : ""}</g>`; }).join("")}
+    </svg>
+    <p class="chart-note">Prix par dose · ligne pointillée : 1 € pour ${base} ${unite} de ${elec ? "sodium" : "glucides"}. Touche un point pour le détail.</p>
+    <div class="tip-box" hidden></div>`;
+  const tip = el.querySelector(".tip-box"), svg = el.querySelector("svg");
+  const fiche = (g) => `<b>${esc(g.marque)}</b>${esc(g.nom)}<br>${f(g[cle])} ${unite} de ${cle} · ${euro(g.prix)} la dose<br>${euro((g.prix / g[cle]) * base)} pour ${base} ${unite}${elec ? "" : `<br>${mixte(g) ? `Glucose + fructose${g.ratioGF ? ` ${g.ratioGF}` : ""}` : "Un seul sucre"}`}`;
+  const montre = (gEl) => {
+    el.querySelectorAll(".pt.on").forEach((p) => p.classList.remove("on"));
+    if (!gEl) { tip.hidden = true; return; }
+    gEl.classList.add("on");
+    tip.innerHTML = groupes[gEl.dataset.i].items.map(fiche).join("<hr>");
+    tip.hidden = false;
+    const c = gEl.querySelector(".dot").getBoundingClientRect(), box = el.getBoundingClientRect();
+    const x = c.left - box.left + c.width / 2, y = c.top - box.top;
+    tip.style.left = `${Math.max(6, Math.min(x - tip.offsetWidth / 2, box.width - tip.offsetWidth - 6))}px`;
+    tip.style.top = `${y - tip.offsetHeight - 8 < 0 ? y + 20 : y - tip.offsetHeight - 8}px`;
+  };
+  svg.addEventListener("pointerover", (e) => montre(e.target.closest(".pt")));
+  svg.addEventListener("pointerleave", () => montre(null));
+  svg.addEventListener("click", (e) => montre(e.target.closest(".pt")));
+  svg.addEventListener("focusin", (e) => montre(e.target.closest(".pt")));
+  svg.addEventListener("focusout", () => montre(null));
+}
 (() => {
   const GROUPES = { gels: GELS_AFFICHES.some((g) => g.type === "alternative") ? "Gels & alternatives" : "Gels", electrolytes: "Électrolytes" };
   const groupe = (g) => (g.type === "electrolyte" ? "electrolytes" : "gels");
@@ -797,6 +893,7 @@ function noteNutri(g) {
     $("#elec-info").hidden = filtre !== "electrolytes";
     $("#gel-unite").textContent = filtre === "gels" ? "Prix pour 10 g de glucides" : "Prix pour 500 mg de sodium";
 
+    nuagePrix($("#gel-chart"), liste, filtre);
     const reduit = !tous && liste.length > APERCU + 1;
     $("#gel-plus").hidden = !reduit;
     $("#gel-plus").innerHTML = reduit ? `<button class="btn" type="button">Voir les ${liste.length - APERCU} autres 👇</button>` : "";
