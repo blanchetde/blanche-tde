@@ -746,14 +746,13 @@ function noteNutri(g) {
   const raisons = [];
   let n = 0;
   if (g.type === "electrolyte") {
-    const na = g.sodium ?? 0, k = g.potassium ?? 0, mg = g.magnesium ?? 0;
-    const pNa = na >= 500 ? 3 : na >= 350 ? 2.5 : na >= 250 ? 2 : na >= 150 ? 1 : 0;
-    const pK = k >= 150 ? 1.5 : k >= 75 ? 1 : k > 0 ? 0.5 : 0;
-    const pMg = mg >= 25 ? 0.5 : mg > 0 ? 0.25 : 0;
-    n = pNa + pK + pMg;
-    raisons.push([`${na} mg de sodium`, pNa >= 2.5]);
+    // Le sodium compte le plus ; le magnésium est affiché mais ne compte pas (très peu perdu dans la sueur).
+    const na = g.sodium ?? 0, k = g.potassium ?? 0;
+    const pNa = na >= 500 ? 4 : na >= 400 ? 3.5 : na >= 300 ? 3 : na >= 200 ? 2 : na >= 100 ? 1 : 0;
+    const pK = k >= 100 ? 1 : k >= 50 ? 0.5 : 0;
+    n = pNa + pK;
+    raisons.push([`${na} mg de sodium`, pNa >= 3]);
     if (k) raisons.push([`Potassium ${k} mg`, pK >= 1]);
-    if (mg) raisons.push([`Magnésium ${mg} mg`, pMg >= 0.5]);
   } else {
     let pMix = 0.5, mix = "Une seule sorte de sucre";
     if (g.ratioGF) {
