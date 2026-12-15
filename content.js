@@ -773,7 +773,7 @@ const GELS = [
     url: "https://www.i-run.fr/dietetique/Gels_c1079/Baouw_m356/Baouw-Gel-energetique-sticks_Baouw_fiche_147687.html",
     note: "Marque française, 100 % bio et fabriqué en France, avec du sel de Camargue." },
   { marque: "TA Energy", pays: "🇫🇷", paysNom: "France", nom: "Energie Gel citron-citron vert", type: "gel", format: "gel 40 ml", glucides: 33, sodium: 50, cafeine: 0, kcal: 133, prix: 2.50,
-    melange: true, sources: "maltodextrine, sirop de glucose, saccharose (surtout du glucose)", potassium: 25, magnesium: 25,
+    ratioGF: "5:1", sources: "maltodextrine, sirop de glucose, saccharose (surtout du glucose)", potassium: 25, magnesium: 25,
     prixNote: "2,50 € l'unité chez i-run (2,90 € chez Hardloop), déc. 2026",
     url: "https://www.i-run.fr/dietetique/Gels_c1079/Ta-Energy_m372/Ta-Energy-Energie-Gel-Citron-Citron-Vert_Ta-Energy_fiche_129606.html",
     note: "Gel liquide avec BCAA et électrolytes. Existe en version cola avec 50 mg de caféine." },
